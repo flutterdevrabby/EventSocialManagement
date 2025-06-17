@@ -82,11 +82,19 @@ class CustomTextFormField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       cursorColor: AppColors.c000000,
-      style:
+
+       style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                  color: const Color(0xFF161C24),
+                  fontSize: 15.sp,
+
+                  fontWeight: FontWeight.w500,
+                ),
+                
+     /*  style:
           style ??
           TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
            color: const Color(0xFF212B36),
-          ),
+          ), */
       obscuringCharacter: obscuringCharacter,
       controller: controller,
       obscureText: obscureText,

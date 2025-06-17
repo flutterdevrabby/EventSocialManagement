@@ -1,4 +1,6 @@
 import 'package:collegepark50_app/common_widgets/custom_button.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -109,7 +111,9 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                 Expanded(
                   child: CustomButton(
                     buttonName: 'Skip Now',
-                    onPressed: () {},
+                    onPressed: () {
+                      NavigationService.navigateTo(Routes.connectAppScreen);
+                    },
 
                     color: Colors.white,
                     side: BorderSide(color: Colors.black),
@@ -119,7 +123,12 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                 ),
 
                 Expanded(
-                  child: CustomButton(buttonName: 'Continue', onPressed: () {}),
+                  child: CustomButton(
+                    buttonName: 'Continue',
+                    onPressed: () {
+                      NavigationService.navigateTo(Routes.connectAppScreen);
+                    },
+                  ),
                 ),
               ],
             ),

@@ -149,6 +149,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       text: ' Resend OTP',
                       style: TextFontStyle.textStyle10cFAFAFDPoppins500
                           .copyWith(
+                            decoration: TextDecoration.underline,
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w600,
                             color: const Color(0xFF161C24),
@@ -156,9 +157,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       recognizer:
                           TapGestureRecognizer()
                             ..onTap = () {
-                              /* NavigationService.navigateTo(
-                                    Routes.signupScreen,
-                                  );  */
+                             
                             },
                     ),
                   ],

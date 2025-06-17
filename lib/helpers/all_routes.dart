@@ -8,6 +8,7 @@ import '../features/auth/presentation/otp_screen/otp_screen.dart';
 import '../features/auth/presentation/reset_password/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 import '../features/auth/presentation/signup_otp/signup_otp_screen.dart';
+import '../features/connect_app/presentation/connect_app_screen.dart';
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -22,6 +23,7 @@ final class Routes {
   static const String otpScreen = '/otpScreen';
   static const String resetPasswordScreen = '/resetPasswordScreen';
   static const String signupOtpScreen = '/signupOtpScreen';
+  static const String connectAppScreen = '/connectAppScreen';
 }
 
 final class RouteGenerator {
@@ -31,6 +33,10 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.connectAppScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: ConnectAppScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => ConnectAppScreen());
       case Routes.signupOtpScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: SignupOtpScreen(), settings: settings)

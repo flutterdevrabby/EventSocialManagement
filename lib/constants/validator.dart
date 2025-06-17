@@ -49,7 +49,13 @@ String? nameValidator(String? value) {
   if (value == null || value.isEmpty) {
     return 'Please enter your name';
   }
-
+  return null;
+}
+//validation Name
+String? userNameValidator(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Please enter your user name';
+  }
   return null;
 }
 

@@ -1,4 +1,5 @@
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -173,7 +174,9 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                           UIHelper.verticalSpace(20.h),
                           CustomButton(
                             buttonName: 'Continue',
-                            onPressed: () {},
+                            onPressed: () {
+                              NavigationService.goBack;
+                            },
                           ),
                         ],
                       ),
@@ -204,6 +207,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                           .copyWith(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.underline,
                             color: const Color(0xFF161C24),
                           ),
                       recognizer:
