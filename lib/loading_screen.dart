@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'constants/app_constants.dart';
+import 'features/auth/presentation/sign_up/sign_up_screen.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
 import 'networks/dio/dio.dart';
@@ -41,7 +42,7 @@ class _LoadingState extends State<Loading> {
     if (_isLoading) {
       return const SplashScreen();
     } else {
-      return const SplashScreen();
+      return const SignupScreen();
     }
   }
 }

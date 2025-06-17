@@ -54,7 +54,7 @@ class _SigninScreenState extends State<SigninScreen> {
               UIHelper.verticalSpace(20.h),
 
               Text(
-                'Sign In your account',
+                'Sign In Your Account',
                 style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
                   color: const Color(0xFF161C24),
                   fontSize: 18.sp,
@@ -111,7 +111,7 @@ class _SigninScreenState extends State<SigninScreen> {
 
               InkWell(
                 onTap: () {
-                  NavigationService.navigateTo(Routes.resetPasswordScreen);
+                  NavigationService.navigateTo(Routes.forgetPasswordScreen);
                 },
                 child: Text(
                   'Forgot Password?',
@@ -164,14 +164,15 @@ class _SigninScreenState extends State<SigninScreen> {
                         text: 'SIGN UP',
                         style: TextFontStyle.textStyle14c0C0C26Poppins400
                             .copyWith(
-                              color: const Color(0xFFF54550),
-                              fontWeight: FontWeight.w700,
+                                color: const Color(0xFF16171D),
+                                decoration: TextDecoration.underline,
+                                fontWeight: FontWeight.w700,
                             ),
 
                           recognizer:
                             TapGestureRecognizer()
                               ..onTap = () {
-                                NavigationService.navigateTo(
+                                NavigationService.navigateToUntilReplacement(
                                   Routes.signupScreen,
                                 ); 
                               },

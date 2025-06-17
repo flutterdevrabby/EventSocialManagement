@@ -9,6 +9,8 @@ import 'package:provider/provider.dart';
 import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
 import '../../../../constants/text_font_style.dart';
+import '../../../../helpers/all_routes.dart';
+import '../../../../helpers/navigation_service.dart';
 import '../../../../provider/otp_provider.dart';
 import '../../widgets/pinput_theme_widget.dart';
 
@@ -123,6 +125,8 @@ class _OtpScreenState extends State<OtpScreen> {
               buttonName: 'Confirm',
               onPressed: () {
                 //  if (_formKey.currentState!.validate()) {}
+                
+                  NavigationService.navigateTo(Routes.resetPasswordScreen);
               },
             ),
 
@@ -145,6 +149,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       text: ' Resend OTP',
                       style: TextFontStyle.textStyle10cFAFAFDPoppins500
                           .copyWith(
+                            decoration: TextDecoration.underline,
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w600,
                             color: const Color(0xFF161C24),
@@ -152,9 +157,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       recognizer:
                           TapGestureRecognizer()
                             ..onTap = () {
-                              /* NavigationService.navigateTo(
-                                    Routes.signupScreen,
-                                  );  */
+                             
                             },
                     ),
                   ],

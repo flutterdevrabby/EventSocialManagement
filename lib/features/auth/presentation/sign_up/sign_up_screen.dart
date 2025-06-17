@@ -25,6 +25,7 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
+  final TextEditingController _userNameController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -75,6 +76,22 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
 
               UIHelper.verticalSpace(20.h),
+
+              // Name
+              Text(
+                'User Name',
+                style: TextFontStyle.textStyle14c111A2CPoppins500,
+              ),
+              UIHelper.verticalSpace(8.h),
+              CustomTextFormField(
+                controller: _userNameController,
+                hintText: 'User Name',
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                validator: userNameValidator,
+              ),
+
+              UIHelper.verticalSpace(12.h),
 
               // Name
               Text('Name', style: TextFontStyle.textStyle14c111A2CPoppins500),
@@ -206,11 +223,53 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ),
 
-                  Expanded(
-                    child: Text(
-                      'I agree to Privacy Policy and Terms or Service',
+                  Text.rich(
+                    textAlign: TextAlign.center,
+                    TextSpan(
+                      text: "I agree to ",
                       style: TextFontStyle.textStyle14c0C0C26Poppins400
                           .copyWith(color: const Color(0xFF454F5B)),
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: 'Privacy Policy ',
+                          style: TextFontStyle.textStyle14c0C0C26Poppins400
+                              .copyWith(
+                                color: const Color(0xFF16171D),
+                                decoration: TextDecoration.underline,
+                                fontWeight: FontWeight.w700,
+                              ),
+                          recognizer:
+                              TapGestureRecognizer()
+                                ..onTap = () {
+                                  NavigationService.navigateTo(
+                                    Routes.signinScreen,
+                                  );
+                                },
+                        ),
+
+                        TextSpan(
+                          text: 'and ',
+                          style: TextFontStyle.textStyle14c0C0C26Poppins400
+                              .copyWith(color: const Color(0xFF454F5B)),
+                        ),
+                        TextSpan(
+                          text: 'Terms or Service.',
+                          style: TextFontStyle.textStyle14c0C0C26Poppins400
+                              .copyWith(
+                                color: const Color(0xFF16171D),
+                                decoration: TextDecoration.underline,
+
+                                fontWeight: FontWeight.w700,
+                              ),
+                          recognizer:
+                              TapGestureRecognizer()
+                                ..onTap = () {
+                                  NavigationService.navigateToUntilReplacement(
+                                    Routes.signinScreen,
+                                  );
+                                },
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -221,7 +280,8 @@ class _SignupScreenState extends State<SignupScreen> {
               CustomButton(
                 buttonName: 'Sign Up',
                 onPressed: () {
-                  if (_formKey.currentState!.validate()) {}
+                  // if (_formKey.currentState!.validate()) {}
+                  NavigationService.navigateTo(Routes.signupOtpScreen);
                 },
               ),
 
@@ -248,24 +308,25 @@ class _SignupScreenState extends State<SignupScreen> {
                 child: Text.rich(
                   textAlign: TextAlign.center,
                   TextSpan(
-                    text: "Don't have an account? ",
+                    text: "Already have an account? ",
                     style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
                       color: const Color(0xFF454F5B),
                     ),
                     children: <TextSpan>[
                       TextSpan(
-                        text: 'SIGN UP',
+                        text: 'SIGN IN',
                         style: TextFontStyle.textStyle14c0C0C26Poppins400
                             .copyWith(
-                              color: const Color(0xFFF54550),
+                              color: const Color(0xFF16171D),
+   decoration: TextDecoration.underline,
                               fontWeight: FontWeight.w700,
                             ),
                         recognizer:
                             TapGestureRecognizer()
                               ..onTap = () {
-                                   NavigationService.navigateTo(
+                                NavigationService.navigateTo(
                                   Routes.signinScreen,
-                                ); 
+                                );
                               },
                       ),
                     ],
