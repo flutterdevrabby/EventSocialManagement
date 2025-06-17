@@ -18,6 +18,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/checkbox.svg
   String get checkbox => 'assets/icons/checkbox.svg';
 
+  /// File path: assets/icons/color_profile.svg
+  String get colorProfile => 'assets/icons/color_profile.svg';
+
   /// File path: assets/icons/eye_off.svg
   String get eyeOff => 'assets/icons/eye_off.svg';
 
@@ -33,6 +36,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
 
+  /// File path: assets/icons/profile.svg
+  String get profile => 'assets/icons/profile.svg';
+
   /// File path: assets/icons/select_user.svg
   String get selectUser => 'assets/icons/select_user.svg';
 
@@ -43,11 +49,13 @@ class $AssetsIconsGen {
   List<String> get values => [
     apple,
     checkbox,
+    colorProfile,
     eyeOff,
     eyeOn,
     google,
     instragram,
     logo,
+    profile,
     selectUser,
     unselectUser,
   ];
