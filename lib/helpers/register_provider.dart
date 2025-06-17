@@ -3,9 +3,11 @@ import 'package:provider/provider.dart';
 
 import '../provider/login_provider.dart';
 import '../provider/otp_provider.dart';
+import '../provider/reset_password_provider.dart';
 
 var providers = [
   ChangeNotifierProvider<LoginProvider>(create: ((context) => LoginProvider())),
   ChangeNotifierProvider<SignupProvider>(create: ((context) => SignupProvider())),
   ChangeNotifierProvider<OtpProvider>(create: ((context) => OtpProvider())),
+  ChangeNotifierProvider<ResetPasswordProvider>(create: ((context) => ResetPasswordProvider())),
 ];

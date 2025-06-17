@@ -1,0 +1,150 @@
+import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
+import 'package:collegepark50_app/constants/validator.dart';
+import 'package:collegepark50_app/helpers/ui_helpers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../common_widgets/custom_appbar.dart';
+import '../../../../common_widgets/custom_button.dart';
+import '../../../../constants/text_font_style.dart';
+import '../../../../gen/assets.gen.dart';
+import '../../../../provider/reset_password_provider.dart';
+
+class ResetPasswordScreen extends StatefulWidget {
+  const ResetPasswordScreen({super.key});
+
+  @override
+  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
+}
+
+class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
+
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        actions: [],
+        title: 'Reset your password',
+        centerTitle: false,
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        physics: BouncingScrollPhysics(),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              UIHelper.verticalSpace(10.h),
+
+              Text(
+                'At least 9 characters, with uppercase and lowercase letter',
+                style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                  color: const Color(0xFF454F5B),
+                  fontSize: 14.sp,
+                ),
+              ),
+
+              UIHelper.verticalSpace(20.h),
+
+              Text(
+                'Enter your Password',
+                style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                  color: const Color(0xFF161C24),
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+
+              UIHelper.verticalSpace(20.h),
+              //New Password
+              Text(
+                'New Password',
+                style: TextFontStyle.textStyle14c111A2CPoppins500,
+              ),
+              UIHelper.verticalSpace(8.h),
+              Consumer<ResetPasswordProvider>(
+                builder: (context, provider, child) {
+                  return CustomTextFormField(
+                    obscureText: !provider.passwordVisible,
+                    validator: passwordValidator,
+                    keyboardType: TextInputType.visiblePassword,
+                    controller: _passwordController,
+                    hintText: 'Password',
+                    suffixIcon: IconButton(
+                      onPressed: provider.togglePasswordVisibility,
+                      icon: SvgPicture.asset(
+                        provider.passwordVisible
+                            ? Assets.icons.eyeOn
+                            : Assets.icons.eyeOff,
+                        width: 20.w,
+                        height: 20.h,
+                        fit: BoxFit.none,
+                      ),
+                    ),
+
+                    textInputAction: TextInputAction.next,
+                  );
+                },
+              ),
+
+              UIHelper.verticalSpace(12.h),
+              // Confirm Password
+              Text(
+                'Confirm Password',
+                style: TextFontStyle.textStyle14c111A2CPoppins500,
+              ),
+              UIHelper.verticalSpace(8.h),
+              Consumer<ResetPasswordProvider>(
+                builder: (context, provider, child) {
+                  return CustomTextFormField(
+                    obscureText: !provider.confirmPasswordVisible,
+                    keyboardType: TextInputType.visiblePassword,
+                    validator:
+                        (value) => confirmPasswordValidator(
+                          value,
+                          _passwordController.text,
+                        ),
+                    controller: _confirmPasswordController,
+                    hintText: 'Confirm Password',
+
+                    textInputAction: TextInputAction.done,
+                    suffixIcon: IconButton(
+                      onPressed: provider.toggleConfirmPasswordVisibility,
+                      icon: SvgPicture.asset(
+                        provider.confirmPasswordVisible
+                            ? Assets.icons.eyeOn
+                            : Assets.icons.eyeOff,
+                        width: 20.w,
+                        height: 20.h,
+                        fit: BoxFit.none,
+                      ),
+                    ),
+                  );
+                },
+              ),
+
+              UIHelper.verticalSpace(20.h),
+
+              CustomButton(
+                buttonName: 'Reset Password',
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {}
+                },
+              ),
+
+              UIHelper.verticalSpaceSemiLarge,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

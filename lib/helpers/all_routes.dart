@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:collegepark50_app/features/auth/presentation/sign_up/sign_up_screen.dart';
 import 'package:flutter/cupertino.dart';
 
-import '../features/auth/presentation/otp_screen/otp_screen.dart';
 import '../features/auth/presentation/forget_password/forget_password_screen.dart';
+import '../features/auth/presentation/otp_screen/otp_screen.dart';
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 
 final class Routes {
@@ -33,8 +33,8 @@ final class RouteGenerator {
             : CupertinoPageRoute(builder: (context) => OtpScreen());
       case Routes.resetPasswordScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: ResetPasswordScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => ResetPasswordScreen());
+            ? _FadedTransitionRoute(widget: ForgetPasswordScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => ForgetPasswordScreen());
       case Routes.signinScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: SigninScreen(), settings: settings)
