@@ -1,0 +1,93 @@
+import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
+import 'package:collegepark50_app/constants/validator.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
+import 'package:collegepark50_app/helpers/ui_helpers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../common_widgets/custom_appbar.dart';
+import '../../../../common_widgets/custom_button.dart';
+import '../../../../constants/text_font_style.dart';
+
+class ResetPasswordScreen extends StatefulWidget {
+  const ResetPasswordScreen({super.key});
+
+  @override
+  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
+}
+
+class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
+  final TextEditingController _emailController = TextEditingController();
+
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        automaticallyImplyLeading: true,
+        actions: [],
+        title: 'Reset your password',
+        centerTitle: false,
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        physics: BouncingScrollPhysics(),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              UIHelper.verticalSpace(10.h),
+
+              Text(
+                'Enter the email used for your account.',
+                style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                  color: const Color(0xFF454F5B),
+                  fontSize: 14.sp,
+                ),
+              ),
+
+              UIHelper.verticalSpace(20.h),
+
+              Text(
+                'Enter your email',
+                style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                  color: const Color(0xFF161C24),
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+
+              UIHelper.verticalSpace(20.h),
+
+              // Email
+              Text('Email', style: TextFontStyle.textStyle14c111A2CPoppins500),
+              UIHelper.verticalSpace(8.h),
+              CustomTextFormField(
+                controller: _emailController,
+                hintText: 'Email',
+                validator: emailValidator,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.done,
+              ),
+
+              UIHelper.verticalSpace(20.h),
+
+              CustomButton(
+                buttonName: 'Reset Password',
+                onPressed: () {
+                 // if (_formKey.currentState!.validate()) {}
+                 NavigationService.navigateTo(Routes.otpScreen);
+                },
+              ),
+
+              UIHelper.verticalSpaceSemiLarge,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
