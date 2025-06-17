@@ -13,7 +13,7 @@ class NavigationScreen extends StatefulWidget {
 }
 
 class _NavigationScreenState extends State<NavigationScreen> {
-  final List<Widget> _screen = const [
+  final List<Widget> widgetList = const [
     HomeScreen(),
     EventScreen(),
     CreateEventScreen(),
