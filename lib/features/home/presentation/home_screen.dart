@@ -5,10 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../constants/text_font_style.dart';
-import '../../../gen/colors.gen.dart';
-import '../../auth/presentation/sign_up/sign_up_screen.dart';
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -142,7 +138,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 UIHelper.verticalSpace(20.h),
 
-                // TabBar : Tabs
+                /* // TabBar : Tabs
                 Container(
                   // Unselected Background Color
                   decoration: BoxDecoration(
@@ -170,7 +166,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                TabBarView(children: [SignupScreen(), SignupScreen()]),
+                TabBarView(children: [SignupScreen(), SignupScreen()]), */
               ],
             ),
           ),
