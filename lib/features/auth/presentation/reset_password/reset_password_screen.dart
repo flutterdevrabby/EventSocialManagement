@@ -136,7 +136,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               CustomButton(
                 buttonName: 'Reset Password',
                 onPressed: () {
-                  if (_formKey.currentState!.validate()) {}
+                  // if (_formKey.currentState!.validate()) {}
                 },
               ),
 

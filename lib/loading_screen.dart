@@ -1,3 +1,4 @@
+import 'package:collegepark50_app/features/auth/presentation/sign_in/sign_in_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'constants/app_constants.dart';
@@ -41,7 +42,7 @@ class _LoadingState extends State<Loading> {
     if (_isLoading) {
       return const SplashScreen();
     } else {
-      return const SplashScreen();
+      return const SigninScreen();
     }
   }
 }

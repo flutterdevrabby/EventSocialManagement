@@ -9,6 +9,8 @@ import 'package:provider/provider.dart';
 import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
 import '../../../../constants/text_font_style.dart';
+import '../../../../helpers/all_routes.dart';
+import '../../../../helpers/navigation_service.dart';
 import '../../../../provider/otp_provider.dart';
 import '../../widgets/pinput_theme_widget.dart';
 
@@ -123,6 +125,8 @@ class _OtpScreenState extends State<OtpScreen> {
               buttonName: 'Confirm',
               onPressed: () {
                 //  if (_formKey.currentState!.validate()) {}
+                
+                  NavigationService.navigateTo(Routes.resetPasswordScreen);
               },
             ),
 

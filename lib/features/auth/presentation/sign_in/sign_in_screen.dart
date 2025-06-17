@@ -111,7 +111,7 @@ class _SigninScreenState extends State<SigninScreen> {
 
               InkWell(
                 onTap: () {
-                  NavigationService.navigateTo(Routes.resetPasswordScreen);
+                  NavigationService.navigateTo(Routes.forgetPasswordScreen);
                 },
                 child: Text(
                   'Forgot Password?',

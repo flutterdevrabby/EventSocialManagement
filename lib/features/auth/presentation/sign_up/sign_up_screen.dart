@@ -221,7 +221,8 @@ class _SignupScreenState extends State<SignupScreen> {
               CustomButton(
                 buttonName: 'Sign Up',
                 onPressed: () {
-                  if (_formKey.currentState!.validate()) {}
+                 // if (_formKey.currentState!.validate()) {}
+                 NavigationService.navigateTo(Routes.signupOtpScreen);
                 },
               ),
 

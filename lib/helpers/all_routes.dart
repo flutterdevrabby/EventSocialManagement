@@ -5,7 +5,9 @@ import 'package:flutter/cupertino.dart';
 
 import '../features/auth/presentation/forget_password/forget_password_screen.dart';
 import '../features/auth/presentation/otp_screen/otp_screen.dart';
+import '../features/auth/presentation/reset_password/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
+import '../features/auth/presentation/signup_otp/signup_otp_screen.dart';
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -16,8 +18,10 @@ final class Routes {
 
   static const String signinScreen = '/signinScreen';
   static const String signupScreen = '/signupScreen';
-  static const String resetPasswordScreen = '/resetPasswordScreen';
+  static const String forgetPasswordScreen = '/forgetPasswordScreen';
   static const String otpScreen = '/otpScreen';
+  static const String resetPasswordScreen = '/resetPasswordScreen';
+  static const String signupOtpScreen = '/signupOtpScreen';
 }
 
 final class RouteGenerator {
@@ -27,11 +31,19 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.signupOtpScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: SignupOtpScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => SignupOtpScreen());
+      case Routes.resetPasswordScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: ResetPasswordScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => ResetPasswordScreen());
       case Routes.otpScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: OtpScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => OtpScreen());
-      case Routes.resetPasswordScreen:
+      case Routes.forgetPasswordScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: ForgetPasswordScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => ForgetPasswordScreen());
