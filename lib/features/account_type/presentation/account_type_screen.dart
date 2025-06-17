@@ -51,7 +51,8 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
     },
   ];
 
-  int selectedIndex = -1; // -1 means no item selected
+  int selectedIndex = -1;
+  bool showError = false;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +79,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
             ),
             UIHelper.verticalSpace(20.h),
 
-            /// List of account types
+            /// List
             ListView.builder(
               itemCount: dataList.length,
               shrinkWrap: true,
@@ -95,6 +96,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                     onChanged: (value) {
                       setState(() {
                         selectedIndex = value ? index : -1;
+                        showError = false;
                       });
                     },
                   ),
@@ -102,11 +104,35 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
               },
             ),
 
+            /// Error box
+            if (showError)
+              Padding(
+                padding: EdgeInsets.only(top: 5.h, left: 8.w),
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 8.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFE5E5),
+                    borderRadius: BorderRadius.circular(6.r),
+                    border: Border.all(color: Colors.red),
+                  ),
+                  child: Text(
+                    'Please select an account type to continue.',
+                    style: TextStyle(
+                      color: Colors.red,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+
             UIHelper.verticalSpace(20.h),
 
+            /// Buttons
             Row(
-              spacing: 15.w,
-
               children: [
                 Expanded(
                   child: CustomButton(
@@ -114,19 +140,24 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                     onPressed: () {
                       NavigationService.navigateTo(Routes.connectAppScreen);
                     },
-
                     color: Colors.white,
                     side: BorderSide(color: Colors.black),
                     textStyle: TextFontStyle.textStyle16c0C0C26Poppins600
                         .copyWith(fontSize: 16.sp, color: Colors.black),
                   ),
                 ),
-
+                UIHelper.horizontalSpace(15.w),
                 Expanded(
                   child: CustomButton(
                     buttonName: 'Continue',
                     onPressed: () {
-                      NavigationService.navigateTo(Routes.connectAppScreen);
+                      if (selectedIndex == -1) {
+                        setState(() {
+                          showError = true;
+                        });
+                      } else {
+                        NavigationService.navigateTo(Routes.connectAppScreen);
+                      }
                     },
                   ),
                 ),
