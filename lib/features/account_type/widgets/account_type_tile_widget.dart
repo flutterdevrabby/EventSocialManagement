@@ -1,3 +1,5 @@
+// account_type_tile_widget.dart
+
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/features/account_type/widgets/gradiant_checkbox_widgte.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
@@ -14,6 +16,7 @@ class AccountTypeTileWidget extends StatelessWidget {
   final String description;
   bool isChecked;
   final Function(bool) onChanged;
+
   AccountTypeTileWidget({
     super.key,
     required this.icon,
@@ -55,13 +58,9 @@ class AccountTypeTileWidget extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                //Icon
                 SvgPicture.asset(
                   isChecked ? Assets.icons.colorProfile : Assets.icons.profile,
                   width: 20.w,
@@ -69,8 +68,6 @@ class AccountTypeTileWidget extends StatelessWidget {
                   fit: BoxFit.none,
                 ),
                 UIHelper.horizontalSpace(10.w),
-
-                // Title Text
                 isChecked
                     ? GradientText(
                       title,
@@ -89,24 +86,20 @@ class AccountTypeTileWidget extends StatelessWidget {
                       style: TextFontStyle.textStyle14c000000Poppins500
                           .copyWith(color: const Color(0xFF454F5B)),
                     ),
-
                 Spacer(),
-
-                // CheckBox
                 GradientCheckboxWidget(value: isChecked, onChanged: onChanged),
               ],
             ),
-
-            isChecked ? UIHelper.verticalSpace(10.h) : SizedBox.shrink(),
-            isChecked
-                ? Text(
-                  isChecked ? description : '',
-                  style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
-                    color: const Color(0xFF454F5B),
-                    fontSize: 12.sp,
-                  ),
-                )
-                : SizedBox.shrink(),
+            if (isChecked) ...[
+              UIHelper.verticalSpace(10.h),
+              Text(
+                description,
+                style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
+                  color: const Color(0xFF454F5B),
+                  fontSize: 12.sp,
+                ),
+              ),
+            ],
           ],
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/gestures.dart';
@@ -175,7 +176,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                           CustomButton(
                             buttonName: 'Continue',
                             onPressed: () {
-                              NavigationService.goBack;
+                              NavigationService.navigateTo(Routes.accountTypeScreen);
                             },
                           ),
                         ],

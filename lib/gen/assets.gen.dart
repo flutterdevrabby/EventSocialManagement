@@ -36,8 +36,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
 
+  /// File path: assets/icons/notification.svg
+  String get notification => 'assets/icons/notification.svg';
+
   /// File path: assets/icons/profile.svg
   String get profile => 'assets/icons/profile.svg';
+
+  /// File path: assets/icons/search_icon.svg
+  String get searchIcon => 'assets/icons/search_icon.svg';
 
   /// File path: assets/icons/select_user.svg
   String get selectUser => 'assets/icons/select_user.svg';
@@ -55,7 +61,9 @@ class $AssetsIconsGen {
     google,
     instragram,
     logo,
+    notification,
     profile,
+    searchIcon,
     selectUser,
     unselectUser,
   ];
@@ -63,6 +71,9 @@ class $AssetsIconsGen {
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/avatar.png
+  AssetGenImage get avatar => const AssetGenImage('assets/images/avatar.png');
 
   /// File path: assets/images/no_image_available.png
   AssetGenImage get noImageAvailable =>
@@ -82,6 +93,7 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+    avatar,
     noImageAvailable,
     onboard1,
     onboard2,

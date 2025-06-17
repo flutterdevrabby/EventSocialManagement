@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:collegepark50_app/features/auth/presentation/sign_up/sign_up_screen.dart';
 import 'package:flutter/cupertino.dart';
 
+import '../features/account_type/presentation/account_type_screen.dart';
 import '../features/auth/presentation/forget_password/forget_password_screen.dart';
 import '../features/auth/presentation/otp_screen/otp_screen.dart';
 import '../features/auth/presentation/reset_password/reset_password_screen.dart';
@@ -24,6 +25,7 @@ final class Routes {
   static const String resetPasswordScreen = '/resetPasswordScreen';
   static const String signupOtpScreen = '/signupOtpScreen';
   static const String connectAppScreen = '/connectAppScreen';
+  static const String accountTypeScreen = '/accountTypeScreen';
 }
 
 final class RouteGenerator {
@@ -33,6 +35,10 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.accountTypeScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: AccountTypeScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => AccountTypeScreen());
       case Routes.connectAppScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: ConnectAppScreen(), settings: settings)
