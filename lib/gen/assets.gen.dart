@@ -36,6 +36,21 @@ class $AssetsIconsGen {
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
 
+  /// File path: assets/icons/nav_create.svg
+  String get navCreate => 'assets/icons/nav_create.svg';
+
+  /// File path: assets/icons/nav_event.svg
+  String get navEvent => 'assets/icons/nav_event.svg';
+
+  /// File path: assets/icons/nav_home.svg
+  String get navHome => 'assets/icons/nav_home.svg';
+
+  /// File path: assets/icons/nav_message.svg
+  String get navMessage => 'assets/icons/nav_message.svg';
+
+  /// File path: assets/icons/nav_profile.svg
+  String get navProfile => 'assets/icons/nav_profile.svg';
+
   /// File path: assets/icons/notification.svg
   String get notification => 'assets/icons/notification.svg';
 
@@ -61,6 +76,11 @@ class $AssetsIconsGen {
     google,
     instragram,
     logo,
+    navCreate,
+    navEvent,
+    navHome,
+    navMessage,
+    navProfile,
     notification,
     profile,
     searchIcon,
