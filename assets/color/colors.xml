@@ -86,7 +86,7 @@
 
    <!-- Initial Colors Start -->
     <color name="scaffoldColor">#FF071112</color>
-    <color name="scaffoldBackgroundColor">#FFFFFFFF</color>
+    <color name="scaffoldBackgroundColor">#FFF0F0F0</color>
     <color name="allPrimaryColor">#FF107631</color>
     <color name="secondaryColor">#FFFFB75A</color>
     <color name="primaruDarki">#FF02BF65</color>

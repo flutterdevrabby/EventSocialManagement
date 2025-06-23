@@ -15,11 +15,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/apple.svg
   String get apple => 'assets/icons/apple.svg';
 
+  /// File path: assets/icons/back_arrow.svg
+  String get backArrow => 'assets/icons/back_arrow.svg';
+
   /// File path: assets/icons/checkbox.svg
   String get checkbox => 'assets/icons/checkbox.svg';
 
   /// File path: assets/icons/color_profile.svg
   String get colorProfile => 'assets/icons/color_profile.svg';
+
+  /// File path: assets/icons/comment.svg
+  String get comment => 'assets/icons/comment.svg';
 
   /// File path: assets/icons/eye_off.svg
   String get eyeOff => 'assets/icons/eye_off.svg';
@@ -32,6 +38,15 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/instragram.svg
   String get instragram => 'assets/icons/instragram.svg';
+
+  /// File path: assets/icons/like.svg
+  String get like => 'assets/icons/like.svg';
+
+  /// File path: assets/icons/line.svg
+  String get line => 'assets/icons/line.svg';
+
+  /// File path: assets/icons/location.svg
+  String get location => 'assets/icons/location.svg';
 
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
@@ -57,11 +72,20 @@ class $AssetsIconsGen {
   /// File path: assets/icons/profile.svg
   String get profile => 'assets/icons/profile.svg';
 
+  /// File path: assets/icons/rock_start.svg
+  String get rockStart => 'assets/icons/rock_start.svg';
+
   /// File path: assets/icons/search_icon.svg
   String get searchIcon => 'assets/icons/search_icon.svg';
 
   /// File path: assets/icons/select_user.svg
   String get selectUser => 'assets/icons/select_user.svg';
+
+  /// File path: assets/icons/send.svg
+  String get send => 'assets/icons/send.svg';
+
+  /// File path: assets/icons/timer.svg
+  String get timer => 'assets/icons/timer.svg';
 
   /// File path: assets/icons/unselect_user.svg
   String get unselectUser => 'assets/icons/unselect_user.svg';
@@ -69,12 +93,17 @@ class $AssetsIconsGen {
   /// List of all assets
   List<String> get values => [
     apple,
+    backArrow,
     checkbox,
     colorProfile,
+    comment,
     eyeOff,
     eyeOn,
     google,
     instragram,
+    like,
+    line,
+    location,
     logo,
     navCreate,
     navEvent,
@@ -83,8 +112,11 @@ class $AssetsIconsGen {
     navProfile,
     notification,
     profile,
+    rockStart,
     searchIcon,
     selectUser,
+    send,
+    timer,
     unselectUser,
   ];
 }
@@ -94,6 +126,12 @@ class $AssetsImagesGen {
 
   /// File path: assets/images/avatar.png
   AssetGenImage get avatar => const AssetGenImage('assets/images/avatar.png');
+
+  /// File path: assets/images/feed1.png
+  AssetGenImage get feed1 => const AssetGenImage('assets/images/feed1.png');
+
+  /// File path: assets/images/feed2.png
+  AssetGenImage get feed2 => const AssetGenImage('assets/images/feed2.png');
 
   /// File path: assets/images/no_image_available.png
   AssetGenImage get noImageAvailable =>
@@ -114,6 +152,8 @@ class $AssetsImagesGen {
   /// List of all assets
   List<AssetGenImage> get values => [
     avatar,
+    feed1,
+    feed2,
     noImageAvailable,
     onboard1,
     onboard2,

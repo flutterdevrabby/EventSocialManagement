@@ -10,6 +10,7 @@ import '../features/auth/presentation/reset_password/reset_password_screen.dart'
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 import '../features/auth/presentation/signup_otp/signup_otp_screen.dart';
 import '../features/connect_app/presentation/connect_app_screen.dart';
+import '../features/post_page/post_page_screen.dart';
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -26,6 +27,7 @@ final class Routes {
   static const String signupOtpScreen = '/signupOtpScreen';
   static const String connectAppScreen = '/connectAppScreen';
   static const String accountTypeScreen = '/accountTypeScreen';
+  static const String postPageScreen = '/postPageScreen';
 }
 
 final class RouteGenerator {
@@ -35,21 +37,61 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      /* case Routes.accountTypeScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: DiscoverAllEvents(
+                image: '',
+                musicTitle: '',
+                location: '',
+                dateTime: '',
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => DiscoverAllEvents(
+                    image: '',
+                    musicTitle: '',
+                    location: '',
+                    dateTime: '',
+                  ),
+            ); */
+      case Routes.postPageScreen:
+      final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: PostPageScreen(name: args['name'], userPhoto: args['userPhoto'],),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => PostPageScreen(name: args['name'], userPhoto: args['userPhoto'],));
       case Routes.accountTypeScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: AccountTypeScreen(), settings: settings)
+            ? _FadedTransitionRoute(
+              widget: AccountTypeScreen(),
+              settings: settings,
+            )
             : CupertinoPageRoute(builder: (context) => AccountTypeScreen());
       case Routes.connectAppScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: ConnectAppScreen(), settings: settings)
+            ? _FadedTransitionRoute(
+              widget: ConnectAppScreen(),
+              settings: settings,
+            )
             : CupertinoPageRoute(builder: (context) => ConnectAppScreen());
       case Routes.signupOtpScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: SignupOtpScreen(), settings: settings)
+            ? _FadedTransitionRoute(
+              widget: SignupOtpScreen(),
+              settings: settings,
+            )
             : CupertinoPageRoute(builder: (context) => SignupOtpScreen());
       case Routes.resetPasswordScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: ResetPasswordScreen(), settings: settings)
+            ? _FadedTransitionRoute(
+              widget: ResetPasswordScreen(),
+              settings: settings,
+            )
             : CupertinoPageRoute(builder: (context) => ResetPasswordScreen());
       case Routes.otpScreen:
         return Platform.isAndroid
@@ -57,7 +99,10 @@ final class RouteGenerator {
             : CupertinoPageRoute(builder: (context) => OtpScreen());
       case Routes.forgetPasswordScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: ForgetPasswordScreen(), settings: settings)
+            ? _FadedTransitionRoute(
+              widget: ForgetPasswordScreen(),
+              settings: settings,
+            )
             : CupertinoPageRoute(builder: (context) => ForgetPasswordScreen());
       case Routes.signinScreen:
         return Platform.isAndroid
