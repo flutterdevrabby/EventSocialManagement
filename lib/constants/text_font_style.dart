@@ -9,6 +9,13 @@ class TextFontStyle {
 
   ///========================>>Project Setup FontStyles Start<<============================
 
+  static final textStyle16c212B36Poppinsw600 = TextStyle(
+    color: const Color(0xFF212B36),
+    fontSize: 16.sp,
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w600,
+  );
+
   static final textStyle30c0D0140DmSans700 = TextStyle(
     fontFamily: 'DmSans',
     fontSize: 30.sp,
@@ -150,10 +157,10 @@ class TextFontStyle {
     fontWeight: FontWeight.w400,
   );
   static final textStyle20c212B36PoppinsW600 = TextStyle(
-color: const Color(0xFF212B36),
-fontSize: 20.sp,
-fontFamily: 'Poppins',
-fontWeight: FontWeight.w600,
+    color: const Color(0xFF212B36),
+    fontSize: 20.sp,
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w600,
   );
   static final textStyle15cB4B6B4NunitoSansW400 = TextStyle(
     fontFamily: 'NunitoSans',
@@ -279,10 +286,10 @@ fontWeight: FontWeight.w600,
     fontWeight: FontWeight.w500,
   );
   static final textStyle14c111A2CPoppins500 = TextStyle(
-   color: const Color(0xFF111A2C),
-fontSize: 14.sp,
-fontFamily: 'Poppins',
-fontWeight: FontWeight.w500,
+    color: const Color(0xFF111A2C),
+    fontSize: 14.sp,
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w500,
   );
   static final textStyle16c000000Inter700 = TextStyle(
     fontFamily: 'Inter ',

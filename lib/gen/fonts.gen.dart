@@ -10,6 +10,6 @@
 class FontFamily {
   FontFamily._();
 
-  /// Font family: Poppins_Regular
-  static const String poppinsRegular = 'Poppins_Regular';
+  /// Font family: Poppins
+  static const String poppins = 'Poppins';
 }

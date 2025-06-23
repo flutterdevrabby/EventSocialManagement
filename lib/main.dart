@@ -1,10 +1,10 @@
 import 'package:auto_animated/auto_animated.dart';
+import 'package:collegepark50_app/navigation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
-
 import 'constants/custome_theme.dart';
 import 'gen/colors.gen.dart';
 import 'helpers/all_routes.dart';
@@ -12,7 +12,6 @@ import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
 import 'helpers/navigation_service.dart';
 import 'helpers/register_provider.dart';
-import 'navigation_screen.dart';
 import 'networks/dio/dio.dart';
 
 void main() async {

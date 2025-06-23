@@ -21,6 +21,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/color_profile.svg
   String get colorProfile => 'assets/icons/color_profile.svg';
 
+  /// File path: assets/icons/comment.svg
+  String get comment => 'assets/icons/comment.svg';
+
   /// File path: assets/icons/eye_off.svg
   String get eyeOff => 'assets/icons/eye_off.svg';
 
@@ -32,6 +35,12 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/instragram.svg
   String get instragram => 'assets/icons/instragram.svg';
+
+  /// File path: assets/icons/like.svg
+  String get like => 'assets/icons/like.svg';
+
+  /// File path: assets/icons/line.svg
+  String get line => 'assets/icons/line.svg';
 
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
@@ -63,6 +72,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/select_user.svg
   String get selectUser => 'assets/icons/select_user.svg';
 
+  /// File path: assets/icons/send.svg
+  String get send => 'assets/icons/send.svg';
+
   /// File path: assets/icons/unselect_user.svg
   String get unselectUser => 'assets/icons/unselect_user.svg';
 
@@ -71,10 +83,13 @@ class $AssetsIconsGen {
     apple,
     checkbox,
     colorProfile,
+    comment,
     eyeOff,
     eyeOn,
     google,
     instragram,
+    like,
+    line,
     logo,
     navCreate,
     navEvent,
@@ -85,6 +100,7 @@ class $AssetsIconsGen {
     profile,
     searchIcon,
     selectUser,
+    send,
     unselectUser,
   ];
 }
@@ -94,6 +110,12 @@ class $AssetsImagesGen {
 
   /// File path: assets/images/avatar.png
   AssetGenImage get avatar => const AssetGenImage('assets/images/avatar.png');
+
+  /// File path: assets/images/feed1.png
+  AssetGenImage get feed1 => const AssetGenImage('assets/images/feed1.png');
+
+  /// File path: assets/images/feed2.png
+  AssetGenImage get feed2 => const AssetGenImage('assets/images/feed2.png');
 
   /// File path: assets/images/no_image_available.png
   AssetGenImage get noImageAvailable =>
@@ -114,6 +136,8 @@ class $AssetsImagesGen {
   /// List of all assets
   List<AssetGenImage> get values => [
     avatar,
+    feed1,
+    feed2,
     noImageAvailable,
     onboard1,
     onboard2,

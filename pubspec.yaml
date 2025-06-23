@@ -96,6 +96,6 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: Poppins_Regular
+    - family: Poppins
       fonts:
         - asset: assets/fonts/poppins_regular.ttf
