@@ -15,6 +15,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/apple.svg
   String get apple => 'assets/icons/apple.svg';
 
+  /// File path: assets/icons/back_arrow.svg
+  String get backArrow => 'assets/icons/back_arrow.svg';
+
   /// File path: assets/icons/checkbox.svg
   String get checkbox => 'assets/icons/checkbox.svg';
 
@@ -42,6 +45,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/line.svg
   String get line => 'assets/icons/line.svg';
 
+  /// File path: assets/icons/location.svg
+  String get location => 'assets/icons/location.svg';
+
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
 
@@ -66,6 +72,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/profile.svg
   String get profile => 'assets/icons/profile.svg';
 
+  /// File path: assets/icons/rock_start.svg
+  String get rockStart => 'assets/icons/rock_start.svg';
+
   /// File path: assets/icons/search_icon.svg
   String get searchIcon => 'assets/icons/search_icon.svg';
 
@@ -75,12 +84,16 @@ class $AssetsIconsGen {
   /// File path: assets/icons/send.svg
   String get send => 'assets/icons/send.svg';
 
+  /// File path: assets/icons/timer.svg
+  String get timer => 'assets/icons/timer.svg';
+
   /// File path: assets/icons/unselect_user.svg
   String get unselectUser => 'assets/icons/unselect_user.svg';
 
   /// List of all assets
   List<String> get values => [
     apple,
+    backArrow,
     checkbox,
     colorProfile,
     comment,
@@ -90,6 +103,7 @@ class $AssetsIconsGen {
     instragram,
     like,
     line,
+    location,
     logo,
     navCreate,
     navEvent,
@@ -98,9 +112,11 @@ class $AssetsIconsGen {
     navProfile,
     notification,
     profile,
+    rockStart,
     searchIcon,
     selectUser,
     send,
+    timer,
     unselectUser,
   ];
 }

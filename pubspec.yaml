@@ -29,6 +29,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   auto_animated: ^3.2.0
+  avatar_stack: ^3.0.0
   badges: ^3.1.2
   cached_network_image: ^3.4.1
   cupertino_icons: ^1.0.8
