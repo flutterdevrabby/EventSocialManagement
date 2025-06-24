@@ -32,7 +32,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         actions: [],
-        title: 'Verification',
+        titleText: 'Verification',
         centerTitle: false,
       ),
       body: SingleChildScrollView(

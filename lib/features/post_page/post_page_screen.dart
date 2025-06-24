@@ -22,7 +22,7 @@ class PostPageScreen extends StatelessWidget {
         style: TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
           color: const Color(0xFF161C24),
         ),
-        title: 'Create Post',
+        titleText: 'Create Post',
       ),
 
       body: Container(

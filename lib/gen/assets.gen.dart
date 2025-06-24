@@ -12,6 +12,9 @@ import 'package:flutter/widgets.dart';
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/all_events.svg
+  String get allEvents => 'assets/icons/all_events.svg';
+
   /// File path: assets/icons/apple.svg
   String get apple => 'assets/icons/apple.svg';
 
@@ -66,6 +69,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
 
+  /// File path: assets/icons/my_event.svg
+  String get myEvent => 'assets/icons/my_event.svg';
+
   /// File path: assets/icons/nav_create.svg
   String get navCreate => 'assets/icons/nav_create.svg';
 
@@ -86,6 +92,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/organizer_logo.svg
   String get organizerLogo => 'assets/icons/organizer_logo.svg';
+
+  /// File path: assets/icons/past_event.svg
+  String get pastEvent => 'assets/icons/past_event.svg';
 
   /// File path: assets/icons/profile.svg
   String get profile => 'assets/icons/profile.svg';
@@ -108,6 +117,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/unselect_user.svg
   String get unselectUser => 'assets/icons/unselect_user.svg';
 
+  /// File path: assets/icons/upcomming_event.svg
+  String get upcommingEvent => 'assets/icons/upcomming_event.svg';
+
   /// File path: assets/icons/video_icon.svg
   String get videoIcon => 'assets/icons/video_icon.svg';
 
@@ -116,6 +128,7 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<String> get values => [
+    allEvents,
     apple,
     backArrow,
     calIcon,
@@ -134,6 +147,7 @@ class $AssetsIconsGen {
     location,
     locationIcon,
     logo,
+    myEvent,
     navCreate,
     navEvent,
     navHome,
@@ -141,6 +155,7 @@ class $AssetsIconsGen {
     navProfile,
     notification,
     organizerLogo,
+    pastEvent,
     profile,
     rockStart,
     searchIcon,
@@ -148,6 +163,7 @@ class $AssetsIconsGen {
     send,
     timer,
     unselectUser,
+    upcommingEvent,
     videoIcon,
     whatsapp,
   ];

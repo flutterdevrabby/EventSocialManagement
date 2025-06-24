@@ -60,7 +60,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         actions: [],
-        title: 'Create Your Account',
+        titleText: 'Create Your Account',
         centerTitle: false,
       ),
       body: SingleChildScrollView(

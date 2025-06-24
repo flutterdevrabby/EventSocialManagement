@@ -25,7 +25,7 @@ class _ConnectAppScreenState extends State<ConnectAppScreen> {
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         actions: [],
-        title: 'Connect to App',
+        titleText: 'Connect to App',
         centerTitle: false,
       ),
       body: SingleChildScrollView(

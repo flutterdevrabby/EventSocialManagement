@@ -31,7 +31,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     return Scaffold(
       appBar: CustomAppBar(automaticallyImplyLeading: true,
         actions: [],
-        title: 'Reset your password',
+        titleText: 'Reset your password',
         centerTitle: false,
       ),
       body: SingleChildScrollView(

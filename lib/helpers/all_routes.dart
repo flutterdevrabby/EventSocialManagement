@@ -11,6 +11,7 @@ import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 import '../features/auth/presentation/signup_otp/signup_otp_screen.dart';
 import '../features/connect_app/presentation/connect_app_screen.dart';
 import '../features/event_details/presentation/event_details_screen.dart';
+import '../features/event_details/widgets/full_screen_gallery_widget.dart';
 import '../features/home/widgets/all_event/all_event_screen.dart';
 import '../features/post_page/post_page_screen.dart';
 import '../navigation_screen.dart';
@@ -34,6 +35,7 @@ final class Routes {
   static const String navigationScreen = '/navigationScreen';
   static const String allEventScreen = '/allEventScreen';
   static const String eventDetailsScreen = '/eventDetailsScreen';
+  static const String fullScreenGallery = '/fullScreenGallery';
 }
 
 final class RouteGenerator {
@@ -130,6 +132,25 @@ final class RouteGenerator {
                     contactNumber: args["contactNumber"],
                   ),
             );
+
+      case Routes.fullScreenGallery:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: FullScreenGallery(
+                imageList: args["imageList"],
+                initialIndex: args["initialIndex"],
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => FullScreenGallery(
+                    imageList: args["imageList"],
+                    initialIndex: args["initialIndex"],
+                  ),
+            );
+
       case Routes.navigationScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

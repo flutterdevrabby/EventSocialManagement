@@ -9,9 +9,12 @@ import 'package:text_gradiate/text_gradiate.dart';
 
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
+import '../widgets/dj_tab/dj_infromtation_tab_widget.dart';
 import '../widgets/event_card_details.dart';
+import '../widgets/host_information_tab/host_information_tab_widget.dart';
+import '../widgets/previous_event_gallery_tab/previous_event_tab_widget.dart';
 
-class EventDetailsScreen extends StatelessWidget {
+class EventDetailsScreen extends StatefulWidget {
   final String eventTitle;
   final String image;
   final List<String> tagList;
@@ -51,12 +54,24 @@ class EventDetailsScreen extends StatelessWidget {
   });
 
   @override
+  State<EventDetailsScreen> createState() => _EventDetailsScreenState();
+}
+
+class _EventDetailsScreenState extends State<EventDetailsScreen> {
+  final List<String> _tabList = [
+    "DJs Information",
+    "Host Information",
+    "Previous Event Gallery",
+  ];
+
+  int selectedTabIndex = 0;
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         centerTitle: false,
-        title: eventTitle,
+        titleText: widget.eventTitle,
       ),
 
       body: SingleChildScrollView(
@@ -69,7 +84,7 @@ class EventDetailsScreen extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(12.r),
               child: Image.asset(
-                image,
+                widget.image,
                 height: 200.h,
                 width: 1.sw,
                 fit: BoxFit.cover,
@@ -82,7 +97,7 @@ class EventDetailsScreen extends StatelessWidget {
             SizedBox(
               height: 30.h,
               child: ListView.builder(
-                itemCount: tagList.length,
+                itemCount: widget.tagList.length,
                 scrollDirection: Axis.horizontal,
 
                 itemBuilder: (context, index) {
@@ -102,7 +117,7 @@ class EventDetailsScreen extends StatelessWidget {
 
                     child: TextGradiate(
                       text: Text(
-                        tagList[index],
+                        widget.tagList[index],
                         style: TextFontStyle.textStyle14c000000Poppins500
                             .copyWith(
                               color: const Color(0xFFF54550),
@@ -141,7 +156,7 @@ class EventDetailsScreen extends StatelessWidget {
                       ),
                       UIHelper.horizontalSpace(5.w),
 
-                      Text("$totalLikes Likes"),
+                      Text("${widget.totalLikes} Likes"),
                     ],
                   ),
                   UIHelper.horizontalSpace(10.w),
@@ -159,7 +174,7 @@ class EventDetailsScreen extends StatelessWidget {
                         height: 20.h,
                       ),
                       UIHelper.horizontalSpace(5.w),
-                      Text("$totalComments Comment"),
+                      Text("${widget.totalComments} Comment"),
                     ],
                   ),
                   UIHelper.horizontalSpace(10.w),
@@ -177,7 +192,7 @@ class EventDetailsScreen extends StatelessWidget {
                         height: 20.h,
                       ),
                       UIHelper.horizontalSpace(5.w),
-                      Text("$totalShare Share"),
+                      Text("${widget.totalShare} Share"),
                     ],
                   ),
                 ],
@@ -192,7 +207,7 @@ class EventDetailsScreen extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(99.r),
                   child: Image.asset(
-                    profileImage,
+                    widget.profileImage,
                     width: 40.w,
                     height: 40.h,
                     fit: BoxFit.cover,
@@ -204,11 +219,11 @@ class EventDetailsScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        userName,
+                        widget.userName,
                         style: TextFontStyle.textStyle16c212B36Poppinsw600,
                       ),
                       Text(
-                        time,
+                        widget.time,
                         style: TextFontStyle.textStyle16c212B36Poppinsw600
                             .copyWith(
                               color: const Color(0xFF919EAB),
@@ -224,7 +239,7 @@ class EventDetailsScreen extends StatelessWidget {
             UIHelper.verticalSpace(12.h),
             // Music Title
             Text(
-              musicTitle,
+              widget.musicTitle,
               style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
                 color: const Color(0xFF161C24),
                 fontSize: 18.sp,
@@ -235,7 +250,7 @@ class EventDetailsScreen extends StatelessWidget {
             UIHelper.verticalSpace(5.h),
 
             Text(
-              musicDescription,
+              widget.musicDescription,
               style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
                 color: const Color(0xFF637381),
                 fontSize: 14.sp,
@@ -257,7 +272,7 @@ class EventDetailsScreen extends StatelessWidget {
                 UIHelper.horizontalSpace(5.w),
                 Expanded(
                   child: Text(
-                    location,
+                    widget.location,
                     style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
                       color: const Color(0xFF454F5B),
                       fontSize: 12.sp,
@@ -282,7 +297,7 @@ class EventDetailsScreen extends StatelessWidget {
                 UIHelper.horizontalSpace(5.w),
                 Expanded(
                   child: Text(
-                    dateTime,
+                    widget.dateTime,
                     style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
                       color: const Color(0xFF454F5B),
                       fontSize: 12.sp,
@@ -306,11 +321,89 @@ class EventDetailsScreen extends StatelessWidget {
             UIHelper.verticalSpace(5.h),
 
             // Event Card Widget
-            EventCardDetails(dateTime: dateTime,
-              organizerName: organizerName,
-              organizerLogo: organizerLogo,
-              location: location,
+            EventCardDetails(
+              dateTime: widget.dateTime,
+              organizerName: widget.organizerName,
+              organizerLogo: widget.organizerLogo,
+              location: widget.location,
             ),
+
+            // Tabbar
+            UIHelper.verticalSpace(16.h),
+
+            // Custom Tabbar
+            SizedBox(
+              height: 40.h,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: _tabList.length,
+                itemBuilder: (context, index) {
+                  final bool isSelected = selectedTabIndex == index;
+                  return Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 8.w),
+                    child: InkWell(
+                      onTap: () {
+                        setState(() {
+                          selectedTabIndex = index;
+                        });
+                      },
+                      child:
+                          isSelected
+                              ? TextGradiate(
+                                text: Text(
+                                  _tabList[index],
+                                  style: TextFontStyle
+                                      .textStyle16c212B36Poppinsw600
+                                      .copyWith(
+                                        color: const Color(0xFFF54550),
+                                        fontSize: 14.sp,
+                                      ),
+                                ),
+                                colors: const [
+                                  Color(0xFF38B7FF),
+                                  Color(0xFFCD6AD2),
+                                  Color(0xFFF54550),
+                                ],
+                                gradientType: GradientType.linear,
+                                begin: Alignment.centerLeft,
+                                end: Alignment.centerRight,
+                                tileMode: TileMode.clamp,
+                              )
+                              : Text(
+                                _tabList[index],
+                                style: TextFontStyle
+                                    .textStyle16c212B36Poppinsw600
+                                    .copyWith(
+                                      color: const Color(0xFF454F5B),
+                                      fontSize: 14.sp,
+                                    ),
+                              ),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            if (selectedTabIndex == 0)
+              DjInfromtationTabWidget(
+                toalFollower: "1000",
+                totalFollowing: "1000",
+                name: 'DJ Evaneo',
+                profileImage: widget.profileImage,
+                lyricsName: "Best DJ in Rock song, Trendy Music and Others",
+                location: 'Los Angels, United States',
+              )
+            else if (selectedTabIndex == 1)
+              HostInformationTabWidget(
+                toalFollower: "1000",
+                totalFollowing: "1000",
+                name: 'DJ Evaneo',
+                profileImage: widget.profileImage,
+                lyricsName: "Best DJ in Rock song, Trendy Music and Others",
+                location: 'Los Angels, United States',
+              )
+            else
+              PreviousEventTabWidget(),
           ],
         ),
       ),

@@ -44,8 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   Spacer(),
 
-
-// Search Icon
+                  // Search Icon
                   InkWell(
                     onTap: () {},
                     child: Container(
@@ -67,8 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   UIHelper.horizontalSpace(10.w),
 
-                  
-// Notification Icon
+                  // Notification Icon
                   InkWell(
                     onTap: () {},
                     child: Container(
@@ -91,7 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   UIHelper.horizontalSpace(10.w),
 
-                  // Avatar 
+                  // Avatar
                   InkWell(
                     onTap: () {},
                     child: ClipRRect(
@@ -111,9 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Post new
               InkWell(
-                onTap: () {
-                  
-                },
+                onTap: () {},
                 child: Container(
                   width: 1.sw,
                   padding: EdgeInsets.all(16.sp),

@@ -36,7 +36,7 @@ class AllEventScreen extends StatelessWidget {
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         centerTitle: false,
-        title: eventTitle,
+        titleText: eventTitle,
       ),
 
       body: ListView.builder(
