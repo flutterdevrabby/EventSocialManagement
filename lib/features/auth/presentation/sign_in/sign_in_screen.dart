@@ -32,7 +32,7 @@ class _SigninScreenState extends State<SigninScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(actions: [], title: 'Sign In', centerTitle: false),
+      appBar: CustomAppBar(actions: [], titleText: 'Sign In', centerTitle: false),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         physics: BouncingScrollPhysics(),

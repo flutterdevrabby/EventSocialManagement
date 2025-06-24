@@ -90,7 +90,7 @@ class UtillScreenMobile extends StatelessWidget {
 
             onGenerateRoute: RouteGenerator.generateRoute,
 
-            home: NavigationScreen(),
+            home: NavigationScreen()
           ),
         );
       },

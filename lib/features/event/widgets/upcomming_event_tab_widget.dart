@@ -1,25 +1,28 @@
 import 'package:avatar_stack/animated_avatar_stack.dart';
+import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../common_widgets/custom_button.dart';
-import '../../../constants/text_font_style.dart';
+import '../../../../common_widgets/custom_gradiant_outer_button .dart';
+import '../../../../constants/text_font_style.dart';
+import '../../../../helpers/all_routes.dart';
+import '../../../../helpers/navigation_service.dart';
 
-class RecommendationCardWidget extends StatelessWidget {
+class UpCommingEventWidget extends StatelessWidget {
   final String image;
   final String musicTitle;
   final String location;
-  final String time;
+  final String dateTime;
 
-  const RecommendationCardWidget({
+  const UpCommingEventWidget({
     super.key,
     required this.image,
     required this.musicTitle,
     required this.location,
-    required this.time,
+    required this.dateTime,
   });
 
   @override
@@ -69,7 +72,11 @@ class RecommendationCardWidget extends StatelessWidget {
 
           UIHelper.verticalSpace(10.h),
 
-          _buildContent(icon: Assets.icons.timer, text: time, isFontSize: true),
+          _buildContent(
+            icon: Assets.icons.timer,
+            text: dateTime,
+            isFontSize: true,
+          ),
           UIHelper.verticalSpace(10.h),
 
           // Profile Views
@@ -82,15 +89,47 @@ class RecommendationCardWidget extends StatelessWidget {
           ),
 
           UIHelper.verticalSpace(16.h),
+          Row(
+            spacing: 10.w,
+            children: [
+              Expanded(
+                child: CustomGradiantOuterButton(
+                  buttonName: 'Event Details',
+                  onPressed: () {
+                    Map<String, dynamic> data = {
+                      "eventTitle": "Event Details",
+                      "image": Assets.images.feed1.path,
+                      "tagList": ["#Musicfestival", "#Party", "#dj", "#Party"],
+                      "totalLikes": "899",
+                      "totalComments": "25",
+                      "totalShare": "26",
+                      "profileImage": Assets.images.avatar.path,
+                      "userName": "Dj Smith",
+                      "time": "12 min ago",
+                      "musicTitle": "Music Festival on Ground",
+                      "musicDescription":
+                          "This was one of the most epic journeys I've ever taken to attend a program",
+                      "dateTime": "Jan 6 2025 8:00pm",
+                      "location": "New School Tishman Auditorium",
+                      "organizerLogo": Assets.icons.organizerLogo,
+                      "organizerName": "New School Tishman Auditorium",
+                      "contactNumber": "8758425125",
+                    };
+                    NavigationService.navigateToWithArgs(
+                      Routes.eventDetailsScreen,
+                      data,
+                    );
+                  },
+                ),
+              ),
 
-          CustomButton(
-            buttonName: 'Event Detals',
-            onPressed: () {},
-            color: Colors.white,
-            textStyle: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
-              color: const Color(0xFF000000),
-            ),
-            side: BorderSide(color: Colors.black.withValues(alpha: 0.2)),
+              Expanded(
+                child: CustomGradiantButton(
+                  buttonName: 'Register Now',
+                  onPressed: () {},
+                ),
+              ),
+            ],
           ),
         ],
       ),

@@ -1,4 +1,6 @@
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -23,7 +25,7 @@ class _ConnectAppScreenState extends State<ConnectAppScreen> {
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         actions: [],
-        title: 'Connect to App',
+        titleText: 'Connect to App',
         centerTitle: false,
       ),
       body: SingleChildScrollView(
@@ -63,7 +65,10 @@ class _ConnectAppScreenState extends State<ConnectAppScreen> {
               },
             ),
             UIHelper.verticalSpace(20.h),
-            CustomButton(buttonName: 'Continue', onPressed: () {}),
+            CustomButton(buttonName: 'Continue', onPressed: () {
+
+              NavigationService.navigateToReplacement(Routes.navigationScreen);
+            }),
 
             UIHelper.verticalSpaceMedium,
           ],

@@ -10,7 +10,11 @@ import '../features/auth/presentation/reset_password/reset_password_screen.dart'
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 import '../features/auth/presentation/signup_otp/signup_otp_screen.dart';
 import '../features/connect_app/presentation/connect_app_screen.dart';
+import '../features/event_details/presentation/event_details_screen.dart';
+import '../features/event_details/widgets/full_screen_gallery_widget.dart';
+import '../features/home/widgets/all_event/all_event_screen.dart';
 import '../features/post_page/post_page_screen.dart';
+import '../navigation_screen.dart';
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -28,6 +32,10 @@ final class Routes {
   static const String connectAppScreen = '/connectAppScreen';
   static const String accountTypeScreen = '/accountTypeScreen';
   static const String postPageScreen = '/postPageScreen';
+  static const String navigationScreen = '/navigationScreen';
+  static const String allEventScreen = '/allEventScreen';
+  static const String eventDetailsScreen = '/eventDetailsScreen';
+  static const String fullScreenGallery = '/fullScreenGallery';
 }
 
 final class RouteGenerator {
@@ -37,34 +45,119 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
-      /* case Routes.accountTypeScreen:
+      case Routes.allEventScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: DiscoverAllEvents(
-                image: '',
-                musicTitle: '',
-                location: '',
-                dateTime: '',
+              widget: AllEventScreen(
+                eventTitle: args["eventTitle"],
+                image: args["image"],
+                musicTitle: args["musicTitle"],
+                location: args["location"],
+                dateTime: args["dateTime"],
+                itemCount: args["itemCount"],
               ),
               settings: settings,
             )
             : CupertinoPageRoute(
               builder:
-                  (context) => DiscoverAllEvents(
-                    image: '',
-                    musicTitle: '',
-                    location: '',
-                    dateTime: '',
+                  (context) => AllEventScreen(
+                    eventTitle: args["eventTitle"],
+                    image: args["image"],
+                    musicTitle: args["musicTitle"],
+                    location: args["location"],
+                    dateTime: args["dateTime"],
+                    itemCount: args["itemCount"],
                   ),
-            ); */
+            );
       case Routes.postPageScreen:
-      final args = settings.arguments as Map;
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: PostPageScreen(name: args['name'], userPhoto: args['userPhoto'],),
+              widget: PostPageScreen(
+                name: args['name'],
+                userPhoto: args['userPhoto'],
+              ),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => PostPageScreen(name: args['name'], userPhoto: args['userPhoto'],));
+            : CupertinoPageRoute(
+              builder:
+                  (context) => PostPageScreen(
+                    name: args['name'],
+                    userPhoto: args['userPhoto'],
+                  ),
+            );
+      case Routes.eventDetailsScreen:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: EventDetailsScreen(
+                eventTitle: args["eventTitle"],
+                image: args["image"],
+                tagList: args["tagList"],
+                totalLikes: args["totalLikes"],
+                totalComments: args["totalComments"],
+                totalShare: args["totalShare"],
+                profileImage: args["profileImage"],
+                userName: args["userName"],
+                time: args["time"],
+                musicTitle: args["musicTitle"],
+                musicDescription: args["musicDescription"],
+                dateTime: args["dateTime"],
+                location: args["location"],
+                organizerLogo: args["organizerLogo"],
+                organizerName: args["organizerName"],
+                contactNumber: args["contactNumber"],
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => EventDetailsScreen(
+                    eventTitle: args["eventTitle"],
+                    image: args["image"],
+                    tagList: args["tagList"],
+                    totalLikes: args["totalLikes"],
+                    totalComments: args["totalComments"],
+                    totalShare: args["totalShare"],
+                    profileImage: args["profileImage"],
+                    userName: args["userName"],
+                    time: args["time"],
+                    musicTitle: args["musicTitle"],
+                    musicDescription: args["musicDescription"],
+                    dateTime: args["dateTime"],
+                    location: args["location"],
+                    organizerLogo: args["organizerLogo"],
+                    organizerName: args["organizerName"],
+                    contactNumber: args["contactNumber"],
+                  ),
+            );
+
+      case Routes.fullScreenGallery:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: FullScreenGallery(
+                imageList: args["imageList"],
+                initialIndex: args["initialIndex"],
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => FullScreenGallery(
+                    imageList: args["imageList"],
+                    initialIndex: args["initialIndex"],
+                  ),
+            );
+
+      case Routes.navigationScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: NavigationScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => NavigationScreen());
       case Routes.accountTypeScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

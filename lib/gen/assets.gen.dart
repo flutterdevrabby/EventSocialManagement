@@ -12,11 +12,20 @@ import 'package:flutter/widgets.dart';
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/all_events.svg
+  String get allEvents => 'assets/icons/all_events.svg';
+
   /// File path: assets/icons/apple.svg
   String get apple => 'assets/icons/apple.svg';
 
   /// File path: assets/icons/back_arrow.svg
   String get backArrow => 'assets/icons/back_arrow.svg';
+
+  /// File path: assets/icons/cal_icon.svg
+  String get calIcon => 'assets/icons/cal_icon.svg';
+
+  /// File path: assets/icons/camera_icon.svg
+  String get cameraIcon => 'assets/icons/camera_icon.svg';
 
   /// File path: assets/icons/checkbox.svg
   String get checkbox => 'assets/icons/checkbox.svg';
@@ -27,11 +36,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/comment.svg
   String get comment => 'assets/icons/comment.svg';
 
+  /// File path: assets/icons/contact.svg
+  String get contact => 'assets/icons/contact.svg';
+
   /// File path: assets/icons/eye_off.svg
   String get eyeOff => 'assets/icons/eye_off.svg';
 
   /// File path: assets/icons/eye_on.svg
   String get eyeOn => 'assets/icons/eye_on.svg';
+
+  /// File path: assets/icons/gmail.svg
+  String get gmail => 'assets/icons/gmail.svg';
 
   /// File path: assets/icons/google.svg
   String get google => 'assets/icons/google.svg';
@@ -48,8 +63,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/location.svg
   String get location => 'assets/icons/location.svg';
 
+  /// File path: assets/icons/location_icon.svg
+  String get locationIcon => 'assets/icons/location_icon.svg';
+
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
+
+  /// File path: assets/icons/my_event.svg
+  String get myEvent => 'assets/icons/my_event.svg';
 
   /// File path: assets/icons/nav_create.svg
   String get navCreate => 'assets/icons/nav_create.svg';
@@ -68,6 +89,12 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/notification.svg
   String get notification => 'assets/icons/notification.svg';
+
+  /// File path: assets/icons/organizer_logo.svg
+  String get organizerLogo => 'assets/icons/organizer_logo.svg';
+
+  /// File path: assets/icons/past_event.svg
+  String get pastEvent => 'assets/icons/past_event.svg';
 
   /// File path: assets/icons/profile.svg
   String get profile => 'assets/icons/profile.svg';
@@ -90,27 +117,45 @@ class $AssetsIconsGen {
   /// File path: assets/icons/unselect_user.svg
   String get unselectUser => 'assets/icons/unselect_user.svg';
 
+  /// File path: assets/icons/upcomming_event.svg
+  String get upcommingEvent => 'assets/icons/upcomming_event.svg';
+
+  /// File path: assets/icons/video_icon.svg
+  String get videoIcon => 'assets/icons/video_icon.svg';
+
+  /// File path: assets/icons/whatsapp.svg
+  String get whatsapp => 'assets/icons/whatsapp.svg';
+
   /// List of all assets
   List<String> get values => [
+    allEvents,
     apple,
     backArrow,
+    calIcon,
+    cameraIcon,
     checkbox,
     colorProfile,
     comment,
+    contact,
     eyeOff,
     eyeOn,
+    gmail,
     google,
     instragram,
     like,
     line,
     location,
+    locationIcon,
     logo,
+    myEvent,
     navCreate,
     navEvent,
     navHome,
     navMessage,
     navProfile,
     notification,
+    organizerLogo,
+    pastEvent,
     profile,
     rockStart,
     searchIcon,
@@ -118,6 +163,9 @@ class $AssetsIconsGen {
     send,
     timer,
     unselectUser,
+    upcommingEvent,
+    videoIcon,
+    whatsapp,
   ];
 }
 
@@ -149,6 +197,10 @@ class $AssetsImagesGen {
   AssetGenImage get onboard3 =>
       const AssetGenImage('assets/images/onboard3.png');
 
+  /// File path: assets/images/party_img.png
+  AssetGenImage get partyImg =>
+      const AssetGenImage('assets/images/party_img.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     avatar,
@@ -158,6 +210,7 @@ class $AssetsImagesGen {
     onboard1,
     onboard2,
     onboard3,
+    partyImg,
   ];
 }
 

@@ -30,7 +30,7 @@ class _OtpScreenState extends State<OtpScreen> {
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         actions: [],
-        title: 'Verification',
+        titleText: 'Verification',
         centerTitle: false,
       ),
       body: SingleChildScrollView(

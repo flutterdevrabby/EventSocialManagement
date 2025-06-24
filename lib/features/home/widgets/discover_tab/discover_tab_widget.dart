@@ -1,14 +1,14 @@
-import 'dart:developer';
-
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'discover_event_card_widget.dart';
-import '../recommendation_card_widget.dart';
+import 'recommendation_card_widget.dart';
 
 class DiscoverTabWidget extends StatelessWidget {
   const DiscoverTabWidget({super.key});
@@ -32,7 +32,20 @@ class DiscoverTabWidget extends StatelessWidget {
 
             InkWell(
               onTap: () {
-               
+                // Discover all Events
+                Map<String, String> data = {
+                  "image": Assets.images.feed1.path,
+                  "musicTitle": "Music Festival",
+                  "eventTitle": "Discover Nearby Events",
+                  "location": 'Venue New York',
+                  "dateTime": 'Jan 5 2025 8.00pm',
+                  "itemCount": '10',
+                };
+
+                NavigationService.navigateToWithArgs(
+                  Routes.allEventScreen,
+                  data,
+                );
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -66,11 +79,28 @@ class DiscoverTabWidget extends StatelessWidget {
           itemBuilder: (_, index) {
             return Padding(
               padding: EdgeInsets.symmetric(vertical: 10.h),
-              child: DiscoverEventCardWidget(
-                image: Assets.images.feed1.path,
-                musicTitle: 'Music Festival',
-                location: 'Venue New York',
-                dateTime: 'Jan 5 2025 8.00pm',
+              child: InkWell(
+                onTap: () {
+                  // Discover all Events Individual Item Selection
+                  Map<String, String> data = {
+                    "image": Assets.images.feed1.path,
+                    "musicTitle": "Music Festival",
+                    "eventTitle": "Discover Nearby Events",
+                    "location": 'Venue New York',
+                    "dateTime": 'Jan 5 2025 8.00pm',
+                    "itemCount": '1',
+                  };
+                  NavigationService.navigateToWithArgs(
+                    Routes.allEventScreen,
+                    data,
+                  );
+                },
+                child: DiscoverEventCardWidget(
+                  image: Assets.images.feed1.path,
+                  musicTitle: 'Music Festival',
+                  location: 'Venue New York',
+                  dateTime: 'Jan 5 2025 8.00pm',
+                ),
               ),
             );
           },
@@ -148,7 +178,21 @@ class DiscoverTabWidget extends StatelessWidget {
 
             InkWell(
               onTap: () {
-                log('CLick me');
+                // Recommendation all Events
+                Map<String, String> data = {
+                  "image": Assets.images.feed1.path,
+                  "musicTitle": "Music Festival",
+                  "eventTitle": "Recommendation Events",
+                  "location":
+                      'New School Tishman Auditorium 63 5th Ave, New York',
+                  "dateTime": 'Jan 6 2025 8:00pm',
+                  "itemCount": '10',
+                };
+
+                NavigationService.navigateToWithArgs(
+                  Routes.allEventScreen,
+                  data,
+                );
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -187,7 +231,7 @@ class DiscoverTabWidget extends StatelessWidget {
                 image: Assets.images.feed1.path,
                 musicTitle: 'Music Festival',
                 location: 'New School Tishman Auditorium 63 5th Ave, New York',
-                time: 'Jan 6 2025 8:00pm',
+                dateTime: 'Jan 6 2025 8:00pm',
               ),
             );
           },

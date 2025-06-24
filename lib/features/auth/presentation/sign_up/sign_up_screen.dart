@@ -44,7 +44,7 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(actions: [], title: 'Sign Up', centerTitle: false),
+      appBar: CustomAppBar(actions: [], titleText: 'Sign Up', centerTitle: false),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         physics: BouncingScrollPhysics(),

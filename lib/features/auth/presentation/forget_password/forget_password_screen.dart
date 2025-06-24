@@ -28,7 +28,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         actions: [],
-        title: 'Reset your password',
+        titleText: 'Reset your password',
         centerTitle: false,
       ),
       body: SingleChildScrollView(
