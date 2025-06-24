@@ -5,21 +5,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../common_widgets/custom_button.dart';
-import '../../../constants/text_font_style.dart';
+import '../../../../common_widgets/custom_gradiant_outer_button .dart';
+import '../../../../constants/text_font_style.dart';
+import '../../../../helpers/all_routes.dart';
+import '../../../../helpers/navigation_service.dart';
 
 class RecommendationCardWidget extends StatelessWidget {
   final String image;
   final String musicTitle;
   final String location;
-  final String time;
+  final String dateTime;
 
   const RecommendationCardWidget({
     super.key,
     required this.image,
     required this.musicTitle,
     required this.location,
-    required this.time,
+    required this.dateTime,
   });
 
   @override
@@ -69,7 +71,11 @@ class RecommendationCardWidget extends StatelessWidget {
 
           UIHelper.verticalSpace(10.h),
 
-          _buildContent(icon: Assets.icons.timer, text: time, isFontSize: true),
+          _buildContent(
+            icon: Assets.icons.timer,
+            text: dateTime,
+            isFontSize: true,
+          ),
           UIHelper.verticalSpace(10.h),
 
           // Profile Views
@@ -83,14 +89,38 @@ class RecommendationCardWidget extends StatelessWidget {
 
           UIHelper.verticalSpace(16.h),
 
-          CustomButton(
-            buttonName: 'Event Detals',
-            onPressed: () {},
-            color: Colors.white,
-            textStyle: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
-              color: const Color(0xFF000000),
-            ),
-            side: BorderSide(color: Colors.black.withValues(alpha: 0.2)),
+          CustomGradiantOuterButton(
+            buttonName: 'Event Details',
+            onPressed: () {
+               Map<String, dynamic> data = {
+                              "eventTitle": "Event Details",
+                              "image": Assets.images.feed1.path,
+                              "tagList": [
+                                "#Musicfestival",
+                                "#Party",
+                                "#dj",
+                                "#Party",
+                              ],
+                              "totalLikes": "899",
+                              "totalComments": "25",
+                              "totalShare": "26",
+                              "profileImage": Assets.images.avatar.path,
+                              "userName": "Dj Smith",
+                              "time": "12 min ago",
+                              "musicTitle": "Music Festival on Ground",
+                              "musicDescription":
+                                  "This was one of the most epic journeys I've ever taken to attend a program",
+                              "dateTime": "Jan 6 2025 8:00pm",
+                              "location": "New School Tishman Auditorium",
+                              "organizerLogo": Assets.icons.organizerLogo,
+                              "organizerName": "New School Tishman Auditorium",
+                              "contactNumber": "8758425125",
+                            };
+                            NavigationService.navigateToWithArgs(
+                              Routes.eventDetailsScreen,
+                              data,
+                            );
+            },
           ),
         ],
       ),

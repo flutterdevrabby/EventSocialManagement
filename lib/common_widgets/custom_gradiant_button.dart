@@ -35,7 +35,7 @@ class CustomGradiantButton extends StatelessWidget {
       child: Container(
         width: width ?? 1.sw,
         // height: height ?? 48.h,
-        padding: padding ?? EdgeInsets.symmetric(vertical: 16.h),
+        padding: padding ?? EdgeInsets.symmetric(vertical: 12.h),
         decoration: ShapeDecoration(
           gradient: LinearGradient(
             begin: Alignment(1.00, 1.22),

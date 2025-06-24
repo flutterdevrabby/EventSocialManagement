@@ -82,7 +82,7 @@ class DiscoverEventCardWidget extends StatelessWidget {
                   ],
                 ),
                 UIHelper.verticalSpace(5.h),
-                SizedBox(height: 5.h),
+              
                 // Date and Time
                 Row(
                   children: [
