@@ -1,0 +1,263 @@
+import 'package:collegepark50_app/constants/text_font_style.dart';
+import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/ui_helpers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:text_gradiate/text_gradiate.dart';
+
+class PostTabWidget extends StatefulWidget {
+  final String userPhoto;
+  final String userName;
+  final String time;
+  final String caption;
+  final List<String> tagList;
+  final List<String> imageList;
+  final String totalLike;
+  final String totalComments;
+  final String totalShare;
+
+  const PostTabWidget({
+    super.key,
+    required this.userPhoto,
+    required this.userName,
+    required this.time,
+    required this.caption,
+    required this.tagList,
+    required this.imageList,
+    required this.totalLike,
+    required this.totalComments,
+    required this.totalShare,
+  });
+
+  @override
+  State<PostTabWidget> createState() => _PostTabWidgetState();
+}
+
+class _PostTabWidgetState extends State<PostTabWidget> {
+  bool _showAllImages = false;
+
+  @override
+  Widget build(BuildContext context) {
+    int totalImages = widget.imageList.length;
+    int visibleCount =
+        _showAllImages ? totalImages : (totalImages >= 2 ? 2 : totalImages);
+    int remaining = totalImages - 2;
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(16.sp),
+      decoration: ShapeDecoration(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
+          side: BorderSide(width: 1.w, color: const Color(0xFFDFE3E8)),
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // User row
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(99.r),
+                child: Image.asset(
+                  widget.userPhoto,
+                  width: 40.w,
+                  height: 40.h,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              UIHelper.horizontalSpace(16.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.userName,
+                      style: TextFontStyle.textStyle16c212B36Poppinsw600,
+                    ),
+                    Text(
+                      widget.time,
+                      style: TextFontStyle.textStyle16c212B36Poppinsw600
+                          .copyWith(
+                            color: const Color(0xFF919EAB),
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w400,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          UIHelper.verticalSpace(12.h),
+
+          // Caption
+          Text(
+            widget.caption,
+            style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
+              color: const Color(0xFF454F5B),
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+
+          UIHelper.verticalSpace(8.h),
+
+          // Tags
+          Wrap(
+            spacing: 2.w,
+            runSpacing: 4.h,
+            children:
+                widget.tagList
+                    .map(
+                      (tag) => TextGradiate(
+                        text: Text(
+                          tag,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12.sp,
+                            fontFamily: 'Poppins',
+                          ),
+                        ),
+                        colors: [
+                          Color(0xFF38B7FF),
+                          Color(0xFFCD6AD2),
+                          Color(0xFFF54650),
+                        ],
+                        gradientType: GradientType.linear,
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        tileMode: TileMode.clamp,
+                      ),
+                    )
+                    .toList(),
+          ),
+
+          UIHelper.verticalSpace(16.h),
+
+          // Image Section (Updated)
+          if (totalImages == 1)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8.r),
+              child: Image.asset(
+                widget.imageList[0],
+                width: double.infinity,
+                height: 180.h,
+                fit: BoxFit.cover,
+              ),
+            )
+          else if (totalImages >= 2)
+            GridView.builder(
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: visibleCount,
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 180.w,
+                mainAxisExtent: 100.h,
+                crossAxisSpacing: 10.w,
+                mainAxisSpacing: 10.h,
+              ),
+              itemBuilder: (_, index) {
+                bool isLastHiddenImage =
+                    !_showAllImages && index == 1 && totalImages > 2;
+
+                return GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _showAllImages = !_showAllImages;
+                    });
+                  },
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: Image.asset(
+                          widget.imageList[index],
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      if (isLastHiddenImage)
+                        Container(
+                          padding: EdgeInsets.all(6.sp),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.black.withValues(alpha: 0.5),
+                          ),
+                          child: Text(
+                            '+$remaining',
+                            style: TextFontStyle.textStyle16c212B36Poppinsw600
+                                .copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            ),
+
+          UIHelper.verticalSpace(16.h),
+          Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
+          UIHelper.verticalSpace(16.h),
+
+          // Like, Comment, Share Row
+          FittedBox(
+            child: Row(
+              children: [
+                Row(
+                  children: [
+                    SvgPicture.asset(
+                      Assets.icons.like,
+                      width: 20.w,
+                      height: 20.h,
+                    ),
+                    UIHelper.horizontalSpace(5.w),
+
+                    Text("${widget.totalLike} Likes"),
+                  ],
+                ),
+                UIHelper.horizontalSpace(10.w),
+                SvgPicture.asset(Assets.icons.line, width: 20.w, height: 20.h),
+                UIHelper.horizontalSpace(10.w),
+                Row(
+                  children: [
+                    SvgPicture.asset(
+                      Assets.icons.comment,
+                      width: 20.w,
+                      height: 20.h,
+                    ),
+                    UIHelper.horizontalSpace(5.w),
+                    Text("${widget.totalComments} Comment"),
+                  ],
+                ),
+                UIHelper.horizontalSpace(10.w),
+                SvgPicture.asset(Assets.icons.line, width: 20.w, height: 20.h),
+                UIHelper.horizontalSpace(10.w),
+                Row(
+                  children: [
+                    SvgPicture.asset(
+                      Assets.icons.send,
+                      width: 20.w,
+                      height: 20.h,
+                    ),
+                    UIHelper.horizontalSpace(5.w),
+                    Text("${widget.totalShare} Share"),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

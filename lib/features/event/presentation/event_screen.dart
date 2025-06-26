@@ -33,6 +33,7 @@ class _EventScreenState extends State<EventScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
+      
         centerTitle: false,
         title: TextGradiate(
           text: Text(

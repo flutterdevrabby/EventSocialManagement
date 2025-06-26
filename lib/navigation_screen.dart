@@ -8,7 +8,7 @@ import 'package:text_gradiate/text_gradiate.dart';
 import 'features/create_event/presentation/create_event_screen.dart';
 import 'features/event/presentation/event_screen.dart';
 import 'features/home/presentation/home_screen.dart';
-import 'features/inbox/presentation/inbox_screen.dart';
+import 'features/chat/presentation/chat_screen.dart';
 import 'features/profile/presentation/profile_screen.dart';
 import 'gen/colors.gen.dart';
 
@@ -24,7 +24,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     HomeScreen(),
     EventScreen(),
     CreateEventScreen(),
-    InboxScreen(),
+    ChatScreen(),
     ProfileScreen(),
   ];
 
