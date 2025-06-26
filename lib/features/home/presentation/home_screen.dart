@@ -8,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:text_gradiate/text_gradiate.dart';
 
 import '../widgets/discover_tab/discover_tab_widget.dart';
+import '../widgets/drawer/drawer_widget.dart';
 import '../widgets/feed_tab/feed_tab_widget.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -25,7 +26,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
+      endDrawer: DrawerWidget(),
+      body: SingleChildScrollView( 
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         physics: ClampingScrollPhysics(),
         child: SafeArea(
@@ -67,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   UIHelper.horizontalSpace(10.w),
 
                   // Notification Icon
-                  InkWell(
+                  InkWell( 
                     onTap: () {},
                     child: Container(
                       padding: EdgeInsets.all(6.sp),
@@ -90,17 +92,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   UIHelper.horizontalSpace(10.w),
 
                   // Avatar
-                  InkWell(
-                    onTap: () {},
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(99.r),
-                      child: Image.asset(
-                        Assets.images.avatar.path,
-                        width: 40.w,
-                        height: 40.h,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
+                  Builder(
+                    builder: (context) {
+                      return InkWell(
+                        onTap: () {
+                          // Open Drawer When User Click Their Profile
+                          Scaffold.of(context).openEndDrawer();
+                        },
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(99.r),
+                          child: Image.asset(
+                            Assets.images.avatar.path,
+                            width: 40.w,
+                            height: 40.h,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),

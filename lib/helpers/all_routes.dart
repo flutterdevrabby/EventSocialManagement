@@ -9,12 +9,15 @@ import '../features/auth/presentation/otp_screen/otp_screen.dart';
 import '../features/auth/presentation/reset_password/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 import '../features/auth/presentation/signup_otp/signup_otp_screen.dart';
-import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/connect_app/presentation/connect_app_screen.dart';
+import '../features/dashboard/dashboard_screen.dart';
 import '../features/event_details/presentation/event_details_screen.dart';
 import '../features/event_details/widgets/full_screen_gallery_widget.dart';
 import '../features/home/widgets/all_event/all_event_screen.dart';
+import '../features/inbox/presentation/inbox_screen.dart';
+import '../features/manage_account/manage_account_screen.dart';
 import '../features/post_page/post_page_screen.dart';
+import '../features/setting/setting_screen.dart';
 import '../navigation_screen.dart';
 
 final class Routes {
@@ -38,6 +41,9 @@ final class Routes {
   static const String eventDetailsScreen = '/eventDetailsScreen';
   static const String fullScreenGallery = '/fullScreenGallery';
   static const String inboxScreen = '/inboxScreen';
+  static const String dashboardScreen = '/dashboardScreen';
+  static const String settingScreen = '/settingScreen';
+  static const String manageAccountScreen = '/manageAccountScreen';
 }
 
 final class RouteGenerator {
@@ -47,21 +53,31 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
-      case Routes.inboxScreen:
-       
+      case Routes.manageAccountScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: InboxScreen(
-                
-              ),
+              widget: ManageAccountScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(
-              builder:
-                  (context) => InboxScreen(
-                   
-                  ),
-            );
+            : CupertinoPageRoute(builder: (context) => ManageAccountScreen());
+      case Routes.settingScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: SettingScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => SettingScreen());
+      case Routes.dashboardScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: DashboardScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => DashboardScreen());
+      case Routes.inboxScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: InboxScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => InboxScreen());
       case Routes.allEventScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid

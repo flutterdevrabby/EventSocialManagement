@@ -29,7 +29,7 @@ class CustomOutlinedButton extends StatelessWidget {
       child: Container(
         width: width ?? 1.sw,
         height: height,
-        padding: padding ?? EdgeInsets.symmetric(vertical: 8.h),
+        padding: padding ?? EdgeInsets.symmetric(vertical: 7.h),
         decoration: ShapeDecoration(
           shape: RoundedRectangleBorder(
             side: BorderSide(

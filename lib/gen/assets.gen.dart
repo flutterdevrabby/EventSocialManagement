@@ -51,6 +51,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/email.svg
   String get email => 'assets/icons/email.svg';
 
+  /// File path: assets/icons/event_icon.svg
+  String get eventIcon => 'assets/icons/event_icon.svg';
+
   /// File path: assets/icons/eye_off.svg
   String get eyeOff => 'assets/icons/eye_off.svg';
 
@@ -135,6 +138,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/timer.svg
   String get timer => 'assets/icons/timer.svg';
 
+  /// File path: assets/icons/trend_up.svg
+  String get trendUp => 'assets/icons/trend_up.svg';
+
   /// File path: assets/icons/unseen_icon.svg
   String get unseenIcon => 'assets/icons/unseen_icon.svg';
 
@@ -165,6 +171,7 @@ class $AssetsIconsGen {
     edit,
     editIcon,
     email,
+    eventIcon,
     eyeOff,
     eyeOn,
     gallery,
@@ -193,6 +200,7 @@ class $AssetsIconsGen {
     send,
     sendd,
     timer,
+    trendUp,
     unseenIcon,
     unselectUser,
     upcommingEvent,
