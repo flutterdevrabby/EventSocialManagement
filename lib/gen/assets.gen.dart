@@ -12,6 +12,9 @@ import 'package:flutter/widgets.dart';
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/active_icon.svg
+  String get activeIcon => 'assets/icons/active_icon.svg';
+
   /// File path: assets/icons/all_events.svg
   String get allEvents => 'assets/icons/all_events.svg';
 
@@ -39,11 +42,23 @@ class $AssetsIconsGen {
   /// File path: assets/icons/contact.svg
   String get contact => 'assets/icons/contact.svg';
 
+  /// File path: assets/icons/edit.svg
+  String get edit => 'assets/icons/edit.svg';
+
+  /// File path: assets/icons/edit_icon.svg
+  String get editIcon => 'assets/icons/edit_icon.svg';
+
+  /// File path: assets/icons/email.svg
+  String get email => 'assets/icons/email.svg';
+
   /// File path: assets/icons/eye_off.svg
   String get eyeOff => 'assets/icons/eye_off.svg';
 
   /// File path: assets/icons/eye_on.svg
   String get eyeOn => 'assets/icons/eye_on.svg';
+
+  /// File path: assets/icons/gallery.svg
+  String get gallery => 'assets/icons/gallery.svg';
 
   /// File path: assets/icons/gmail.svg
   String get gmail => 'assets/icons/gmail.svg';
@@ -102,6 +117,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/rock_start.svg
   String get rockStart => 'assets/icons/rock_start.svg';
 
+  /// File path: assets/icons/search.svg
+  String get search => 'assets/icons/search.svg';
+
   /// File path: assets/icons/search_icon.svg
   String get searchIcon => 'assets/icons/search_icon.svg';
 
@@ -111,8 +129,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/send.svg
   String get send => 'assets/icons/send.svg';
 
+  /// File path: assets/icons/sendd.svg
+  String get sendd => 'assets/icons/sendd.svg';
+
   /// File path: assets/icons/timer.svg
   String get timer => 'assets/icons/timer.svg';
+
+  /// File path: assets/icons/unseen_icon.svg
+  String get unseenIcon => 'assets/icons/unseen_icon.svg';
 
   /// File path: assets/icons/unselect_user.svg
   String get unselectUser => 'assets/icons/unselect_user.svg';
@@ -128,6 +152,7 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<String> get values => [
+    activeIcon,
     allEvents,
     apple,
     backArrow,
@@ -137,8 +162,12 @@ class $AssetsIconsGen {
     colorProfile,
     comment,
     contact,
+    edit,
+    editIcon,
+    email,
     eyeOff,
     eyeOn,
+    gallery,
     gmail,
     google,
     instragram,
@@ -158,10 +187,13 @@ class $AssetsIconsGen {
     pastEvent,
     profile,
     rockStart,
+    search,
     searchIcon,
     selectUser,
     send,
+    sendd,
     timer,
+    unseenIcon,
     unselectUser,
     upcommingEvent,
     videoIcon,

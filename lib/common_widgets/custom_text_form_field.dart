@@ -125,7 +125,7 @@ class CustomTextFormField extends StatelessWidget {
         prefixIcon:
             prefixIcon != null
                 ? Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 9.w),
+                  padding: EdgeInsets.symmetric(horizontal: 12.w),
                   child: SvgPicture.asset(
                     prefixIcon!,
                     width: 20.w,

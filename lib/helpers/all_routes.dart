@@ -9,6 +9,7 @@ import '../features/auth/presentation/otp_screen/otp_screen.dart';
 import '../features/auth/presentation/reset_password/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 import '../features/auth/presentation/signup_otp/signup_otp_screen.dart';
+import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/connect_app/presentation/connect_app_screen.dart';
 import '../features/event_details/presentation/event_details_screen.dart';
 import '../features/event_details/widgets/full_screen_gallery_widget.dart';
@@ -36,6 +37,7 @@ final class Routes {
   static const String allEventScreen = '/allEventScreen';
   static const String eventDetailsScreen = '/eventDetailsScreen';
   static const String fullScreenGallery = '/fullScreenGallery';
+  static const String inboxScreen = '/inboxScreen';
 }
 
 final class RouteGenerator {
@@ -45,6 +47,21 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.inboxScreen:
+       
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: InboxScreen(
+                
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => InboxScreen(
+                   
+                  ),
+            );
       case Routes.allEventScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid
