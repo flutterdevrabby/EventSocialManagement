@@ -74,7 +74,7 @@ class _SettingScreenState extends State<SettingScreen> {
           if (title == 'Manage Account') {
             NavigationService.navigateTo(Routes.manageAccountScreen);
           } else if (title == 'Privacy Setting') {
-            NavigationService.navigateTo(Routes.connectAppScreen);
+            NavigationService.navigateTo(Routes.privacySettingScreen);
           } else if (title == 'Location Preferences') {
             NavigationService.navigateTo(Routes.connectAppScreen);
           } else if (title == 'Connect Socail Accounts') {
