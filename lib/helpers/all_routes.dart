@@ -17,6 +17,7 @@ import '../features/home/widgets/all_event/all_event_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/manage_account/manage_account_screen.dart';
 import '../features/post_page/post_page_screen.dart';
+import '../features/privacy_setting/privacy_setting_screen.dart';
 import '../features/setting/setting_screen.dart';
 import '../navigation_screen.dart';
 
@@ -44,6 +45,7 @@ final class Routes {
   static const String dashboardScreen = '/dashboardScreen';
   static const String settingScreen = '/settingScreen';
   static const String manageAccountScreen = '/manageAccountScreen';
+  static const String privacySettingScreen = '/privacySettingScreen';
 }
 
 final class RouteGenerator {
@@ -53,6 +55,13 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.privacySettingScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: PrivacySettingScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => PrivacySettingScreen());
       case Routes.manageAccountScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
