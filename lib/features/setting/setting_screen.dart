@@ -1,0 +1,158 @@
+import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../constants/text_font_style.dart';
+import '../../helpers/all_routes.dart';
+import '../../helpers/navigation_service.dart';
+
+class SettingScreen extends StatefulWidget {
+  const SettingScreen({super.key});
+
+  @override
+  State<SettingScreen> createState() => _SettingScreenState();
+}
+
+class _SettingScreenState extends State<SettingScreen> {
+  String? selectedItem; // Initially no selected item
+
+  bool isOn = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        automaticallyImplyLeading: true,
+        centerTitle: false,
+        titleText: 'Settings',
+      ),
+
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: Container(
+          width: 1.sw,
+          height: 1.sh,
+          padding: EdgeInsets.all(16.sp),
+          decoration: ShapeDecoration(
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+          ),
+
+          child: Column(
+            children: [
+              // Menu Items
+              _buildNavItem("Manage Account", false),
+              _buildNavItem("Privacy Setting", false),
+              _buildNavItem("Location Preferences", false),
+              _buildNavItem("Connect Socail Accounts", false),
+              _buildNavItem("Dark Mode", true),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNavItem(String title, bool isSwitch) {
+    final bool isSelected = selectedItem == title;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 6.h),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12.r),
+        onTap: () {
+          setState(() {
+            selectedItem = title;
+          });
+
+          // Optionally close sdrawer and navigate:
+          // Navigator.pop(context);
+
+          // Then navigate to different routes based on title
+          if (title == 'Manage Account') {
+            NavigationService.navigateTo(Routes.manageAccountScreen);
+          } else if (title == 'Privacy Setting') {
+            NavigationService.navigateTo(Routes.connectAppScreen);
+          } else if (title == 'Location Preferences') {
+            NavigationService.navigateTo(Routes.connectAppScreen);
+          } else if (title == 'Connect Socail Accounts') {
+            NavigationService.navigateTo(Routes.connectAppScreen);
+          }
+        },
+        child: Container(
+          decoration:
+              isSelected
+                  ? ShapeDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment(0.10, 1.64),
+                      end: Alignment(0.90, 1.00),
+                      colors: [
+                        const Color(0xFFEFF6FE),
+                        const Color(0xFFFCEEF3),
+                      ],
+                    ),
+                    shape: RoundedRectangleBorder(
+                      side: BorderSide(
+                        width: 1.w,
+                        color: const Color(0xFFFCEEF3),
+                      ),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                  )
+                  : null,
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                  color: isSelected ? Colors.red : const Color(0xFF637381),
+                ),
+              ),
+
+              isSwitch
+                  ? GestureDetector(
+                    onTap: () => setState(() => isOn = !isOn),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      width: 50.w,
+                      height: 30.h,
+                      padding: EdgeInsets.all(4.sp),
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(20.r),
+                        border: Border.all(
+                          color: Colors.grey.shade400,
+                          width: 2.w,
+                        ),
+                      ),
+                      child: AnimatedAlign(
+                        duration: const Duration(milliseconds: 300),
+                        alignment:
+                            isOn ? Alignment.centerRight : Alignment.centerLeft,
+                        child: Container(
+                          width: 22.w,
+                          height: 22.h,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: LinearGradient(
+                              colors: [Colors.blue, Colors.purple, Colors.pink],
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  )
+                  : SizedBox.shrink(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,120 @@
+import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
+import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
+import 'package:collegepark50_app/constants/text_font_style.dart';
+import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/ui_helpers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'widgets/event_card_widget.dart';
+import 'widgets/performance_overview_widget.dart';
+
+class DashboardScreen extends StatelessWidget {
+  const DashboardScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        automaticallyImplyLeading: true,
+        centerTitle: false,
+        titleText: 'Dashboard',
+      ),
+
+      body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            //
+            Text(
+              'You can access all your data and information from anywhere.',
+              style: TextFontStyle.textStyle12c000000Poppins400.copyWith(
+                color: const Color(0xFF4E576A),
+                fontSize: 14.sp,
+              ),
+            ),
+
+            UIHelper.verticalSpace(16.h),
+            // Button
+            CustomGradiantButton(buttonName: 'Create Events', onPressed: () {}),
+
+            UIHelper.verticalSpace(16.h),
+
+            GridView.builder(
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: 4,
+              shrinkWrap: true,
+              padding: EdgeInsets.zero,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 16.h,
+                crossAxisSpacing: 16.w,
+              ),
+              itemBuilder: (_, index) {
+                return EventCardWidget(
+                  icon: Assets.icons.eventIcon,
+                  eventNumber: '12',
+                  eventTitle: 'Events Hosted',
+                  eventInfo: ' from last month',
+                );
+              },
+            ),
+
+            UIHelper.verticalSpace(16.h),
+            // Performace Overview Woidget
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: ShapeDecoration(
+                color: Colors.white /* Base---White */,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  //
+                  Text(
+                    'Performance Overview',
+                    style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                      color: const Color(0xFF1B1F3B),
+                      fontSize: 16.sp,
+                    ),
+                  ),
+                  UIHelper.verticalSpace(10.h),
+                  Text(
+                    'Comprehensive analytics about your events and audience performance',
+                    style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                      color: const Color(0xFF454F5B),
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                  UIHelper.verticalSpace(16.h),
+                  ListView.builder(
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: 4,
+                    shrinkWrap: true,
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (_, index) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
+                        child: PerformanceOverviewWidget(
+                          icon: Assets.icons.eventIcon,
+                           title: 'Avg. Event Rating',
+                            rating: '4.5',
+                             eventInfo: 'from last month',),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
