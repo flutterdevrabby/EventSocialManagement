@@ -1,6 +1,7 @@
-import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       endDrawer: DrawerWidget(),
-      body: SingleChildScrollView( 
+      body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         physics: ClampingScrollPhysics(),
         child: SafeArea(
@@ -69,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   UIHelper.horizontalSpace(10.w),
 
                   // Notification Icon
-                  InkWell( 
+                  InkWell(
                     onTap: () {},
                     child: Container(
                       padding: EdgeInsets.all(6.sp),
@@ -118,7 +119,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Post new
               InkWell(
-                onTap: () {},
+                onTap: () {
+                  var data = {
+                    "name": "Evaneo",
+                    "userPhoto": Assets.images.avatar.path,
+                  };
+                  NavigationService.navigateToWithArgs(
+                    Routes.postPageScreen,
+                    data,
+                  );
+                },
                 child: Container(
                   width: 1.sw,
                   padding: EdgeInsets.all(16.sp),
@@ -132,7 +142,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       borderRadius: BorderRadius.circular(12.sp),
                     ),
                   ),
-
                   child: Row(
                     spacing: 10.w,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -148,11 +157,24 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
 
                       Expanded(
-                        child: CustomTextFormField(
-                          hintText: "What’s on your mind?",
-                          readOnly: true,
-                          filled: true,
-                          fillColor: Color(0xFFF1F1F1),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 15.w,
+                            vertical: 15.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF1F1F1),
+                            border: Border.all(
+                              color: Color(0xFFDFE3E8),
+                              width: 1.w,
+                            ),
+                            borderRadius: BorderRadius.circular(8.sp),
+                          ),
+                          child: Text(
+                            "What's on your mind?",
+                            style: TextFontStyle.textStyle12c000000Poppins400
+                                .copyWith(color: const Color(0xFF637381)),
+                          ),
                         ),
                       ),
                     ],

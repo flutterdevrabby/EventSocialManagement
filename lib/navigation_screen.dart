@@ -5,10 +5,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:text_gradiate/text_gradiate.dart';
 
-import 'features/create_event/presentation/create_event_screen.dart';
+import 'features/chat/presentation/chat_screen.dart';
 import 'features/event/presentation/event_screen.dart';
 import 'features/home/presentation/home_screen.dart';
-import 'features/chat/presentation/chat_screen.dart';
+import 'features/post_page/post_page_screen.dart';
 import 'features/profile/presentation/profile_screen.dart';
 import 'gen/colors.gen.dart';
 
@@ -20,10 +20,10 @@ class NavigationScreen extends StatefulWidget {
 }
 
 class _NavigationScreenState extends State<NavigationScreen> {
-  final List<Widget> _screenList = const [
+  final List<Widget> _screenList = [
     HomeScreen(),
     EventScreen(),
-    CreateEventScreen(),
+    PostPageScreen(name: 'Evaneo', userPhoto: Assets.images.avatar.path),
     ChatScreen(),
     ProfileScreen(),
   ];
@@ -63,20 +63,15 @@ class _NavigationScreenState extends State<NavigationScreen> {
             elevation: 0,
             items: List.generate(5, (i) {
               return _buildBottomNavigationBarItem(
-                icon: [
-                  Assets.icons.navHome,
-                  Assets.icons.navEvent,
-                  Assets.icons.navCreate,
-                  Assets.icons.navMessage,
-                  Assets.icons.navProfile,
-                ][i],
-                label: [
-                  'Home',
-                  'Event',
-                  '',
-                  'Inbox',
-                  'Profile',
-                ][i],
+                icon:
+                    [
+                      Assets.icons.navHome,
+                      Assets.icons.navEvent,
+                      Assets.icons.navCreate,
+                      Assets.icons.navMessage,
+                      Assets.icons.navProfile,
+                    ][i],
+                label: ['Home', 'Event', '', 'Inbox', 'Profile'][i],
                 isSelected: _index == i,
                 isCreate: i == 2,
               );
@@ -97,9 +92,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
       icon,
       width: isCreate ? 45.w : 30.w,
       height: isCreate ? 45.h : 30.h,
-      colorFilter: isCreate
-          ? null
-          : isSelected
+      colorFilter:
+          isCreate
+              ? null
+              : isSelected
               ? null
               : const ColorFilter.mode(Colors.grey, BlendMode.srcIn),
     );
@@ -126,33 +122,36 @@ class _NavigationScreenState extends State<NavigationScreen> {
         children: [
           isSelected
               ? ShaderMask(
-                  shaderCallback: (bounds) => LinearGradient(
-                    colors: [
-                      AppColors.c38B7FF,
-                      AppColors.cCD6AD2,
-                      AppColors.cF54650,
-                    ],
-                  ).createShader(Rect.fromLTWH(0, 0, bounds.width, bounds.height)),
-                  child: iconWidget,
-                )
+                shaderCallback:
+                    (bounds) => LinearGradient(
+                      colors: [
+                        AppColors.c38B7FF,
+                        AppColors.cCD6AD2,
+                        AppColors.cF54650,
+                      ],
+                    ).createShader(
+                      Rect.fromLTWH(0, 0, bounds.width, bounds.height),
+                    ),
+                child: iconWidget,
+              )
               : iconWidget,
           UIHelper.verticalSpace(5.h),
           isSelected
               ? TextGradiate(
-                  text: Text(label, style: TextStyle(fontSize: 10.sp)),
-                  colors: [
-                    AppColors.c38B7FF,
-                    AppColors.cCD6AD2,
-                    AppColors.cF54650,
-                  ],
-                  gradientType: GradientType.linear,
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                )
+                text: Text(label, style: TextStyle(fontSize: 10.sp)),
+                colors: [
+                  AppColors.c38B7FF,
+                  AppColors.cCD6AD2,
+                  AppColors.cF54650,
+                ],
+                gradientType: GradientType.linear,
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              )
               : Text(
-                  label,
-                  style: TextStyle(fontSize: 10.sp, color: Colors.grey),
-                ),
+                label,
+                style: TextStyle(fontSize: 10.sp, color: Colors.grey),
+              ),
         ],
       ),
     );
