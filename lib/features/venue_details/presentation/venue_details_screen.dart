@@ -1,5 +1,6 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
+import 'package:collegepark50_app/features/venue_details/widgets/venue_feedback_tab_widget.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import '../widgets/venue_all_details_widget.dart';
 import '../widgets/venue_card_information_widget.dart';
 import '../widgets/venue_description_tab_widget.dart';
 import '../widgets/venue_highlight_tab_widget.dart';
+import '../widgets/venue_location_tab_widget.dart';
 
 class VenueDetailsScreen extends StatefulWidget {
   final String image;
@@ -143,6 +145,8 @@ class _VenueDetailsScreenState extends State<VenueDetailsScreen> {
 
             if (selectedTabIndex == 0) VenueDescriptionTabWidget(),
             if (selectedTabIndex == 1) VenueHighlightTabWidget(),
+            if (selectedTabIndex == 2) VenueLocationTabWidget(),
+            if (selectedTabIndex == 3) VenueFeedbackTabWidget(),
           ],
         ),
       ),
