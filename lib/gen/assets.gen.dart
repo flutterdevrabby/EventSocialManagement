@@ -237,6 +237,13 @@ class $AssetsImagesGen {
   /// File path: assets/images/feed2.png
   AssetGenImage get feed2 => const AssetGenImage('assets/images/feed2.png');
 
+  /// File path: assets/images/get_direction.png
+  AssetGenImage get getDirection =>
+      const AssetGenImage('assets/images/get_direction.png');
+
+  /// File path: assets/images/map.png
+  AssetGenImage get map => const AssetGenImage('assets/images/map.png');
+
   /// File path: assets/images/no_image_available.png
   AssetGenImage get noImageAvailable =>
       const AssetGenImage('assets/images/no_image_available.png');
@@ -262,6 +269,8 @@ class $AssetsImagesGen {
     avatar,
     feed1,
     feed2,
+    getDirection,
+    map,
     noImageAvailable,
     onboard1,
     onboard2,
