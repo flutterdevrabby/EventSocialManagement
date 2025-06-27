@@ -1,7 +1,12 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
+import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../common_widgets/custom_drop_down_button.dart';
+import '../../common_widgets/custom_gradiant_button.dart';
+import '../../common_widgets/custom_outline_button.dart';
 
 class PrivacySettingScreen extends StatefulWidget {
   const PrivacySettingScreen({super.key});
@@ -11,6 +16,10 @@ class PrivacySettingScreen extends StatefulWidget {
 }
 
 class _PrivacySettingScreenState extends State<PrivacySettingScreen> {
+  List<String> languageList = ["English", "Spanish", "French"];
+
+  String? selectedLanguage;
+
   bool isOn = false;
   @override
   Widget build(BuildContext context) {
@@ -24,6 +33,7 @@ class _PrivacySettingScreenState extends State<PrivacySettingScreen> {
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -32,7 +42,8 @@ class _PrivacySettingScreenState extends State<PrivacySettingScreen> {
                   'Custom Notification Setup',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
                     color: const Color(0xFF161C24),
-                    fontSize: 16.sp,fontWeight: FontWeight.w900,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w900,
                   ),
                 ),
 
@@ -68,6 +79,58 @@ class _PrivacySettingScreenState extends State<PrivacySettingScreen> {
                         ),
                       ),
                     ),
+                  ),
+                ),
+              ],
+            ),
+            UIHelper.verticalSpace(10.h),
+            Text(
+              'You can access all your data and information from anywhere. Connect multiple devices to use Zenyora seamlessly.',
+              style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
+                color: const Color(0xFF4E576A),
+              ),
+            ),
+
+            UIHelper.verticalSpace(16.h),
+            Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
+            UIHelper.verticalSpace(16.h),
+            Text(
+              'Language',
+              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                color: const Color(0xFF161C24),
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            UIHelper.verticalSpace(10.h),
+            Text(
+              'Customize your language and region',
+              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                color: const Color(0xFF161C24),
+              ),
+            ),
+            UIHelper.verticalSpace(10.h),
+            CustomDropdownWidget(
+              items: languageList,
+              value: selectedLanguage,
+              hintText: 'Select Language',
+              onChanged: (val) {
+                setState(() {
+                  selectedLanguage = val!;
+                });
+              },
+            ),
+            UIHelper.verticalSpace(24.h),
+            Row(
+              spacing: 10.w,
+              children: [
+                Expanded(
+                  child: CustomOutlinedButton(text: "Cancel", onPressed: () {}),
+                ),
+                Expanded(
+                  child: CustomGradiantButton(
+                    buttonName: "Save Details",
+                    onPressed: () {},
                   ),
                 ),
               ],
