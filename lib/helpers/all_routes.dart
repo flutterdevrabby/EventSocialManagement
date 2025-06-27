@@ -15,10 +15,13 @@ import '../features/event_details/presentation/event_details_screen.dart';
 import '../features/event_details/widgets/full_screen_gallery_widget.dart';
 import '../features/home/widgets/all_event/all_event_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
+import '../features/location_preference/location_preference_screen.dart';
 import '../features/manage_account/manage_account_screen.dart';
 import '../features/post_page/post_page_screen.dart';
 import '../features/privacy_setting/privacy_setting_screen.dart';
 import '../features/setting/setting_screen.dart';
+import '../features/venue/presentation/venue_screen.dart';
+import '../features/venue_details/presentation/venue_details_screen.dart';
 import '../navigation_screen.dart';
 
 final class Routes {
@@ -46,6 +49,9 @@ final class Routes {
   static const String settingScreen = '/settingScreen';
   static const String manageAccountScreen = '/manageAccountScreen';
   static const String privacySettingScreen = '/privacySettingScreen';
+  static const String locationPreferencesScreen = '/locationPreferencesScreen';
+  static const String venueScreen = '/venueScreen';
+  static const String venueDetailsScreen = '/venueDetailsScreen';
 }
 
 final class RouteGenerator {
@@ -55,6 +61,42 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.venueDetailsScreen:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: VenueDetailsScreen(
+                image: args["image"],
+                venueTitle: args["venueTitle"],
+                location: args["location"],
+                venueDescription: args["venueDescription"],
+                venueRating: args["venueRating"],
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => VenueDetailsScreen(
+                    image: args["image"],
+                    venueTitle: args["venueTitle"],
+                    location: args["location"],
+                    venueDescription: args["venueDescription"],
+                    venueRating: args["venueRating"],
+                  ),
+            );
+      case Routes.venueScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: VenueScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => VenueScreen());
+      case Routes.locationPreferencesScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: LocationPreferencesScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => LocationPreferencesScreen(),
+            );
       case Routes.privacySettingScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
@@ -71,10 +113,7 @@ final class RouteGenerator {
             : CupertinoPageRoute(builder: (context) => ManageAccountScreen());
       case Routes.settingScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(
-              widget: SettingScreen(),
-              settings: settings,
-            )
+            ? _FadedTransitionRoute(widget: SettingScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => SettingScreen());
       case Routes.dashboardScreen:
         return Platform.isAndroid

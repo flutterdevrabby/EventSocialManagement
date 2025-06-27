@@ -30,8 +30,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/camera_icon.svg
   String get cameraIcon => 'assets/icons/camera_icon.svg';
 
+  /// File path: assets/icons/capacity_icon.svg
+  String get capacityIcon => 'assets/icons/capacity_icon.svg';
+
   /// File path: assets/icons/checkbox.svg
   String get checkbox => 'assets/icons/checkbox.svg';
+
+  /// File path: assets/icons/clock.svg
+  String get clock => 'assets/icons/clock.svg';
 
   /// File path: assets/icons/color_profile.svg
   String get colorProfile => 'assets/icons/color_profile.svg';
@@ -114,6 +120,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/past_event.svg
   String get pastEvent => 'assets/icons/past_event.svg';
 
+  /// File path: assets/icons/price.svg
+  String get price => 'assets/icons/price.svg';
+
   /// File path: assets/icons/profile.svg
   String get profile => 'assets/icons/profile.svg';
 
@@ -134,6 +143,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/sendd.svg
   String get sendd => 'assets/icons/sendd.svg';
+
+  /// File path: assets/icons/star_icon.svg
+  String get starIcon => 'assets/icons/star_icon.svg';
 
   /// File path: assets/icons/timer.svg
   String get timer => 'assets/icons/timer.svg';
@@ -164,7 +176,9 @@ class $AssetsIconsGen {
     backArrow,
     calIcon,
     cameraIcon,
+    capacityIcon,
     checkbox,
+    clock,
     colorProfile,
     comment,
     contact,
@@ -192,6 +206,7 @@ class $AssetsIconsGen {
     notification,
     organizerLogo,
     pastEvent,
+    price,
     profile,
     rockStart,
     search,
@@ -199,6 +214,7 @@ class $AssetsIconsGen {
     selectUser,
     send,
     sendd,
+    starIcon,
     timer,
     trendUp,
     unseenIcon,

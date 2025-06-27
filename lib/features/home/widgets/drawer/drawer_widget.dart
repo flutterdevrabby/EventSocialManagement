@@ -101,9 +101,9 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           if (title == 'Dashboard') {
             NavigationService.navigateTo(Routes.dashboardScreen);
           } else if (title == 'Calendar') {
-            NavigationService.navigateTo(Routes.connectAppScreen);
+           // NavigationService.navigateTo(Routes.connectAppScreen);
           } else if (title == 'Venue') {
-            NavigationService.navigateTo(Routes.connectAppScreen);
+            NavigationService.navigateTo(Routes.venueScreen);
           } else if (title == 'Setting') {
             NavigationService.navigateTo(Routes.settingScreen);
           }
