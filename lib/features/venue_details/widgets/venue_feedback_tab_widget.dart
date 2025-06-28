@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../common_widgets/custom_gradiant_button.dart';
-import '../../../common_widgets/custom_gradiant_outer_button .dart';
+import '../../../common_widgets/custom_gradiant_outerbutton .dart';
 import '../../../common_widgets/custom_text_form_field.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';

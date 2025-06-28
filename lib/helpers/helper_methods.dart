@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 
 import '../constants/app_constants.dart';
 import 'di.dart';
+import 'toast.dart';
 
 void showMaterialDialog(BuildContext context) {
   showDialog<bool>(
@@ -382,13 +383,22 @@ Future<void> initInternetChecker() async {
   ).onStatusChange.listen((status) {
     switch (status) {
       case InternetConnectionStatus.connected:
-        // ToastUtil.showShortToast('Data connection is available.');
+        ToastUtil.showShortToast(
+          title: 'Data connection is available.',
+          message: '',
+        );
         break;
       case InternetConnectionStatus.disconnected:
-        // ToastUtil.showNoInternetToast();
+        ToastUtil.showShortToast(
+          title: 'Please check your internet connection',
+          message: '',
+        );
         break;
       case InternetConnectionStatus.slow:
-        //  ToastUtil.showShortToast('Your internet connection is slow.');
+        ToastUtil.showShortToast(
+          title: 'Your internet connection is slow.',
+          message: '',
+        );
         break;
     }
   });

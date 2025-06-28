@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../common_widgets/custom_gradiant_button.dart';
-import '../../../../common_widgets/custom_gradiant_outer_button .dart';
+import '../../../../common_widgets/custom_gradiant_outerbutton .dart';
 import '../../../../common_widgets/custom_outline_button.dart';
 
 class HostInformationTabWidget extends StatefulWidget {

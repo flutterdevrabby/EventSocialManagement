@@ -10,6 +10,10 @@ import '../features/auth/presentation/reset_password/reset_password_screen.dart'
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 import '../features/auth/presentation/signup_otp/signup_otp_screen.dart';
 import '../features/connect_app/presentation/connect_app_screen.dart';
+import '../features/create_event/presentation/create_event_screen.dart';
+import '../features/create_event/presentation/others_screen.dart';
+import '../features/create_event/presentation/ticket_screen.dart';
+import '../features/create_event/presentation/venue_details_location_screen.dart';
 import '../features/dashboard/dashboard_screen.dart';
 import '../features/event_details/presentation/event_details_screen.dart';
 import '../features/event_details/widgets/full_screen_gallery_widget.dart';
@@ -17,6 +21,7 @@ import '../features/home/widgets/all_event/all_event_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/location_preference/location_preference_screen.dart';
 import '../features/manage_account/manage_account_screen.dart';
+import '../features/notification/notification_screen.dart';
 import '../features/post_page/post_page_screen.dart';
 import '../features/privacy_setting/privacy_setting_screen.dart';
 import '../features/setting/setting_screen.dart';
@@ -52,6 +57,12 @@ final class Routes {
   static const String locationPreferencesScreen = '/locationPreferencesScreen';
   static const String venueScreen = '/venueScreen';
   static const String venueDetailsScreen = '/venueDetailsScreen';
+  static const String createEventScreen = '/createEventScreen';
+  static const String venueDetailsLocationScreen =
+      '/venueDetailsLocationScreen';
+  static const String ticketScreen = '/ticketScreen';
+  static const String othersScreen = '/othersScreen';
+  static const String notificationScreen = '/notificationScreen';
 }
 
 final class RouteGenerator {
@@ -61,6 +72,13 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.notificationScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: NotificationScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => NotificationScreen());
       case Routes.venueDetailsScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid
@@ -84,6 +102,30 @@ final class RouteGenerator {
                     venueRating: args["venueRating"],
                   ),
             );
+      case Routes.othersScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: OthersScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => OthersScreen());
+      case Routes.ticketScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: TicketScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => TicketScreen());
+      case Routes.venueDetailsLocationScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: VenueDetailsLocationScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => VenueDetailsLocationScreen(),
+            );
+      case Routes.createEventScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: CreateEventScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => CreateEventScreen());
       case Routes.venueScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: VenueScreen(), settings: settings)
