@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../common_widgets/custom_gradiant_outer_button .dart';
+import '../../../common_widgets/custom_gradiant_outerbutton .dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';

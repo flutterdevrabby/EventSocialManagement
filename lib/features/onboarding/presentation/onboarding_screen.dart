@@ -1,13 +1,13 @@
+import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
+import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
+import 'package:collegepark50_app/constants/text_font_style.dart';
+import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
+import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-
-import '../../../common_widgets/custom_button.dart';
-import '../../../gen/assets.gen.dart';
-import '../../../gen/colors.gen.dart';
-import '../../../helpers/ui_helpers.dart';
-import '../models/onboarding_model.dart';
-import '../widgets/onboard_card_widget.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -17,103 +17,227 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  // List of onboarding Items
-  final List<OnboardingModel> onBoardingList = [
-    OnboardingModel(
-      image: Assets.images.onboard1.path,
-      title: "Get your nearby place for  geolocation map",
-      subtitle:
-          'Discover nearby places with smart geolocation map for phone charging!',
-    ),
-    OnboardingModel(
-      image: Assets.images.onboard2.path,
-      title: "Explore available slots and chargers in real time",
-      subtitle:
-          'Find Open Slots and Charging Stations Instantly for your phone charging! ',
-    ),
-    OnboardingModel(
-      image: Assets.images.onboard3.path,
-      title: "Pay and get the necessary phone charging in time",
-      subtitle: 'Seamless Payment and Instant Phone Charging at nearby place!',
-    ),
+  final PageController _pageController = PageController();
+  int currentPage = 0;
+
+  final List<String> _descriptions = [
+    'Discover the best events happening around you. Quickly browse, RSVP, and get updates.',
+    'Discover the best events happening around you. Quickly browse, RSVP, and get updates.',
+    'Discover the best events happening around you. Quickly browse, RSVP, and get updates.',
   ];
 
-  // Page view Controller
-  final PageController _pageController = PageController(initialPage: 0);
+  final List<String> _images = [
+    Assets.images.onboard1.path,
+    Assets.images.onboard2.path,
+    Assets.images.onboard3.path,
+  ];
 
-  int index = 0;
+  void _handleNext() {
+    if (currentPage < 2) {
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    } else {
+      NavigationService.navigateToReplacement(Routes.signupScreen);
+    }
+  }
+
+  void _handleSkip() {
+    NavigationService.navigateToReplacement(Routes.signupScreen);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          SafeArea(
-            child: SizedBox(
-              height: 0.6.sh,
-              child: PageView.builder(
-                controller: _pageController,
-                itemCount: onBoardingList.length,
-                onPageChanged: (value) {
-                  setState(() {
-                    index = value;
-                  });
-                },
-                itemBuilder: (_, index) {
-                  var item = onBoardingList[index];
-                  return OnboardCardWidget(
-                    subttile: item.subtitle,
-                    index: index,
-                    onBoardingList: onBoardingList,
-                    title: item.title,
-                  );
-                },
+          PageView.builder(
+            controller: _pageController,
+            itemCount: _images.length,
+            onPageChanged: (index) => setState(() => currentPage = index),
+            itemBuilder: (_, index) {
+              return Image.asset(
+                _images[index],
+                height: double.infinity,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              );
+            },
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _buildTitle(currentPage),
+                  UIHelper.verticalSpace(16.h),
+                  _buildDescription(currentPage),
+                  UIHelper.verticalSpace(48.h),
+
+                  // ✅ Smooth Page Indicator with Gradient Dot
+                  ShaderMask(
+                    shaderCallback: (Rect bounds) {
+                      return const LinearGradient(
+                        colors: [
+                          Color(0xFF38B7FF), // blue
+                          Color(0xFFCD6AD2), // purple
+                          Color(0xFFF54550), // red
+                        ],
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        tileMode: TileMode.clamp,
+                      ).createShader(bounds);
+                    },
+                    child: SmoothPageIndicator(
+                      controller: _pageController,
+                      count: _images.length,
+                      effect: ExpandingDotsEffect(
+                        expansionFactor: 3,
+                        spacing: 8.w,
+                        radius: 8.r,
+                        dotWidth: 8.w,
+                        dotHeight: 8.h,
+                        dotColor: Colors.grey, // green inactive dot
+                        activeDotColor:
+                            Colors
+                                .white, // active dot - gradient via ShaderMask
+                      ),
+                    ),
+                  ),
+
+                  UIHelper.verticalSpace(28.h),
+                  _buildButtons(),
+                ],
               ),
             ),
           ),
-
-          Spacer(),
-          // Page Indicator
-          SmoothPageIndicator(
-            controller: _pageController,
-            count: onBoardingList.length,
-            effect: ExpandingDotsEffect(
-              dotHeight: 8.h,
-              dotWidth: 8.w,
-              activeDotColor: AppColors.cFFFFFF,
-            ),
-          ),
-          UIHelper.verticalSpace(30.h),
-
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: CustomButton(
-              buttonName:
-                  index == onBoardingList.length - 1 ? "Get Started" : "Next",
-              onPressed: () {
-                if (index < onBoardingList.length - 1) {
-                  _pageController.nextPage(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeIn,
-                  );
-                } else {
-                  // Navigate to home screen or next page
-                 /*  NavigationService.navigateToUntilReplacement(
-                    Routes.signupScreen,
-                  ); */
-                }
-              },
-            ),
-          ),
-
-          TextButton(
-            onPressed: () {
-            //  NavigationService.navigateToUntilReplacement(Routes.signupScreen);
-            },
-            child: const Text("Skip", style: TextStyle(color: Colors.white)),
-          ),
         ],
       ),
+    );
+  }
+
+  Widget _buildTitle(int page) {
+    switch (page) {
+      case 0:
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Welcome to ',
+                  style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                    fontSize: 24.sp,
+                  ),
+                ),
+                GradiantTextWidget(text: 'Evaneo', fontSize: 24.sp),
+              ],
+            ),
+            UIHelper.verticalSpace(4.h),
+            Text(
+              "Let's Get Started!",
+              style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                fontSize: 24.sp,
+              ),
+            ),
+          ],
+        );
+      case 1:
+        return Column(
+          children: [
+            Text(
+              'Discover and Add',
+              style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                fontSize: 24.sp,
+              ),
+            ),
+            UIHelper.verticalSpace(4.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'New ',
+                  style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                    fontSize: 24.sp,
+                  ),
+                ),
+                GradiantTextWidget(text: 'Friends', fontSize: 24.sp),
+              ],
+            ),
+          ],
+        );
+      case 2:
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Your ',
+                  style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                    fontSize: 24.sp,
+                  ),
+                ),
+                GradiantTextWidget(text: 'Next Event ', fontSize: 24.sp),
+                Text(
+                  'is',
+                  style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                    fontSize: 24.sp,
+                  ),
+                ),
+              ],
+            ),
+            UIHelper.verticalSpace(4.h),
+            Text(
+              'One Tap Away',
+              style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                fontSize: 24.sp,
+              ),
+            ),
+          ],
+        );
+      default:
+        return const SizedBox.shrink();
+    }
+  }
+
+  Widget _buildDescription(int page) {
+    return Text(
+      _descriptions[page],
+      textAlign: TextAlign.center,
+      style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
+        color: const Color(0xFF637381),
+        fontSize: 16.sp,
+      ),
+    );
+  }
+
+  Widget _buildButtons() {
+    return Column(
+      children: [
+        CustomGradiantButton(
+          buttonName: currentPage == 2 ? "Get Started" : "Next",
+          onPressed: _handleNext,
+        ),
+        if (currentPage != 2)
+          TextButton(
+            onPressed: _handleSkip,
+            child: Text(
+              "Skip",
+              style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
+                fontSize: 16.sp,
+                color: const Color(0xFF637381),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

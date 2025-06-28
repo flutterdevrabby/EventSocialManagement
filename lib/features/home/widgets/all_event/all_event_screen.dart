@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../common_widgets/custom_gradiant_button.dart';
-import '../../../../common_widgets/custom_gradiant_outer_button .dart';
+import '../../../../common_widgets/custom_gradiant_outerbutton .dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../helpers/ui_helpers.dart';
 

@@ -21,7 +21,8 @@ void main() async {
   await GetStorage.init();
 
   diSetup();
-  // initiInternetChecker();
+
+ // initiInternetChecker();
 
   DioSingleton.instance.create();
 
@@ -90,7 +91,7 @@ class UtillScreenMobile extends StatelessWidget {
 
             onGenerateRoute: RouteGenerator.generateRoute,
 
-            home: Loading()
+            home: Loading(),
           ),
         );
       },

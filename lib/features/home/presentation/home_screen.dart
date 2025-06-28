@@ -71,7 +71,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Notification Icon
                   InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      NavigationService.navigateTo(Routes.notificationScreen);
+                    },
                     child: Container(
                       padding: EdgeInsets.all(6.sp),
                       decoration: BoxDecoration(

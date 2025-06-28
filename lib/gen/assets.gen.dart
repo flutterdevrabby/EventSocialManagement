@@ -12,6 +12,9 @@ import 'package:flutter/widgets.dart';
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/about.svg
+  String get about => 'assets/icons/about.svg';
+
   /// File path: assets/icons/active_icon.svg
   String get activeIcon => 'assets/icons/active_icon.svg';
 
@@ -32,6 +35,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/capacity_icon.svg
   String get capacityIcon => 'assets/icons/capacity_icon.svg';
+
+  /// File path: assets/icons/chat.svg
+  String get chat => 'assets/icons/chat.svg';
 
   /// File path: assets/icons/checkbox.svg
   String get checkbox => 'assets/icons/checkbox.svg';
@@ -170,6 +176,7 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<String> get values => [
+    about,
     activeIcon,
     allEvents,
     apple,
@@ -177,6 +184,7 @@ class $AssetsIconsGen {
     calIcon,
     cameraIcon,
     capacityIcon,
+    chat,
     checkbox,
     clock,
     colorProfile,

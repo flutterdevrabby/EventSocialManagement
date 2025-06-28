@@ -1,6 +1,7 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:text_gradiate/text_gradiate.dart';
 
 import '../../../common_widgets/custom_gradiant_button.dart';
+import '../../../helpers/all_routes.dart';
 import '../widgets/all_events_tab_widget.dart';
 import '../widgets/my_event_tab_widget.dart';
 import '../widgets/past_event_tab_widget.dart';
@@ -33,7 +35,6 @@ class _EventScreenState extends State<EventScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-      
         centerTitle: false,
         title: TextGradiate(
           text: Text(
@@ -68,7 +69,9 @@ class _EventScreenState extends State<EventScreen> {
 
             UIHelper.verticalSpace(16.h),
 
-            CustomGradiantButton(buttonName: 'Create Events', onPressed: () {}),
+            CustomGradiantButton(buttonName: 'Create Events', onPressed: () {
+              NavigationService.navigateTo(Routes.createEventScreen);
+            }),
 
             UIHelper.verticalSpace(16.h),
 
