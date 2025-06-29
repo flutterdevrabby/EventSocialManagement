@@ -7,10 +7,12 @@ import '../constants/text_font_style.dart';
 class GradiantTextWidget extends StatelessWidget {
   final String text;
   final double? fontSize;
+  final TextStyle? style;
   const GradiantTextWidget({
     super.key,
     required this.text,
      this.fontSize,
+     this.style,
   });
 
   @override
@@ -18,7 +20,7 @@ class GradiantTextWidget extends StatelessWidget {
     return TextGradiate(
       text: Text(
         text,
-        style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
+        style: style ??  TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
           fontSize: fontSize ?? 16.sp,
         ),
       ),

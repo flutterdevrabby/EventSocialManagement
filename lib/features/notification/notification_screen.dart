@@ -58,15 +58,15 @@ class NotificationScreen extends StatelessWidget {
                     ),
 
                     subtitle: Text(
-    '07 Sep 2020',
-    style: TextStyle(
-        color: const Color(0xFF919EAB),
-        fontSize: 12,
-        fontFamily: 'Poppins',
-        fontWeight: FontWeight.w400,
-        height: 1.50,
-    ),
-),
+                      '07 Sep 2020',
+                      style: TextStyle(
+                        color: const Color(0xFF919EAB),
+                        fontSize: 12,
+                        fontFamily: 'Poppins',
+                        fontWeight: FontWeight.w400,
+                        height: 1.50,
+                      ),
+                    ),
                     leading: SvgPicture.asset(
                       Assets.icons.chat,
                       width: 20.w,

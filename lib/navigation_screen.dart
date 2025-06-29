@@ -1,16 +1,17 @@
+import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
-import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:text_gradiate/text_gradiate.dart';
 
+import 'common_widgets/gradiant_text_widget.dart';
 import 'features/chat/presentation/chat_screen.dart';
 import 'features/event/presentation/event_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 import 'features/post_page/post_page_screen.dart';
 import 'features/profile/presentation/profile_screen.dart';
 import 'gen/colors.gen.dart';
+import 'helpers/ui_helpers.dart';
 
 class NavigationScreen extends StatefulWidget {
   const NavigationScreen({super.key});
@@ -35,22 +36,13 @@ class _NavigationScreenState extends State<NavigationScreen> {
     return Scaffold(
       body: _screenList[_index],
       bottomNavigationBar: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(30),
-          topRight: Radius.circular(30),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(30.r),
+          topRight: Radius.circular(30.r),
         ),
         child: Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            boxShadow: [
-              BoxShadow(
-                color: Color(0x66434547),
-                blurRadius: 101.80,
-                offset: Offset(0, -13),
-                spreadRadius: 0,
-              ),
-            ],
-          ),
+          padding: EdgeInsets.symmetric(vertical: 10.h),
+          decoration: const BoxDecoration(color: Colors.white),
           child: BottomNavigationBar(
             currentIndex: _index,
             onTap: (value) {
@@ -64,13 +56,22 @@ class _NavigationScreenState extends State<NavigationScreen> {
             items: List.generate(5, (i) {
               return _buildBottomNavigationBarItem(
                 icon:
-                    [
-                      Assets.icons.navHome,
-                      Assets.icons.navEvent,
-                      Assets.icons.navCreate,
-                      Assets.icons.navMessage,
-                      Assets.icons.navProfile,
-                    ][i],
+                    _index == i
+                        ? [
+                          Assets.icons.gHome,
+                          Assets.icons.gEvent,
+                          Assets.icons.navCreate, // center icon remains same
+                          Assets.icons.gInbox,
+                          Assets.icons.gProfile,
+                        ][i]
+                        : [
+                          Assets.icons.navHome,
+                          Assets.icons.navEvent,
+                          Assets.icons.navCreate,
+                          Assets.icons.navMessage,
+                          Assets.icons.navProfile,
+                        ][i],
+
                 label: ['Home', 'Event', '', 'Inbox', 'Profile'][i],
                 isSelected: _index == i,
                 isCreate: i == 2,
@@ -90,28 +91,21 @@ class _NavigationScreenState extends State<NavigationScreen> {
   }) {
     final iconWidget = SvgPicture.asset(
       icon,
-      width: isCreate ? 45.w : 30.w,
-      height: isCreate ? 45.h : 30.h,
+
+      width: isCreate ? 40.w : 24.w,
+      height: isCreate ? 40.h : 24.h,
       colorFilter:
           isCreate
               ? null
               : isSelected
               ? null
-              : const ColorFilter.mode(Colors.grey, BlendMode.srcIn),
+              : ColorFilter.mode(Color(0xFF919EAB), BlendMode.srcIn),
     );
 
     if (isCreate) {
       return BottomNavigationBarItem(
         label: '',
-        icon: Container(
-          margin: EdgeInsets.only(top: 5.h),
-          padding: EdgeInsets.all(6.w),
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.white,
-          ),
-          child: iconWidget,
-        ),
+        icon: Container(child: iconWidget),
       );
     }
 
@@ -130,27 +124,25 @@ class _NavigationScreenState extends State<NavigationScreen> {
                         AppColors.cF54650,
                       ],
                     ).createShader(
-                      Rect.fromLTWH(0, 0, bounds.width, bounds.height),
+                      Rect.fromLTWH(0.w, 0.h, bounds.width, bounds.height),
                     ),
                 child: iconWidget,
               )
               : iconWidget,
           UIHelper.verticalSpace(5.h),
           isSelected
-              ? TextGradiate(
-                text: Text(label, style: TextStyle(fontSize: 10.sp)),
-                colors: [
-                  AppColors.c38B7FF,
-                  AppColors.cCD6AD2,
-                  AppColors.cF54650,
-                ],
-                gradientType: GradientType.linear,
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
+              ? GradiantTextWidget(
+                text: label,
+                style: TextFontStyle.textStyle11c0C0C26Poppins500.copyWith(
+                  fontSize: 10.sp,
+                ),
               )
               : Text(
                 label,
-                style: TextStyle(fontSize: 10.sp, color: Colors.grey),
+                style: TextFontStyle.textStyle11c0C0C26Poppins500.copyWith(
+                  color: const Color(0xFF919EAB),
+                  fontSize: 10.sp,
+                ),
               ),
         ],
       ),
