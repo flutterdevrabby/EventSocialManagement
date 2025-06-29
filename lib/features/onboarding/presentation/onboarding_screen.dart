@@ -7,7 +7,11 @@ import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
+import '../../../gen/colors.gen.dart';
+import '../../../provider/theme_provider.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -49,6 +53,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = context.read<ThemeProvider>().isDarkMode;
     return Scaffold(
       body: Stack(
         children: [
@@ -69,14 +74,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             alignment: Alignment.bottomCenter,
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color:
+                    isDarkMode
+                        ? AppColors.scaffoldDarkBackgroundColor
+                        : AppColors.cFFFFFF,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
               ),
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _buildTitle(currentPage),
+                  _buildTitle(currentPage, isDarkMode),
                   UIHelper.verticalSpace(16.h),
                   _buildDescription(currentPage),
                   UIHelper.verticalSpace(48.h),
@@ -123,7 +131,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _buildTitle(int page) {
+  Widget _buildTitle(int page, bool isDarkMode) {
     switch (page) {
       case 0:
         return Column(
@@ -135,9 +143,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   'Welcome to ',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                     fontSize: 24.sp,
+                    color: isDarkMode ? AppColors.c0C0C26 : AppColors.cFFFFFF,
                   ),
                 ),
-                GradiantTextWidget(text: 'Evaneo', fontSize: 24.sp),
+                GradiantTextWidget(
+                  text: 'Evaneo',
+                  style: TextFontStyle.textStyle16Poppinsw600.copyWith(
+                    fontSize: 24.sp,
+                  ),
+                ),
               ],
             ),
             UIHelper.verticalSpace(4.h),
@@ -145,6 +159,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               "Let's Get Started!",
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                 fontSize: 24.sp,
+                color: isDarkMode ? AppColors.c0C0C26 : AppColors.cFFFFFF,
               ),
             ),
           ],
@@ -156,6 +171,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               'Discover and Add',
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                 fontSize: 24.sp,
+                color: isDarkMode ? AppColors.c0C0C26 : AppColors.cFFFFFF,
               ),
             ),
             UIHelper.verticalSpace(4.h),
@@ -166,9 +182,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   'New ',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                     fontSize: 24.sp,
+                    color: isDarkMode ? AppColors.c0C0C26 : AppColors.cFFFFFF,
                   ),
                 ),
-                GradiantTextWidget(text: 'Friends', fontSize: 24.sp),
+                GradiantTextWidget(
+                  text: 'Friends',
+                  style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                    fontSize: 24.sp,
+                    color: isDarkMode ? AppColors.c0C0C26 : AppColors.cFFFFFF,
+                  ),
+                ),
               ],
             ),
           ],
@@ -185,7 +208,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     fontSize: 24.sp,
                   ),
                 ),
-                GradiantTextWidget(text: 'Next Event ', fontSize: 24.sp),
+                GradiantTextWidget(
+                  text: 'Next Event ',
+                  style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
+                    fontSize: 24.sp,
+                  ),
+                ),
                 Text(
                   'is',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(

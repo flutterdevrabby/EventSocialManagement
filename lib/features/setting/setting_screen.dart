@@ -1,10 +1,12 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 import '../../constants/text_font_style.dart';
 import '../../helpers/all_routes.dart';
 import '../../helpers/navigation_service.dart';
+import '../../provider/theme_provider.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -114,39 +116,56 @@ class _SettingScreenState extends State<SettingScreen> {
               ),
 
               isSwitch
-                  ? GestureDetector(
-                    onTap: () => setState(() => isOn = !isOn),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      width: 50.w,
-                      height: 30.h,
-                      padding: EdgeInsets.all(4.sp),
-                      decoration: BoxDecoration(
-                        color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(
-                          color: Colors.grey.shade400,
-                          width: 2.w,
-                        ),
-                      ),
-                      child: AnimatedAlign(
-                        duration: const Duration(milliseconds: 300),
-                        alignment:
-                            isOn ? Alignment.centerRight : Alignment.centerLeft,
-                        child: Container(
-                          width: 22.w,
-                          height: 22.h,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(
-                              colors: [Colors.blue, Colors.purple, Colors.pink],
-                              begin: Alignment.centerLeft,
-                              end: Alignment.centerRight,
+                  ? Consumer<ThemeProvider>(
+                    builder: (context, provider, child) {
+                      return GestureDetector(
+                        onTap: () {
+                         /*  setState(() {
+                            isOn = !isOn;
+                            provider.toggleTheme(isOn);
+                          }); */
+
+                           provider.toggleTheme(!provider.isDarkMode);
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 300),
+                          width: 50.w,
+                          height: 30.h,
+                          padding: EdgeInsets.all(4.sp),
+                          decoration: BoxDecoration(
+                            color: Colors.transparent,
+                            borderRadius: BorderRadius.circular(20.r),
+                            border: Border.all(
+                              color: Colors.grey.shade400,
+                              width: 2.w,
+                            ),
+                          ),
+                          child: AnimatedAlign(
+                            duration: const Duration(milliseconds: 300),
+                            alignment:
+                                provider.isDarkMode
+                                    ? Alignment.centerRight
+                                    : Alignment.centerLeft,
+                            child: Container(
+                              width: 22.w,
+                              height: 22.h,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: LinearGradient(
+                                  colors: [
+                                    Colors.blue,
+                                    Colors.purple,
+                                    Colors.pink,
+                                  ],
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   )
                   : SizedBox.shrink(),
             ],

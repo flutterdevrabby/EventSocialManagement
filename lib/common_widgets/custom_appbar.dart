@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 import '../constants/text_font_style.dart';
 import '../gen/colors.gen.dart';
 import '../helpers/navigation_service.dart';
+import '../provider/theme_provider.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? titleText;
@@ -33,6 +35,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = context.read<ThemeProvider>().isDarkMode;
     return AppBar(
       leading:
           leading ??
@@ -40,18 +43,20 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               ? BackButton(
                 color: AppColors.c000000,
                 onPressed: () {
-                  NavigationService.goBack;
+                  NavigationService.goBack;      
                 },
               )
               : null),
 
       title: title ??  Text(
         titleText ?? '',
-        style: style ?? TextFontStyle.textStyle20c212B36PoppinsW600,
+        style: style ??  TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
+          color: isDarkMode ? AppColors.cFFFFFF :  AppColors.c212B36
+        ),
       ),
       centerTitle: centerTitle,
       automaticallyImplyLeading: automaticallyImplyLeading,
-      foregroundColor: foregroundColor ?? AppColors.c000000,
+     // foregroundColor: foregroundColor ?? AppColors.c000000,
       actions: actions,
 
       backgroundColor: backgroundColor ?? AppColors.cF0F0F0,

@@ -87,6 +87,7 @@
    <!-- Initial Colors Start -->
     <color name="scaffoldColor">#FF071112</color>
     <color name="scaffoldBackgroundColor">#FFF0F0F0</color>
+    <color name="scaffoldDarkBackgroundColor">#FF0E0F11</color>
     <color name="allPrimaryColor">#FF107631</color>
     <color name="secondaryColor">#FFFFB75A</color>
     <color name="primaruDarki">#FF02BF65</color>
@@ -250,6 +251,7 @@
     <color name="c38B7FF">#FF38B7FF</color>
     <color name="cCD6AD2">#FFCD6AD2</color>
     <color name="cF54650">#FFF54650</color>
+    <color name="c212B36">#FF212B36</color>
 
     <!-- Instat App Colors End -->
 

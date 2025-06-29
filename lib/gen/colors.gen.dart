@@ -73,6 +73,9 @@ class AppColors {
   /// Color: #211e1e
   static const Color c211e1e = Color(0xFF211E1E);
 
+  /// Color: #FF212B36
+  static const Color c212B36 = Color(0xFF212B36);
+
   /// Color: #FF24265F
   static const Color c24265F = Color(0xFF24265F);
 
@@ -474,6 +477,9 @@ class AppColors {
 
   /// Color: #FF071112
   static const Color scaffoldColor = Color(0xFF071112);
+
+  /// Color: #FF0E0F11
+  static const Color scaffoldDarkBackgroundColor = Color(0xFF0E0F11);
 
   /// Color: #FFFFB75A
   static const Color secondaryColor = Color(0xFFFFB75A);

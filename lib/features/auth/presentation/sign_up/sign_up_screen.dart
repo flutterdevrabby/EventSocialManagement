@@ -16,6 +16,7 @@ import '../../../../gen/assets.gen.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
+import '../../../../provider/theme_provider.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -43,8 +44,14 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
+     final isDarkMode = context.read<ThemeProvider>().isDarkMode;
     return Scaffold(
-      appBar: CustomAppBar(actions: [], titleText: 'Sign Up', centerTitle: false),
+      appBar: CustomAppBar(
+        actions: [],
+        titleText: 'Sign Up',
+        centerTitle: false,
+        
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         physics: BouncingScrollPhysics(),
@@ -318,7 +325,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         style: TextFontStyle.textStyle14c0C0C26Poppins400
                             .copyWith(
                               color: const Color(0xFF16171D),
-   decoration: TextDecoration.underline,
+                              decoration: TextDecoration.underline,
                               fontWeight: FontWeight.w700,
                             ),
                         recognizer:

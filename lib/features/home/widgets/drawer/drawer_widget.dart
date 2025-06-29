@@ -1,6 +1,10 @@
+import 'dart:developer';
+
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
+import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/di.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
@@ -55,20 +59,34 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                       Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
 
                       // Menu Items
-                      _buildNavItem('Dashboard'),
-                      _buildNavItem('Calendar'),
-                      _buildNavItem('Venue'),
-                      _buildNavItem('Setting'),
+// 
+                    ...(appData.read(kKeyAccountType) == '0'
+                        ? [
+                            _buildNavItem('Setting'),
+                          ]
+                        : [
+                            _buildNavItem('Dashboard'),
+                            _buildNavItem('Calendar'),
+                            _buildNavItem('Venue'),
+                            _buildNavItem('Setting'),
+                          ]),
 
                       const Spacer(),
 
                       Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
 
                       Padding(
-                        padding: EdgeInsets.only(top: 10.h, bottom: 20.h, left: 20.w,right: 20.w),
+                        padding: EdgeInsets.only(
+                          top: 10.h,
+                          bottom: 20.h,
+                          left: 20.w,
+                          right: 20.w,
+                        ),
                         child: CustomGradiantButton(
                           buttonName: 'Log out',
-                          onPressed: () {},
+                          onPressed: () {
+                            log(appData.read(kKeyAccountType));
+                          },
                         ),
                       ),
                     ],
@@ -95,13 +113,13 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           });
 
           // Optionally close drawer and navigate:
-         // Navigator.pop(context);
+          // Navigator.pop(context);
 
           // Then navigate to different routes based on title
           if (title == 'Dashboard') {
             NavigationService.navigateTo(Routes.dashboardScreen);
           } else if (title == 'Calendar') {
-           // NavigationService.navigateTo(Routes.connectAppScreen);
+            // NavigationService.navigateTo(Routes.connectAppScreen);
           } else if (title == 'Venue') {
             NavigationService.navigateTo(Routes.venueScreen);
           } else if (title == 'Setting') {

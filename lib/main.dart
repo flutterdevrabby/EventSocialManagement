@@ -1,4 +1,5 @@
 import 'package:auto_animated/auto_animated.dart';
+import 'package:collegepark50_app/helpers/app_theme.dart';
 import 'package:collegepark50_app/loading_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,14 +7,13 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
 
-import 'constants/custome_theme.dart';
-import 'gen/colors.gen.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
 import 'helpers/navigation_service.dart';
 import 'helpers/register_provider.dart';
 import 'networks/dio/dio.dart';
+import 'provider/theme_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,7 +22,7 @@ void main() async {
 
   diSetup();
 
- // initiInternetChecker();
+  // initiInternetChecker();
 
   DioSingleton.instance.create();
 
@@ -62,6 +62,7 @@ class UtillScreenMobile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Provider.of<ThemeProvider>(context);
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       minTextAdapt: true,
@@ -73,7 +74,8 @@ class UtillScreenMobile extends StatelessWidget {
             showMaterialDialog(context);
           },
           child: GetMaterialApp(
-            theme: ThemeData(
+            theme: theme.isDarkMode ? dark : light,
+            /* ThemeData(
               unselectedWidgetColor: Colors.white,
               primarySwatch: CustomTheme.kToDark,
               useMaterial3: false,
@@ -82,7 +84,7 @@ class UtillScreenMobile extends StatelessWidget {
                 color: AppColors.scaffoldBackgroundColor,
                 elevation: 0,
               ),
-            ),
+            ), */
             debugShowCheckedModeBanner: false,
             builder: (context, widget) {
               return MediaQuery(data: MediaQuery.of(context), child: widget!);

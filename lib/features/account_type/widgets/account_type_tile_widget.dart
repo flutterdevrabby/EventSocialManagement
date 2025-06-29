@@ -1,5 +1,3 @@
-// account_type_tile_widget.dart
-
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/features/account_type/widgets/gradiant_checkbox_widgte.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
