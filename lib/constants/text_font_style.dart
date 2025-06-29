@@ -15,6 +15,12 @@ class TextFontStyle {
     fontFamily: 'Poppins',
     fontWeight: FontWeight.w600,
   );
+  static final textStyle16Poppinsw600 = TextStyle(
+  
+    fontSize: 16.sp,
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w600,
+  );
 
   static final textStyle30c0D0140DmSans700 = TextStyle(
     fontFamily: 'DmSans',

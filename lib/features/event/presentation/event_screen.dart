@@ -1,12 +1,14 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
+import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
+import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/di.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:text_gradiate/text_gradiate.dart';
 
 import '../../../common_widgets/custom_gradiant_button.dart';
 import '../../../helpers/all_routes.dart';
@@ -23,38 +25,33 @@ class EventScreen extends StatefulWidget {
 }
 
 class _EventScreenState extends State<EventScreen> {
-  final List<Map<String, dynamic>> _tabList = [
-    {'icon': Assets.icons.allEvents, 'text': "All Events"},
-    {'icon': Assets.icons.upcommingEvent, 'text': "Upcoming Events"},
-    {'icon': Assets.icons.pastEvent, 'text': "Past Events"},
-    {'icon': Assets.icons.myEvent, 'text': "My Events"},
-  ];
-
   int selectedTabIndex = 0;
+
+  List<Map<String, dynamic>> get tabList {
+    final String accountType = appData.read(kKeyAccountType).toString();
+    return [
+      {'icon': Assets.icons.allEvents, 'text': "All Events"},
+      {'icon': Assets.icons.upcommingEvent, 'text': "Upcoming Events"},
+      {'icon': Assets.icons.pastEvent, 'text': "Past Events"},
+      if (accountType != '0')
+        {'icon': Assets.icons.myEvent, 'text': "My Events"},
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
+    final String accountType = appData.read(kKeyAccountType).toString();
+
     return Scaffold(
       appBar: CustomAppBar(
         centerTitle: false,
-        title: TextGradiate(
-          text: Text(
-            'Event',
-            style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
-              fontSize: 22.sp,
-            ),
+        title: GradiantTextWidget(
+          text: 'Event',
+          style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
+            fontSize: 22.sp,
           ),
-          colors: [
-            const Color(0xFF38B7FF),
-            const Color(0xFFCD6AD2),
-            const Color(0xFFF54550),
-          ],
-          gradientType: GradientType.linear,
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          tileMode: TileMode.clamp,
         ),
       ),
-
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
@@ -66,21 +63,25 @@ class _EventScreenState extends State<EventScreen> {
                 color: const Color(0xFF4E576A),
               ),
             ),
+            UIHelper.verticalSpace(16.h),
+
+            // Show button only when accountType is not 0
+            if (accountType != '0')
+              CustomGradiantButton(
+                buttonName: 'Create Events',
+                onPressed: () {
+                  NavigationService.navigateTo(Routes.createEventScreen);
+                },
+              ),
 
             UIHelper.verticalSpace(16.h),
 
-            CustomGradiantButton(buttonName: 'Create Events', onPressed: () {
-              NavigationService.navigateTo(Routes.createEventScreen);
-            }),
-
-            UIHelper.verticalSpace(16.h),
-
-            // Custom Tabbar
+            /// Custom Tabbar
             SizedBox(
               height: 40.h,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
-                itemCount: _tabList.length,
+                itemCount: tabList.length,
                 itemBuilder: (context, index) {
                   final bool isSelected = selectedTabIndex == index;
                   return Padding(
@@ -95,42 +96,30 @@ class _EventScreenState extends State<EventScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           SvgPicture.asset(
-                            _tabList[index]['icon'],
+                            tabList[index]['icon'],
                             width: 20.w,
                             height: 20.h,
                             fit: BoxFit.cover,
                             colorFilter: ColorFilter.mode(
                               isSelected
-                                  ? Color(0xFFCD6AD2)
+                                  ? const Color(0xFFCD6AD2)
                                   : const Color(0xFF454F5B),
                               BlendMode.srcIn,
                             ),
                           ),
-
-                          UIHelper.horizontalSpace((6.w)),
+                          UIHelper.horizontalSpace(6.w),
                           isSelected
-                              ? TextGradiate(
-                                text: Text(
-                                  _tabList[index]['text'],
-                                  style: TextFontStyle
-                                      .textStyle16c212B36Poppinsw600
-                                      .copyWith(
-                                        color: const Color(0xFFF54550),
-                                        fontSize: 14.sp,
-                                      ),
-                                ),
-                                colors: const [
-                                  Color(0xFF38B7FF),
-                                  Color(0xFFCD6AD2),
-                                  Color(0xFFF54550),
-                                ],
-                                gradientType: GradientType.linear,
-                                begin: Alignment.centerLeft,
-                                end: Alignment.centerRight,
-                                tileMode: TileMode.clamp,
+                              ? GradiantTextWidget(
+                                text: tabList[index]['text'],
+                                style: TextFontStyle
+                                    .textStyle16c212B36Poppinsw600
+                                    .copyWith(
+                                      color: const Color(0xFFF54550),
+                                      fontSize: 14.sp,
+                                    ),
                               )
                               : Text(
-                                _tabList[index]['text'],
+                                tabList[index]['text'],
                                 style: TextFontStyle
                                     .textStyle16c212B36Poppinsw600
                                     .copyWith(
@@ -146,82 +135,96 @@ class _EventScreenState extends State<EventScreen> {
               ),
             ),
 
-            // Tab Bar View
-            if (selectedTabIndex == 0)
-              ListView.builder(
-                itemCount: 10,
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemBuilder: (_, index) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.h),
-                    child: AllEventsTabWidget(
-                      image: Assets.images.feed1.path,
-                      musicTitle: 'Music Festival',
-                      location:
-                          'New School Tishman Auditorium 63 5th Ave, New York',
-                      dateTime: 'Jan 6 2025 8:00pm',
-                    ),
-                  );
-                },
-              )
-            else if (selectedTabIndex == 1)
-              ListView.builder(
-                itemCount: 10,
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemBuilder: (_, index) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.h),
-                    child: UpCommingEventWidget(
-                      image: Assets.images.feed1.path,
-                      musicTitle: 'Music Festival',
-                      location:
-                          'New School Tishman Auditorium 63 5th Ave, New York',
-                      dateTime: 'Jan 6 2025 8:00pm',
-                    ),
-                  );
-                },
-              )
-            else if (selectedTabIndex == 2)
-              ListView.builder(
-                itemCount: 10,
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemBuilder: (_, index) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.h),
-                    child: PastEventTabWidget(
-                      image: Assets.images.feed1.path,
-                      musicTitle: 'Music Festival',
-                      location:
-                          'New School Tishman Auditorium 63 5th Ave, New York',
-                      dateTime: 'Jan 6 2025 8:00pm',
-                    ),
-                  );
-                },
-              )
-            else
-              ListView.builder(
-                itemCount: 10,
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemBuilder: (_, index) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.h),
-                    child: MyEventTabWidget(
-                      image: Assets.images.feed1.path,
-                      musicTitle: 'Music Festival',
-                      location:
-                          'New School Tishman Auditorium 63 5th Ave, New York',
-                      dateTime: 'Jan 6 2025 8:00pm',
-                    ),
-                  );
-                },
-              ),
+            UIHelper.verticalSpace(12.h),
+
+            /// Tab View
+            if (tabList[selectedTabIndex]['text'] == 'All Events')
+              _buildAllEventsTab()
+            else if (tabList[selectedTabIndex]['text'] == 'Upcoming Events')
+              _buildUpcomingEventsTab()
+            else if (tabList[selectedTabIndex]['text'] == 'Past Events')
+              _buildPastEventsTab()
+            else if (tabList[selectedTabIndex]['text'] == 'My Events')
+              _buildMyEventsTab(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildAllEventsTab() {
+    return ListView.builder(
+      itemCount: 10,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (_, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: 10.h),
+          child: AllEventsTabWidget(
+            image: Assets.images.feed1.path,
+            musicTitle: 'Music Festival',
+            location: 'New School Tishman Auditorium 63 5th Ave, New York',
+            dateTime: 'Jan 6 2025 8:00pm',
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildUpcomingEventsTab() {
+    return ListView.builder(
+      itemCount: 10,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (_, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: 10.h),
+          child: UpCommingEventWidget(
+            image: Assets.images.feed1.path,
+            musicTitle: 'Music Festival',
+            location: 'New School Tishman Auditorium 63 5th Ave, New York',
+            dateTime: 'Jan 6 2025 8:00pm',
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildPastEventsTab() {
+    return ListView.builder(
+      itemCount: 10,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (_, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: 10.h),
+          child: PastEventTabWidget(
+            image: Assets.images.feed1.path,
+            musicTitle: 'Music Festival',
+            location: 'New School Tishman Auditorium 63 5th Ave, New York',
+            dateTime: 'Jan 6 2025 8:00pm',
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildMyEventsTab() {
+    return ListView.builder(
+      itemCount: 10,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (_, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: 10.h),
+          child: MyEventTabWidget(
+            image: Assets.images.feed1.path,
+            musicTitle: 'Music Festival',
+            location: 'New School Tishman Auditorium 63 5th Ave, New York',
+            dateTime: 'Jan 6 2025 8:00pm',
+          ),
+        );
+      },
     );
   }
 }

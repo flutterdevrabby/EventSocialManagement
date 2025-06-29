@@ -1,10 +1,14 @@
+import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:text_gradiate/text_gradiate.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../gen/colors.gen.dart';
+import '../../../../provider/theme_provider.dart';
 
 class FeedCardWidget extends StatefulWidget {
   final String userPhoto;
@@ -39,6 +43,7 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = context.read<ThemeProvider>().isDarkMode;
     int totalImages = widget.imageList.length;
     int visibleCount =
         _showAllImages ? totalImages : (totalImages >= 2 ? 2 : totalImages);
@@ -48,9 +53,13 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
       width: double.infinity,
       padding: EdgeInsets.all(16.sp),
       decoration: ShapeDecoration(
-        color: Colors.white,
+        color:
+            isDarkMode ? AppColors.scaffoldDarkBackgroundColor : Colors.white,
         shape: RoundedRectangleBorder(
-          side: BorderSide(width: 1.w, color: const Color(0xFFDFE3E8)),
+          side: BorderSide(
+            width: 1.w,
+            color: isDarkMode ? Color(0xFF474E57) : const Color(0xFFDFE3E8),
+          ),
           borderRadius: BorderRadius.circular(16.r),
         ),
       ),
@@ -76,13 +85,21 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                   children: [
                     Text(
                       widget.userName,
-                      style: TextFontStyle.textStyle16c212B36Poppinsw600,
+                      style: TextFontStyle.textStyle16c212B36Poppinsw600
+                          .copyWith(
+                            color:
+                                isDarkMode ? Colors.white : AppColors.c212B36,
+                          ),
                     ),
                     Text(
                       widget.time,
                       style: TextFontStyle.textStyle16c212B36Poppinsw600
                           .copyWith(
-                            color: const Color(0xFF919EAB),
+                            color:
+                                isDarkMode
+                                    ? Color(0xFFA7B0B9)
+                                    : Color(0xFF919EAB),
+
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w400,
                           ),
@@ -99,7 +116,7 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
           Text(
             widget.caption,
             style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
-              color: const Color(0xFF454F5B),
+              color: isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF919EAB),
               fontSize: 14.sp,
               fontWeight: FontWeight.w400,
             ),
@@ -114,24 +131,13 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
             children:
                 widget.tagList
                     .map(
-                      (tag) => TextGradiate(
-                        text: Text(
-                          tag,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 12.sp,
-                            fontFamily: 'Poppins',
-                          ),
+                      (tag) => GradiantTextWidget(
+                        text: tag,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 12.sp,
+                          fontFamily: 'Poppins',
                         ),
-                        colors: [
-                          Color(0xFF38B7FF),
-                          Color(0xFFCD6AD2),
-                          Color(0xFFF54650),
-                        ],
-                        gradientType: GradientType.linear,
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        tileMode: TileMode.clamp,
                       ),
                     )
                     .toList(),
@@ -194,7 +200,10 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                             '+$remaining',
                             style: TextFontStyle.textStyle16c212B36Poppinsw600
                                 .copyWith(
-                                  color: Colors.white,
+                                  color:
+                                      isDarkMode
+                                          ? AppColors.cFFFFFF
+                                          : AppColors.cFFFFFF,
                                   fontWeight: FontWeight.bold,
                                 ),
                           ),
@@ -206,7 +215,10 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
             ),
 
           UIHelper.verticalSpace(16.h),
-          Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
+          Divider(
+            color: isDarkMode ? Color(0xFF474E57) : Color(0xFFDFE3E8),
+            thickness: 1.w,
+          ),
           UIHelper.verticalSpace(16.h),
 
           // Like, Comment, Share Row
@@ -222,7 +234,16 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                     ),
                     UIHelper.horizontalSpace(5.w),
 
-                    Text("${widget.totalLike} Likes"),
+                    Text(
+                      "${widget.totalLike} Likes",
+                      style: TextFontStyle.textStyle12c000000Poppins400
+                          .copyWith(
+                            color:
+                                isDarkMode
+                                    ? Color(0xFFC4CDD5)
+                                    : Color(0xFF637381),
+                          ),
+                    ),
                   ],
                 ),
                 UIHelper.horizontalSpace(10.w),
@@ -236,7 +257,17 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                       height: 20.h,
                     ),
                     UIHelper.horizontalSpace(5.w),
-                    Text("${widget.totalComments} Comment"),
+
+                    Text(
+                      "${widget.totalComments} Comment",
+                      style: TextFontStyle.textStyle12c000000Poppins400
+                          .copyWith(
+                            color:
+                                isDarkMode
+                                    ? Color(0xFFC4CDD5)
+                                    : Color(0xFF637381),
+                          ),
+                    ),
                   ],
                 ),
                 UIHelper.horizontalSpace(10.w),
@@ -250,7 +281,16 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                       height: 20.h,
                     ),
                     UIHelper.horizontalSpace(5.w),
-                    Text("${widget.totalShare} Share"),
+                    Text(
+                      "${widget.totalShare} Share",
+                      style: TextFontStyle.textStyle12c000000Poppins400
+                          .copyWith(
+                            color:
+                                isDarkMode
+                                    ? Color(0xFFC4CDD5)
+                                    : Color(0xFF637381),
+                          ),
+                    ),
                   ],
                 ),
               ],

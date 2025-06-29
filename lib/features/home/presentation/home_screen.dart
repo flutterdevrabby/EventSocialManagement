@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/all_routes.dart';
@@ -6,8 +8,10 @@ import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 import 'package:text_gradiate/text_gradiate.dart';
 
+import '../../../provider/theme_provider.dart';
 import '../widgets/discover_tab/discover_tab_widget.dart';
 import '../widgets/drawer/drawer_widget.dart';
 import '../widgets/feed_tab/feed_tab_widget.dart';
@@ -26,6 +30,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+ final isDarkMode = context.read<ThemeProvider>().isDarkMode;
+    log(">>>>>>>> ${isDarkMode.toString()}");
     return Scaffold(
       endDrawer: DrawerWidget(),
       body: SingleChildScrollView(

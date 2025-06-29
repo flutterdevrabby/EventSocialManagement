@@ -74,6 +74,8 @@ const String kKeyAvatar = 'avatar';
 const String kKeyPostId = 'post_id';
 
 //old
+
+const String kKeyAccountType = 'account_type';
 const String kKeyJsonObject = 'json_object';
 const String kKeyJsonArray = 'json_array';
 const String kKeyStringData = 'string_data';
