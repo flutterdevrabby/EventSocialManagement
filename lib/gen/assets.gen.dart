@@ -72,6 +72,18 @@ class $AssetsIconsGen {
   /// File path: assets/icons/eye_on.svg
   String get eyeOn => 'assets/icons/eye_on.svg';
 
+  /// File path: assets/icons/g_event.svg
+  String get gEvent => 'assets/icons/g_event.svg';
+
+  /// File path: assets/icons/g_home.svg
+  String get gHome => 'assets/icons/g_home.svg';
+
+  /// File path: assets/icons/g_inbox.svg
+  String get gInbox => 'assets/icons/g_inbox.svg';
+
+  /// File path: assets/icons/g_profile.svg
+  String get gProfile => 'assets/icons/g_profile.svg';
+
   /// File path: assets/icons/gallery.svg
   String get gallery => 'assets/icons/gallery.svg';
 
@@ -196,6 +208,10 @@ class $AssetsIconsGen {
     eventIcon,
     eyeOff,
     eyeOn,
+    gEvent,
+    gHome,
+    gInbox,
+    gProfile,
     gallery,
     gmail,
     google,

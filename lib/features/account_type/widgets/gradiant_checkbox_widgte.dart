@@ -49,7 +49,7 @@ class _GradientCheckboxWidgetState extends State<GradientCheckboxWidget> {
 
         child:
             widget.value
-                ? Icon(Icons.check, color: Colors.white, size: 18)
+                ? Icon(Icons.check, color: Colors.white, size: 18.sp)
                 : null,
       ),
     );

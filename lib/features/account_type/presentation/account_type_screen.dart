@@ -132,7 +132,19 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
             UIHelper.verticalSpace(20.h),
 
             /// Buttons
-            Row(
+            CustomButton(
+              buttonName: 'Continue',
+              onPressed: () {
+                if (selectedIndex == -1) {
+                  setState(() {
+                    showError = true;
+                  });
+                } else {
+                  NavigationService.navigateTo(Routes.connectAppScreen);
+                }
+              },
+            ),
+            /* Row(
               children: [
                 Expanded(
                   child: CustomButton(
@@ -162,7 +174,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                   ),
                 ),
               ],
-            ),
+            ), */
           ],
         ),
       ),
