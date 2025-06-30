@@ -20,7 +20,7 @@ class TicketScreen extends StatefulWidget {
 }
 
 class _TicketScreenState extends State<TicketScreen> {
-  var _shareCapacityList = ["1", "2"];
+  final _shareCapacityList = ["1", "2"];
   String? selectCapacity;
   @override
   Widget build(BuildContext context) {
