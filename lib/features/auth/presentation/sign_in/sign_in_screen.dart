@@ -15,6 +15,7 @@ import '../../../../constants/text_font_style.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
+import '../../../../provider/theme_provider.dart';
 
 class SigninScreen extends StatefulWidget {
   const SigninScreen({super.key});
@@ -31,162 +32,166 @@ class _SigninScreenState extends State<SigninScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(actions: [], titleText: 'Sign In', centerTitle: false),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        physics: BouncingScrollPhysics(),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              UIHelper.verticalSpace(10.h),
-
-              Text(
-                'Sign In now to begin an amazing journey',
-                style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                  color: const Color(0xFF454F5B),
-                  fontSize: 14.sp,
-                ),
-              ),
-
-              UIHelper.verticalSpace(20.h),
-
-              Text(
-                'Sign In Your Account',
-                style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                  color: const Color(0xFF161C24),
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-
-              UIHelper.verticalSpace(20.h),
-
-              // Email
-              Text('Email', style: TextFontStyle.textStyle14c111A2CPoppins500),
-              UIHelper.verticalSpace(8.h),
-              CustomTextFormField(
-                controller: _emailController,
-                hintText: 'Email',
-                validator: emailValidator,
-                keyboardType: TextInputType.emailAddress,
-                textInputAction: TextInputAction.next,
-              ),
-
-              UIHelper.verticalSpace(12.h),
-              // Password
-              Text(
-                'Password',
-                style: TextFontStyle.textStyle14c111A2CPoppins500,
-              ),
-              UIHelper.verticalSpace(8.h),
-              Consumer<LoginProvider>(
-                builder: (context, provider, child) {
-                  return CustomTextFormField(
-                    obscureText: !provider.passwordVisible,
-                    validator: passwordValidator,
-                    keyboardType: TextInputType.visiblePassword,
-                    controller: _passwordController,
-                    hintText: 'Password',
-                    suffixIcon: IconButton(
-                      onPressed: provider.togglePasswordVisibility,
-                      icon: SvgPicture.asset(
-                        provider.passwordVisible
-                            ? Assets.icons.eyeOn
-                            : Assets.icons.eyeOff,
-                        width: 20.w,
-                        height: 20.h,
-                        fit: BoxFit.none,
-                      ),
-                    ),
-
-                    textInputAction: TextInputAction.next,
-                  );
-                },
-              ),
-
-              UIHelper.verticalSpace(16.h),
-
-              InkWell(
-                onTap: () {
-                  NavigationService.navigateTo(Routes.forgetPasswordScreen);
-                },
-                child: Text(
-                  'Forgot Password?',
-                  textAlign: TextAlign.right,
-                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFFF54550),
-                  ),
-                ),
-              ),
-
-              UIHelper.verticalSpace(20.h),
-
-              CustomButton(
-                buttonName: 'Sign In',
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {}
-                },
-              ),
-
-              UIHelper.verticalSpace(16.h),
-
-              Align(
-                alignment: Alignment.center,
-                child: Text(
-                  'Or sign in with',
-                  textAlign: TextAlign.center,
-                  style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
-                    color: const Color(0xFF212B36),
-                  ),
-                ),
-              ),
-              UIHelper.verticalSpace(12.h),
-
-              SocialWidget(applePressed: () {}, googlePressed: () {}),
-
-              UIHelper.verticalSpace(30.h),
-
-              Align(
-                alignment: Alignment.center,
-                child: Text.rich(
-                  textAlign: TextAlign.center,
-                  TextSpan(
-                    text: "Don't have an account? ",
-                    style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
+    return Consumer<ThemeProvider>(
+      builder: (context, provider, child) {
+        return Scaffold(
+          appBar: CustomAppBar(actions: [], titleText: 'Sign In', centerTitle: false, isDarkMode: provider.isDarkMode,),
+          body: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            physics: BouncingScrollPhysics(),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  UIHelper.verticalSpace(10.h),
+        
+                  Text(
+                    'Sign In now to begin an amazing journey',
+                    style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
                       color: const Color(0xFF454F5B),
+                      fontSize: 14.sp,
                     ),
-                    children: <TextSpan>[
-                      TextSpan(
-                        text: 'SIGN UP',
-                        style: TextFontStyle.textStyle14c0C0C26Poppins400
-                            .copyWith(
-                                color: const Color(0xFF16171D),
-                                decoration: TextDecoration.underline,
-                                fontWeight: FontWeight.w700,
-                            ),
-
-                          recognizer:
-                            TapGestureRecognizer()
-                              ..onTap = () {
-                                NavigationService.navigateToUntilReplacement(
-                                  Routes.signupScreen,
-                                ); 
-                              },
-                      ),
-                    ],
                   ),
-                ),
+        
+                  UIHelper.verticalSpace(20.h),
+        
+                  Text(
+                    'Sign In Your Account',
+                    style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                      color: const Color(0xFF161C24),
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+        
+                  UIHelper.verticalSpace(20.h),
+        
+                  // Email
+                  Text('Email', style: TextFontStyle.textStyle14c111A2CPoppins500),
+                  UIHelper.verticalSpace(8.h),
+                  CustomTextFormField(
+                    controller: _emailController,
+                    hintText: 'Email',
+                    validator: emailValidator,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                  ),
+        
+                  UIHelper.verticalSpace(12.h),
+                  // Password
+                  Text(
+                    'Password',
+                    style: TextFontStyle.textStyle14c111A2CPoppins500,
+                  ),
+                  UIHelper.verticalSpace(8.h),
+                  Consumer<LoginProvider>(
+                    builder: (context, provider, child) {
+                      return CustomTextFormField(
+                        obscureText: !provider.passwordVisible,
+                        validator: passwordValidator,
+                        keyboardType: TextInputType.visiblePassword,
+                        controller: _passwordController,
+                        hintText: 'Password',
+                        suffixIcon: IconButton(
+                          onPressed: provider.togglePasswordVisibility,
+                          icon: SvgPicture.asset(
+                            provider.passwordVisible
+                                ? Assets.icons.eyeOn
+                                : Assets.icons.eyeOff,
+                            width: 20.w,
+                            height: 20.h,
+                            fit: BoxFit.none,
+                          ),
+                        ),
+        
+                        textInputAction: TextInputAction.next,
+                      );
+                    },
+                  ),
+        
+                  UIHelper.verticalSpace(16.h),
+        
+                  InkWell(
+                    onTap: () {
+                      NavigationService.navigateTo(Routes.forgetPasswordScreen);
+                    },
+                    child: Text(
+                      'Forgot Password?',
+                      textAlign: TextAlign.right,
+                      style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFFF54550),
+                      ),
+                    ),
+                  ),
+        
+                  UIHelper.verticalSpace(20.h),
+        
+                  CustomButton(
+                    buttonName: 'Sign In',
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {}
+                    },
+                  ),
+        
+                  UIHelper.verticalSpace(16.h),
+        
+                  Align(
+                    alignment: Alignment.center,
+                    child: Text(
+                      'Or sign in with',
+                      textAlign: TextAlign.center,
+                      style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
+                        color: const Color(0xFF212B36),
+                      ),
+                    ),
+                  ),
+                  UIHelper.verticalSpace(12.h),
+        
+                  SocialWidget(applePressed: () {}, googlePressed: () {}),
+        
+                  UIHelper.verticalSpace(30.h),
+        
+                  Align(
+                    alignment: Alignment.center,
+                    child: Text.rich(
+                      textAlign: TextAlign.center,
+                      TextSpan(
+                        text: "Don't have an account? ",
+                        style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
+                          color: const Color(0xFF454F5B),
+                        ),
+                        children: <TextSpan>[
+                          TextSpan(
+                            text: 'SIGN UP',
+                            style: TextFontStyle.textStyle14c0C0C26Poppins400
+                                .copyWith(
+                                    color: const Color(0xFF16171D),
+                                    decoration: TextDecoration.underline,
+                                    fontWeight: FontWeight.w700,
+                                ),
+        
+                              recognizer:
+                                TapGestureRecognizer()
+                                  ..onTap = () {
+                                    NavigationService.navigateToUntilReplacement(
+                                      Routes.signupScreen,
+                                    ); 
+                                  },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+        
+                  UIHelper.verticalSpaceSemiLarge,
+                ],
               ),
-
-              UIHelper.verticalSpaceSemiLarge,
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      }
     );
   }
 }

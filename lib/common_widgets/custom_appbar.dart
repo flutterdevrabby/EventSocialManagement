@@ -18,6 +18,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool centerTitle;
   final double height;
   final Widget? leading;
+  final bool isDarkMode;
 
   const CustomAppBar({
     super.key,
@@ -30,6 +31,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.foregroundColor,
     this.style,
     this.leading,
+    required this.isDarkMode,
     this.height = 60,
   });
 
@@ -41,25 +43,31 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           leading ??
           (automaticallyImplyLeading
               ? BackButton(
-                color: AppColors.c000000,
+                color: isDarkMode ? AppColors.cffffff : AppColors.c000000,
                 onPressed: () {
-                  NavigationService.goBack;      
+                  NavigationService.goBack;
                 },
               )
               : null),
 
-      title: title ??  Text(
-        titleText ?? '',
-        style: style ??  TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
-          color: isDarkMode ? AppColors.cFFFFFF :  AppColors.c212B36
-        ),
-      ),
+      title:
+          title ??
+          Text(
+            titleText ?? '',
+            style:
+                style ??
+                TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
+                  color: isDarkMode ? AppColors.cFFFFFF : AppColors.c212B36,
+                ),
+          ),
       centerTitle: centerTitle,
       automaticallyImplyLeading: automaticallyImplyLeading,
-     // foregroundColor: foregroundColor ?? AppColors.c000000,
+      // foregroundColor: foregroundColor ?? AppColors.c000000,
       actions: actions,
 
-      backgroundColor: backgroundColor ?? AppColors.cF0F0F0,
+      backgroundColor:
+          backgroundColor ??
+          (isDarkMode ? AppColors.c000000 : AppColors.cF0F0F0),
     );
   }
 

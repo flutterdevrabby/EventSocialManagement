@@ -3,11 +3,13 @@ import 'package:collegepark50_app/helpers/all_routes.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../../common_widgets/custom_appbar.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../helpers/ui_helpers.dart';
 import '../../../common_widgets/custom_button.dart';
+import '../../../provider/theme_provider.dart';
 import '../widgets/connect_app_title_widget.dart';
 
 class ConnectAppScreen extends StatefulWidget {
@@ -21,59 +23,63 @@ class _ConnectAppScreenState extends State<ConnectAppScreen> {
   int selectedIndex = -1;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(
-        automaticallyImplyLeading: true,
-        actions: [],
-        titleText: 'Connect to App',
-        centerTitle: false,
-      ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        physics: BouncingScrollPhysics(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            UIHelper.verticalSpace(10.h),
-            Text(
-              'Connect your favorite services to enhance your event experience. These integrations will provide personalized event recommendations and simplify sharing.',
-              style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                color: const Color(0xFF454F5B),
-                fontSize: 14.sp,
-              ),
-            ),
-            UIHelper.verticalSpace(20.h),
-
-            ListView.builder(
-              itemCount: 5,
-              padding: EdgeInsets.zero,
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              itemBuilder: (_, index) {
-                return ConnectAppTitleWidget(
-                  isChecked: selectedIndex == index,
-                  title: 'Instagram',
-                  subtitle:
-                      'Connect to discover events and purchase tickets directly within the app.',
-                  icon: Assets.icons.instragram,
-                  onTap: () {
-                    setState(() {
-                      selectedIndex = index;
-                    });
+    return Consumer<ThemeProvider>(
+      builder: (context, provider, child) {
+        return Scaffold(
+          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+            automaticallyImplyLeading: true,
+            actions: [],
+            titleText: 'Connect to App',
+            centerTitle: false,
+          ),
+          body: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            physics: BouncingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                UIHelper.verticalSpace(10.h),
+                Text(
+                  'Connect your favorite services to enhance your event experience. These integrations will provide personalized event recommendations and simplify sharing.',
+                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color: const Color(0xFF454F5B),
+                    fontSize: 14.sp,
+                  ),
+                ),
+                UIHelper.verticalSpace(20.h),
+        
+                ListView.builder(
+                  itemCount: 5,
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (_, index) {
+                    return ConnectAppTitleWidget(
+                      isChecked: selectedIndex == index,
+                      title: 'Instagram',
+                      subtitle:
+                          'Connect to discover events and purchase tickets directly within the app.',
+                      icon: Assets.icons.instragram,
+                      onTap: () {
+                        setState(() {
+                          selectedIndex = index;
+                        });
+                      },
+                    );
                   },
-                );
-              },
+                ),
+                UIHelper.verticalSpace(20.h),
+                CustomButton(buttonName: 'Continue', onPressed: () {
+        
+                  NavigationService.navigateToReplacement(Routes.navigationScreen);
+                }),
+        
+                UIHelper.verticalSpaceMedium,
+              ],
             ),
-            UIHelper.verticalSpace(20.h),
-            CustomButton(buttonName: 'Continue', onPressed: () {
-
-              NavigationService.navigateToReplacement(Routes.navigationScreen);
-            }),
-
-            UIHelper.verticalSpaceMedium,
-          ],
-        ),
-      ),
+          ),
+        );
+      }
     );
   }
 }
