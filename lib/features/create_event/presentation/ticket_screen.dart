@@ -4,6 +4,7 @@ import 'package:collegepark50_app/common_widgets/custom_outline_button.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_drop_down_button.dart';
 import '../../../common_widgets/custom_text_form_field.dart';
@@ -11,6 +12,7 @@ import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../../provider/theme_provider.dart';
 
 class TicketScreen extends StatefulWidget {
   const TicketScreen({super.key});
@@ -20,369 +22,373 @@ class TicketScreen extends StatefulWidget {
 }
 
 class _TicketScreenState extends State<TicketScreen> {
-  var _shareCapacityList = ["1", "2"];
+  final _shareCapacityList = ["1", "2"];
   String? selectCapacity;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(
-        automaticallyImplyLeading: true,
-        centerTitle: false,
-        titleText: 'Tickets',
-      ),
-
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Event title Controller
-            Text(
-              'Ticket Type',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            CustomTextFormField(
-              fillColor: AppColors.cFFFFFF,
-              filled: true,
-              hintText: "Enter Ticket Type here",
-              //controller: _emailControler,
-              border: OutlineInputBorder(
-                borderSide: BorderSide(
-                  width: 1.5.w,
-                  color: const Color(0xFFC4CDD5),
-                ),
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
-
-            /* UIHelper.verticalSpace(16.h),
-
-             Row(
-              spacing: 10.w,
-              mainAxisAlignment: MainAxisAlignment.start,
+    return Consumer<ThemeProvider>(
+      builder: (context, provider, child) {
+        return Scaffold(
+          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+            automaticallyImplyLeading: true,
+            centerTitle: false,
+            titleText: 'Tickets',
+          ),
+        
+          body: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SvgPicture.asset(Assets.icons.about, width: 20.w, height: 20.h),
-                Expanded(
-                  child: Text(
-                    "Lorem ipsum dolor sit sed consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-                    style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
-                      color: const Color(0xFF454F5B),
-                      fontSize: 14.sp,
-                    ),
+                // Event title Controller
+                Text(
+                  'Ticket Type',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
                   ),
                 ),
-              ],
-            ), */
-            UIHelper.verticalSpace(16.h),
-            // Event Description Controller
-            Text(
-              'Ticket Description',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            CustomTextFormField(
-              fillColor: AppColors.cFFFFFF,
-              filled: true,
-              maxLines: 5,
-              hintText: "Type here",
-              //controller: _emailControler,
-              border: OutlineInputBorder(
-                borderSide: BorderSide(
-                  width: 1.5.w,
-                  color: const Color(0xFFC4CDD5),
-                ),
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
-
-            UIHelper.verticalSpace(16.h),
-
-            //  Start Date and Start TIme
-            Row(
-              spacing: 10.w,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // First Name Controller
-                Expanded(
-                  child: Text(
-                    'Start Date',
-                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                      color: const Color(0xFF161C24),
-                      fontWeight: FontWeight.w900,
+                UIHelper.verticalSpace(8.h),
+                CustomTextFormField(
+                  fillColor: AppColors.cFFFFFF,
+                  filled: true,
+                  hintText: "Enter Ticket Type here",
+                  //controller: _emailControler,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1.5.w,
+                      color: const Color(0xFFC4CDD5),
                     ),
+                    borderRadius: BorderRadius.circular(8.r),
                   ),
                 ),
-                // Last Name Controller
-                Expanded(
-                  child: Text(
-                    'Start Time',
-                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                      color: const Color(0xFF161C24),
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            UIHelper.verticalSpace(8.h),
-            Row(
-              spacing: 10.w,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // First Name Controller
-                Expanded(
-                  child: CustomTextFormField(
-                    readOnly: true,
-                    fillColor: AppColors.cFFFFFF,
-                    filled: true,
-                    hintText: "DD - MM - YYYY",
-                    suffixIcon: InkWell(
-                      onTap: () async {
-                        DateTime? pickedDate = await showDatePicker(
-                          context: context,
-                          initialDate: DateTime.now(),
-                          firstDate: DateTime(1950),
-                          //DateTime.now() - not to allow to choose before today.
-                          lastDate: DateTime(2100),
-                        );
-
-                        if (pickedDate != null) {
-                          /* String formattedDate = DateFormat(
-                            'yyyy-MM-dd',
-                          ).format(pickedDate);
-                        
-                          setState(() {
-                            /*   dateInput.text =
-                        formattedDate; */ //set output date to TextField value.
-                          }); */
-                        } else {}
-                      },
-                      child: Icon(Icons.calendar_month),
-                    ),
-                    // controller: _firstNameControler,
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        width: 1.5.w,
-                        color: const Color(0xFFC4CDD5),
+        
+                /* UIHelper.verticalSpace(16.h),
+        
+                 Row(
+                  spacing: 10.w,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SvgPicture.asset(Assets.icons.about, width: 20.w, height: 20.h),
+                    Expanded(
+                      child: Text(
+                        "Lorem ipsum dolor sit sed consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+                        style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
+                          color: const Color(0xFF454F5B),
+                          fontSize: 14.sp,
+                        ),
                       ),
-                      borderRadius: BorderRadius.circular(8.r),
                     ),
+                  ],
+                ), */
+                UIHelper.verticalSpace(16.h),
+                // Event Description Controller
+                Text(
+                  'Ticket Description',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
                   ),
                 ),
-                Expanded(
-                  child: CustomTextFormField(
-                    fillColor: AppColors.cFFFFFF,
-                    filled: true,
-                    readOnly: true,
-                    hintText: "HH - MM",
-                    suffixIcon: InkWell(onTap: () {}, child: Icon(Icons.timer)),
-                    // controller: _lastNameControler,
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        width: 1.5.w,
-                        color: const Color(0xFFC4CDD5),
+                UIHelper.verticalSpace(8.h),
+                CustomTextFormField(
+                  fillColor: AppColors.cFFFFFF,
+                  filled: true,
+                  maxLines: 5,
+                  hintText: "Type here",
+                  //controller: _emailControler,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1.5.w,
+                      color: const Color(0xFFC4CDD5),
+                    ),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
+        
+                UIHelper.verticalSpace(16.h),
+        
+                //  Start Date and Start TIme
+                Row(
+                  spacing: 10.w,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // First Name Controller
+                    Expanded(
+                      child: Text(
+                        'Start Date',
+                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                          color: const Color(0xFF161C24),
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
-                      borderRadius: BorderRadius.circular(8.r),
                     ),
-                  ),
-                ),
-              ],
-            ),
-
-            UIHelper.verticalSpace(8.h),
-            //  End Date and End TIme
-            Row(
-              spacing: 10.w,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // First Name Controller
-                Expanded(
-                  child: Text(
-                    'End Date',
-                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                      color: const Color(0xFF161C24),
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-                // Last Name Controller
-                Expanded(
-                  child: Text(
-                    'End Time',
-                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                      color: const Color(0xFF161C24),
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            UIHelper.verticalSpace(8.h),
-            Row(
-              spacing: 10.w,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // First Name Controller
-                Expanded(
-                  child: CustomTextFormField(
-                    readOnly: true,
-                    fillColor: AppColors.cFFFFFF,
-                    filled: true,
-                    hintText: "DD - MM - YYYY",
-                    suffixIcon: InkWell(
-                      onTap: () async {
-                        DateTime? pickedDate = await showDatePicker(
-                          context: context,
-                          initialDate: DateTime.now(),
-                          firstDate: DateTime(1950),
-                          //DateTime.now() - not to allow to choose before today.
-                          lastDate: DateTime(2100),
-                        );
-
-                        if (pickedDate != null) {
-                          /*   print(
-                            pickedDate,
-                          ); //pickedDate output format => 2021-03-10 00:00:00.000
-                          String formattedDate = DateFormat(
-                            'yyyy-MM-dd',
-                          ).format(pickedDate);
-                          print(
-                            formattedDate,
-                          ); //formatted date output using intl package =>  2021-03-16
-                          setState(() {
-                            /*  dateInput.text =
-                        formattedDate; */ //set output date to TextField value.
-                          }); */
-                        } else {}
-                      },
-                      child: Icon(Icons.calendar_month),
-                    ),
-                    // controller: _firstNameControler,
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        width: 1.5.w,
-                        color: const Color(0xFFC4CDD5),
+                    // Last Name Controller
+                    Expanded(
+                      child: Text(
+                        'Start Time',
+                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                          color: const Color(0xFF161C24),
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
-                      borderRadius: BorderRadius.circular(8.r),
                     ),
-                  ),
+                  ],
                 ),
-                Expanded(
-                  child: CustomTextFormField(
-                    fillColor: AppColors.cFFFFFF,
-                    filled: true,
-                    readOnly: true,
-                    hintText: "HH - MM",
-                    suffixIcon: InkWell(onTap: () {}, child: Icon(Icons.timer)),
-                    // controller: _lastNameControler,
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        width: 1.5.w,
-                        color: const Color(0xFFC4CDD5),
+                UIHelper.verticalSpace(8.h),
+                Row(
+                  spacing: 10.w,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // First Name Controller
+                    Expanded(
+                      child: CustomTextFormField(
+                        readOnly: true,
+                        fillColor: AppColors.cFFFFFF,
+                        filled: true,
+                        hintText: "DD - MM - YYYY",
+                        suffixIcon: InkWell(
+                          onTap: () async {
+                            DateTime? pickedDate = await showDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime(1950),
+                              //DateTime.now() - not to allow to choose before today.
+                              lastDate: DateTime(2100),
+                            );
+        
+                            if (pickedDate != null) {
+                              /* String formattedDate = DateFormat(
+                                'yyyy-MM-dd',
+                              ).format(pickedDate);
+                            
+                              setState(() {
+                                /*   dateInput.text =
+                            formattedDate; */ //set output date to TextField value.
+                              }); */
+                            } else {}
+                          },
+                          child: Icon(Icons.calendar_month),
+                        ),
+                        // controller: _firstNameControler,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            width: 1.5.w,
+                            color: const Color(0xFFC4CDD5),
+                          ),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
                       ),
-                      borderRadius: BorderRadius.circular(8.r),
                     ),
+                    Expanded(
+                      child: CustomTextFormField(
+                        fillColor: AppColors.cFFFFFF,
+                        filled: true,
+                        readOnly: true,
+                        hintText: "HH - MM",
+                        suffixIcon: InkWell(onTap: () {}, child: Icon(Icons.timer)),
+                        // controller: _lastNameControler,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            width: 1.5.w,
+                            color: const Color(0xFFC4CDD5),
+                          ),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+        
+                UIHelper.verticalSpace(8.h),
+                //  End Date and End TIme
+                Row(
+                  spacing: 10.w,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // First Name Controller
+                    Expanded(
+                      child: Text(
+                        'End Date',
+                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                          color: const Color(0xFF161C24),
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ),
+                    // Last Name Controller
+                    Expanded(
+                      child: Text(
+                        'End Time',
+                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                          color: const Color(0xFF161C24),
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                UIHelper.verticalSpace(8.h),
+                Row(
+                  spacing: 10.w,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // First Name Controller
+                    Expanded(
+                      child: CustomTextFormField(
+                        readOnly: true,
+                        fillColor: AppColors.cFFFFFF,
+                        filled: true,
+                        hintText: "DD - MM - YYYY",
+                        suffixIcon: InkWell(
+                          onTap: () async {
+                            DateTime? pickedDate = await showDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime(1950),
+                              //DateTime.now() - not to allow to choose before today.
+                              lastDate: DateTime(2100),
+                            );
+        
+                            if (pickedDate != null) {
+                              /*   print(
+                                pickedDate,
+                              ); //pickedDate output format => 2021-03-10 00:00:00.000
+                              String formattedDate = DateFormat(
+                                'yyyy-MM-dd',
+                              ).format(pickedDate);
+                              print(
+                                formattedDate,
+                              ); //formatted date output using intl package =>  2021-03-16
+                              setState(() {
+                                /*  dateInput.text =
+                            formattedDate; */ //set output date to TextField value.
+                              }); */
+                            } else {}
+                          },
+                          child: Icon(Icons.calendar_month),
+                        ),
+                        // controller: _firstNameControler,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            width: 1.5.w,
+                            color: const Color(0xFFC4CDD5),
+                          ),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: CustomTextFormField(
+                        fillColor: AppColors.cFFFFFF,
+                        filled: true,
+                        readOnly: true,
+                        hintText: "HH - MM",
+                        suffixIcon: InkWell(onTap: () {}, child: Icon(Icons.timer)),
+                        // controller: _lastNameControler,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            width: 1.5.w,
+                            color: const Color(0xFFC4CDD5),
+                          ),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                UIHelper.verticalSpace(8.h),
+        
+                // Ticker Price Controller
+                Text(
+                  'Ticket',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
                   ),
                 ),
-              ],
-            ),
-            UIHelper.verticalSpace(8.h),
-
-            // Ticker Price Controller
-            Text(
-              'Ticket',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            CustomTextFormField(
-              fillColor: AppColors.cFFFFFF,
-              filled: true,
-              hintText: "\$ Enter Tiker Price, Leave blank if free ticket",
-              // controller: _firstNameControler,
-              border: OutlineInputBorder(
-                borderSide: BorderSide(
-                  width: 1.5.w,
-                  color: const Color(0xFFC4CDD5),
-                ),
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
-
-            UIHelper.verticalSpace(8.h),
-            Text(
-              'Share Capacity',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-
-            CustomDropdownWidget(
-              items: _shareCapacityList,
-              value: selectCapacity,
-              hintText: 'Select Capacity',
-              onChanged: (val) {
-                setState(() {
-                  selectCapacity = val!;
-                });
-              },
-            ),
-
-            UIHelper.verticalSpace(8.h),
-            Text(
-              'Independent Capacity',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-
-            CustomDropdownWidget(
-              items: _shareCapacityList,
-              value: selectCapacity,
-              hintText: 'Select Independent Capacity',
-              onChanged: (val) {
-                setState(() {
-                  selectCapacity = val!;
-                });
-              },
-            ),
-            UIHelper.verticalSpace(16.h),
-            Row(
-              spacing: 10.w,
-              children: [
-                Expanded(
-                  child: CustomOutlinedButton(text: "Cancel", onPressed: () {}),
-                ),
-                Expanded(
-                  child: CustomGradiantButton(
-                    buttonName: "Save & Next",
-                    onPressed: () {
-                      NavigationService.navigateTo(
-                        Routes.othersScreen,
-                      );
-                    },
+                UIHelper.verticalSpace(8.h),
+                CustomTextFormField(
+                  fillColor: AppColors.cFFFFFF,
+                  filled: true,
+                  hintText: "\$ Enter Tiker Price, Leave blank if free ticket",
+                  // controller: _firstNameControler,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1.5.w,
+                      color: const Color(0xFFC4CDD5),
+                    ),
+                    borderRadius: BorderRadius.circular(8.r),
                   ),
                 ),
+        
+                UIHelper.verticalSpace(8.h),
+                Text(
+                  'Share Capacity',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+        
+                CustomDropdownWidget(
+                  items: _shareCapacityList,
+                  value: selectCapacity,
+                  hintText: 'Select Capacity',
+                  onChanged: (val) {
+                    setState(() {
+                      selectCapacity = val!;
+                    });
+                  },
+                ),
+        
+                UIHelper.verticalSpace(8.h),
+                Text(
+                  'Independent Capacity',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+        
+                CustomDropdownWidget(
+                  items: _shareCapacityList,
+                  value: selectCapacity,
+                  hintText: 'Select Independent Capacity',
+                  onChanged: (val) {
+                    setState(() {
+                      selectCapacity = val!;
+                    });
+                  },
+                ),
+                UIHelper.verticalSpace(16.h),
+                Row(
+                  spacing: 10.w,
+                  children: [
+                    Expanded(
+                      child: CustomOutlinedButton(text: "Cancel", onPressed: () {}),
+                    ),
+                    Expanded(
+                      child: CustomGradiantButton(
+                        buttonName: "Save & Next",
+                        onPressed: () {
+                          NavigationService.navigateTo(
+                            Routes.othersScreen,
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+                UIHelper.verticalSpaceSmall,
               ],
             ),
-            UIHelper.verticalSpaceSmall,
-          ],
-        ),
-      ),
+          ),
+        );
+      }
     );
   }
 }

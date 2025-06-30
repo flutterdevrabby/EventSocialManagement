@@ -11,6 +11,7 @@ class CustomGradiantOuterButton extends StatelessWidget {
   final double? borderRadius;
   final TextStyle? textStyle;
   final EdgeInsetsGeometry? padding;
+  final Color? boxDecorateColor;
 
   const CustomGradiantOuterButton({
     required this.buttonName,
@@ -19,6 +20,7 @@ class CustomGradiantOuterButton extends StatelessWidget {
     this.borderRadius,
     this.textStyle,
     this.padding,
+    this.boxDecorateColor,
     super.key,
   });
 
@@ -40,7 +42,7 @@ class CustomGradiantOuterButton extends StatelessWidget {
         child: Container(
           padding: padding ?? EdgeInsets.symmetric(vertical: 12.h),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: boxDecorateColor ?? Colors.white,
             borderRadius: BorderRadius.circular(borderRadius ?? 99.r),
           ),
           alignment: Alignment.center,

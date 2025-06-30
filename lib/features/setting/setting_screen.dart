@@ -22,38 +22,42 @@ class _SettingScreenState extends State<SettingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(
-        automaticallyImplyLeading: true,
-        centerTitle: false,
-        titleText: 'Settings',
-      ),
-
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        child: Container(
-          width: 1.sw,
-          height: 1.sh,
-          padding: EdgeInsets.all(16.sp),
-          decoration: ShapeDecoration(
-            color: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.r),
+    return Consumer<ThemeProvider>(
+      builder: (context, provider, child) {
+        return Scaffold(
+          appBar: CustomAppBar(
+            automaticallyImplyLeading: true,
+            centerTitle: false,
+            titleText: 'Settings', isDarkMode: provider.isDarkMode,
+          ),
+        
+          body: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Container(
+              width: 1.sw,
+              height: 1.sh,
+              padding: EdgeInsets.all(16.sp),
+              decoration: ShapeDecoration(
+                color: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+              ),
+        
+              child: Column(
+                children: [
+                  // Menu Items
+                  _buildNavItem("Manage Account", false),
+                  _buildNavItem("Privacy Setting", false),
+                  _buildNavItem("Location Preferences", false),
+                  _buildNavItem("Connect Socail Accounts", false),
+                  _buildNavItem("Dark Mode", true),
+                ],
+              ),
             ),
           ),
-
-          child: Column(
-            children: [
-              // Menu Items
-              _buildNavItem("Manage Account", false),
-              _buildNavItem("Privacy Setting", false),
-              _buildNavItem("Location Preferences", false),
-              _buildNavItem("Connect Socail Accounts", false),
-              _buildNavItem("Dark Mode", true),
-            ],
-          ),
-        ),
-      ),
+        );
+      }
     );
   }
 

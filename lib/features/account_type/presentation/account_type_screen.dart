@@ -14,6 +14,7 @@ import '../../../helpers/all_routes.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../provider/account_type_provider.dart';
+import '../../../provider/theme_provider.dart';
 import '../widgets/account_type_tile_widget.dart';
 
 class AccountTypeScreen extends StatefulWidget {
@@ -59,102 +60,106 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(
-   //     automaticallyImplyLeading: true,
-        actions: [],
-        titleText: 'Create Your Account',
-        centerTitle: false,
-      ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        physics: BouncingScrollPhysics(),
-        child: Consumer<AccountTypeProvider>(
-          builder: (context, provider, child) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                UIHelper.verticalSpace(10.h),
-                Text(
-                  'Choose your account type.',
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color: const Color(0xFF454F5B),
-                    fontSize: 14.sp,
-                  ),
-                ),
-                UIHelper.verticalSpace(20.h),
-
-                /// List
-                ListView.builder(
-                  itemCount: dataList.length,
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemBuilder: (_, index) {
-                    final data = dataList[index];
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 10.h),
-                      child: AccountTypeTileWidget(
-                        description: data['description'],
-                        icon: data['icon'],
-                        title: data['title'],
-                        isChecked: provider.selectedIndex == index,
-                        onChanged: (value) {
-                          if (value) {
-                            provider.selectIndex(index);
-                          } else {
-                            provider.reset();
-                          }
-                        },
-                      ),
-                    );
-                  },
-                ),
-
-                /// Error box
-                if (provider.showError)
-                  Padding(
-                    padding: EdgeInsets.only(top: 5.h, left: 8.w),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 8.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFE5E5),
-                        borderRadius: BorderRadius.circular(6.r),
-                        border: Border.all(color: Colors.red),
-                      ),
-                      child: Text(
-                        'Please select an account type to continue.',
-                        style: TextStyle(
-                          color: Colors.red,
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w500,
-                        ),
+    return Consumer<ThemeProvider>(
+      builder: (context, provider, child) {
+        return Scaffold(
+          appBar: CustomAppBar(
+          isDarkMode: provider.isDarkMode,
+            actions: [],
+            titleText: 'Create Your Account',
+            centerTitle: false,
+          ),
+          body: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            physics: BouncingScrollPhysics(),
+            child: Consumer<AccountTypeProvider>(
+              builder: (context, provider, child) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    UIHelper.verticalSpace(10.h),
+                    Text(
+                      'Choose your account type.',
+                      style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                        color: const Color(0xFF454F5B),
+                        fontSize: 14.sp,
                       ),
                     ),
-                  ),
-
-                UIHelper.verticalSpace(20.h),
-
-                /// Buttons
-                CustomButton(
-                  buttonName: 'Continue',
-                  onPressed: () {
-                    if (provider.selectedIndex == -1) {
-                      provider.showErrorMessage();
-                    } else {
-                      appData.write(kKeyAccountType, provider.selectedIndex.toString());
-                      log(provider.selectedIndex.toString());
-                       NavigationService.navigateTo(Routes.connectAppScreen);
-                    }
-                  },
-                ),
-              ],
-            );
-          },
-        ),
-      ),
+                    UIHelper.verticalSpace(20.h),
+        
+                    /// List
+                    ListView.builder(
+                      itemCount: dataList.length,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemBuilder: (_, index) {
+                        final data = dataList[index];
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 10.h),
+                          child: AccountTypeTileWidget(
+                            description: data['description'],
+                            icon: data['icon'],
+                            title: data['title'],
+                            isChecked: provider.selectedIndex == index,
+                            onChanged: (value) {
+                              if (value) {
+                                provider.selectIndex(index);
+                              } else {
+                                provider.reset();
+                              }
+                            },
+                          ),
+                        );
+                      },
+                    ),
+        
+                    /// Error box
+                    if (provider.showError)
+                      Padding(
+                        padding: EdgeInsets.only(top: 5.h, left: 8.w),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 10.w,
+                            vertical: 8.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFE5E5),
+                            borderRadius: BorderRadius.circular(6.r),
+                            border: Border.all(color: Colors.red),
+                          ),
+                          child: Text(
+                            'Please select an account type to continue.',
+                            style: TextStyle(
+                              color: Colors.red,
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ),
+        
+                    UIHelper.verticalSpace(20.h),
+        
+                    /// Buttons
+                    CustomButton(
+                      buttonName: 'Continue',
+                      onPressed: () {
+                        if (provider.selectedIndex == -1) {
+                          provider.showErrorMessage();
+                        } else {
+                          appData.write(kKeyAccountType, provider.selectedIndex.toString());
+                          log(provider.selectedIndex.toString());
+                           NavigationService.navigateTo(Routes.connectAppScreen);
+                        }
+                      },
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        );
+      }
     );
   }
 }

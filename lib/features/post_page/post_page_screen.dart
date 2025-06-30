@@ -7,6 +7,9 @@ import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
+
+import '../../provider/theme_provider.dart';
 
 class PostPageScreen extends StatelessWidget {
   final String name;
@@ -19,111 +22,115 @@ class PostPageScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(
-        centerTitle: false,
-        automaticallyImplyLeading: true,
-        style: TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
-          color: const Color(0xFF161C24),
-        ),
-        titleText: 'Create Post',
-      ),
-
-      body: Container(
-        margin: EdgeInsets.symmetric(horizontal: 20.w),
-        width: 1.sw,
-        padding: EdgeInsets.all(16.sp),
-        decoration: ShapeDecoration(
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            side: BorderSide(width: 1.w, color: const Color(0xFFDFE3E8)),
-            borderRadius: BorderRadius.circular(16.r),
+    return Consumer<ThemeProvider>(
+      builder: (context, provider, child) {
+        return Scaffold(
+          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+            centerTitle: false,
+            automaticallyImplyLeading: true,
+            style: TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
+              color: const Color(0xFF161C24),
+            ),
+            titleText: 'Create Post',
           ),
-        ),
-
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              spacing: 10.w,
+        
+          body: Container(
+            margin: EdgeInsets.symmetric(horizontal: 20.w),
+            width: 1.sw,
+            padding: EdgeInsets.all(16.sp),
+            decoration: ShapeDecoration(
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
+                side: BorderSide(width: 1.w, color: const Color(0xFFDFE3E8)),
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+            ),
+        
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   spacing: 10.w,
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(99.r),
-                      child: Image.asset(
-                        Assets.images.avatar.path,
-                        width: 38.w,
-                        height: 38.h,
-                        fit: BoxFit.cover,
-                      ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 10.w,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(99.r),
+                          child: Image.asset(
+                            Assets.images.avatar.path,
+                            width: 38.w,
+                            height: 38.h,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        Text(
+                          name,
+                          style: TextFontStyle.textStyle16c0C0C26Poppins600
+                              .copyWith(color: const Color(0xFF212B36)),
+                        ),
+                      ],
                     ),
-                    Text(
-                      name,
-                      style: TextFontStyle.textStyle16c0C0C26Poppins600
-                          .copyWith(color: const Color(0xFF212B36)),
+        
+                    // Camera and Video Icons
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 10.w,
+                      children: [
+                        InkWell(
+                          onTap: () {},
+                          child: SvgPicture.asset(
+                            Assets.icons.cameraIcon,
+                            width: 20.w,
+                            height: 20.h,
+                          ),
+                        ),
+                        InkWell(
+                          onTap: () {},
+                          child: SvgPicture.asset(
+                            Assets.icons.videoIcon,
+                            width: 20.w,
+                            height: 20.h,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-
-                // Camera and Video Icons
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 10.w,
-                  children: [
-                    InkWell(
-                      onTap: () {},
-                      child: SvgPicture.asset(
-                        Assets.icons.cameraIcon,
-                        width: 20.w,
-                        height: 20.h,
-                      ),
+                UIHelper.verticalSpace(12.h),
+                CustomTextFormField(
+                  fillColor: const Color(0xFFF1F1F1),
+                  filled: true,
+                  hintText: "What's on your mind?",
+                  // controller: ,
+                  maxLines: 10,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1.5.w,
+                      color: const Color(0xFFC4CDD5),
                     ),
-                    InkWell(
-                      onTap: () {},
-                      child: SvgPicture.asset(
-                        Assets.icons.videoIcon,
-                        width: 20.w,
-                        height: 20.h,
-                      ),
-                    ),
-                  ],
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
+        
+                UIHelper.verticalSpace(16.h),
+        
+                CustomGradiantButton(
+                  buttonName: "Post",
+                  onPressed: () {
+                    //  NavigationService.goBack;
+                  },
                 ),
               ],
             ),
-            UIHelper.verticalSpace(12.h),
-            CustomTextFormField(
-              fillColor: const Color(0xFFF1F1F1),
-              filled: true,
-              hintText: "What's on your mind?",
-              // controller: ,
-              maxLines: 10,
-              border: OutlineInputBorder(
-                borderSide: BorderSide(
-                  width: 1.5.w,
-                  color: const Color(0xFFC4CDD5),
-                ),
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
-
-            UIHelper.verticalSpace(16.h),
-
-            CustomGradiantButton(
-              buttonName: "Post",
-              onPressed: () {
-                //  NavigationService.goBack;
-              },
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      }
     );
   }
 }

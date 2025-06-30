@@ -7,8 +7,10 @@ import 'package:collegepark50_app/gen/colors.gen.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 import '../../common_widgets/custom_drop_down_button.dart';
+import '../../provider/theme_provider.dart';
 
 class ManageAccountScreen extends StatefulWidget {
   const ManageAccountScreen({super.key});
@@ -45,244 +47,248 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(
-        titleText: 'Manage Account',
-        automaticallyImplyLeading: true,
-        centerTitle: false,
-      ),
-
-      body: SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              spacing: 10.w,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Consumer<ThemeProvider>(
+      builder: (context, provider, child) {
+        return Scaffold(
+          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+            titleText: 'Manage Account',
+            automaticallyImplyLeading: true,
+            centerTitle: false,
+          ),
+        
+          body: SingleChildScrollView(
+            physics: BouncingScrollPhysics(),
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // First Name Controller
-                Expanded(
-                  child: Text(
-                    'First Name',
-                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                      color: const Color(0xFF161C24),
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-                // Last Name Controller
-                Expanded(
-                  child: Text(
-                    'Last Name',
-                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                      color: const Color(0xFF161C24),
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            UIHelper.verticalSpace(8.h),
-            Row(
-              spacing: 10.w,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // First Name Controller
-                Expanded(
-                  child: CustomTextFormField(
-                    fillColor: AppColors.cFFFFFF,
-                    filled: true,
-                    hintText: "Enter your First Name",
-                    controller: _firstNameControler,
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        width: 1.5.w,
-                        color: const Color(0xFFC4CDD5),
+                Row(
+                  spacing: 10.w,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // First Name Controller
+                    Expanded(
+                      child: Text(
+                        'First Name',
+                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                          color: const Color(0xFF161C24),
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
-                      borderRadius: BorderRadius.circular(8.r),
                     ),
-                  ),
-                ),
-                Expanded(
-                  child: CustomTextFormField(
-                    fillColor: AppColors.cFFFFFF,
-                    filled: true,
-                    hintText: "Enter your Last Name",
-                    controller: _lastNameControler,
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        width: 1.5.w,
-                        color: const Color(0xFFC4CDD5),
+                    // Last Name Controller
+                    Expanded(
+                      child: Text(
+                        'Last Name',
+                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                          color: const Color(0xFF161C24),
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
-                      borderRadius: BorderRadius.circular(8.r),
                     ),
+                  ],
+                ),
+                UIHelper.verticalSpace(8.h),
+                Row(
+                  spacing: 10.w,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // First Name Controller
+                    Expanded(
+                      child: CustomTextFormField(
+                        fillColor: AppColors.cFFFFFF,
+                        filled: true,
+                        hintText: "Enter your First Name",
+                        controller: _firstNameControler,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            width: 1.5.w,
+                            color: const Color(0xFFC4CDD5),
+                          ),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: CustomTextFormField(
+                        fillColor: AppColors.cFFFFFF,
+                        filled: true,
+                        hintText: "Enter your Last Name",
+                        controller: _lastNameControler,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            width: 1.5.w,
+                            color: const Color(0xFFC4CDD5),
+                          ),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+        
+                UIHelper.verticalSpace(8.h),
+                // Email Controller
+                Text(
+                  'Email',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
                   ),
+                ),
+                UIHelper.verticalSpace(8.h),
+                CustomTextFormField(
+                  fillColor: AppColors.cFFFFFF,
+                  filled: true,
+                  hintText: "Enter your email here",
+                  controller: _emailControler,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1.5.w,
+                      color: const Color(0xFFC4CDD5),
+                    ),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
+        
+                UIHelper.verticalSpace(8.h),
+                // Profession Controller
+                Text(
+                  'Profession',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+                CustomTextFormField(
+                  fillColor: AppColors.cFFFFFF,
+                  filled: true,
+                  hintText: "Select your profession",
+                  controller: _professionControler,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1.5.w,
+                      color: const Color(0xFFC4CDD5),
+                    ),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
+        
+                // Gender Controller
+                UIHelper.verticalSpace(8.h),
+                Text(
+                  'Gender',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+        
+                CustomDropdownWidget(
+                  items: genderList,
+                  value: selectedGender,
+                  hintText: 'Select Gender',
+                  onChanged: (val) {
+                    setState(() {
+                      selectedGender = val!;
+                    });
+                  },
+                ),
+        
+                // Country Controller
+                UIHelper.verticalSpace(8.h),
+                Text(
+                  'Country',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+                CustomDropdownWidget(
+                  items: countryList,
+                  value: selectedCountry,
+                  hintText: 'Select Country',
+                  onChanged: (val) {
+                    setState(() {
+                      selectedCountry = val!;
+                    });
+                  },
+                ),
+        
+                // Country Controller
+                UIHelper.verticalSpace(8.h),
+                Text(
+                  'Age',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+                CustomDropdownWidget(
+                  items: ageList,
+                  value: selectedAge,
+                  hintText: 'Select Age',
+                  onChanged: (val) {
+                    setState(() {
+                      selectedAge = val!;
+                    });
+                  },
+                ),
+        
+                UIHelper.verticalSpace(8.h),
+                // Address Controller
+                Text(
+                  'Address',
+                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                    color: const Color(0xFF161C24),
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+                CustomTextFormField(
+                  fillColor: AppColors.cFFFFFF,
+                  filled: true,
+                  hintText: "Write your address",
+                  controller: _addressControler,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1.5.w,
+                      color: const Color(0xFFC4CDD5),
+                    ),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
+        
+                UIHelper.verticalSpace(24.h),
+                Row(
+                  spacing: 10.w,
+                  children: [
+                    Expanded(
+                      child: CustomOutlinedButton(
+                        /*  textStyle: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
+                          color: const Color(0xFF637381),
+                        ), */
+                        text: "Cancel",
+                        onPressed: () {},
+                      ),
+                    ),
+                    Expanded(
+                      child: CustomGradiantButton(
+                        buttonName: "Save Details",
+                        onPressed: () {},
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-
-            UIHelper.verticalSpace(8.h),
-            // Email Controller
-            Text(
-              'Email',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            CustomTextFormField(
-              fillColor: AppColors.cFFFFFF,
-              filled: true,
-              hintText: "Enter your email here",
-              controller: _emailControler,
-              border: OutlineInputBorder(
-                borderSide: BorderSide(
-                  width: 1.5.w,
-                  color: const Color(0xFFC4CDD5),
-                ),
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
-
-            UIHelper.verticalSpace(8.h),
-            // Profession Controller
-            Text(
-              'Profession',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            CustomTextFormField(
-              fillColor: AppColors.cFFFFFF,
-              filled: true,
-              hintText: "Select your profession",
-              controller: _professionControler,
-              border: OutlineInputBorder(
-                borderSide: BorderSide(
-                  width: 1.5.w,
-                  color: const Color(0xFFC4CDD5),
-                ),
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
-
-            // Gender Controller
-            UIHelper.verticalSpace(8.h),
-            Text(
-              'Gender',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-
-            CustomDropdownWidget(
-              items: genderList,
-              value: selectedGender,
-              hintText: 'Select Gender',
-              onChanged: (val) {
-                setState(() {
-                  selectedGender = val!;
-                });
-              },
-            ),
-
-            // Country Controller
-            UIHelper.verticalSpace(8.h),
-            Text(
-              'Country',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            CustomDropdownWidget(
-              items: countryList,
-              value: selectedCountry,
-              hintText: 'Select Country',
-              onChanged: (val) {
-                setState(() {
-                  selectedCountry = val!;
-                });
-              },
-            ),
-
-            // Country Controller
-            UIHelper.verticalSpace(8.h),
-            Text(
-              'Age',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            CustomDropdownWidget(
-              items: ageList,
-              value: selectedAge,
-              hintText: 'Select Age',
-              onChanged: (val) {
-                setState(() {
-                  selectedAge = val!;
-                });
-              },
-            ),
-
-            UIHelper.verticalSpace(8.h),
-            // Address Controller
-            Text(
-              'Address',
-              style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                color: const Color(0xFF161C24),
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            CustomTextFormField(
-              fillColor: AppColors.cFFFFFF,
-              filled: true,
-              hintText: "Write your address",
-              controller: _addressControler,
-              border: OutlineInputBorder(
-                borderSide: BorderSide(
-                  width: 1.5.w,
-                  color: const Color(0xFFC4CDD5),
-                ),
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
-
-            UIHelper.verticalSpace(24.h),
-            Row(
-              spacing: 10.w,
-              children: [
-                Expanded(
-                  child: CustomOutlinedButton(
-                    /*  textStyle: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
-                      color: const Color(0xFF637381),
-                    ), */
-                    text: "Cancel",
-                    onPressed: () {},
-                  ),
-                ),
-                Expanded(
-                  child: CustomGradiantButton(
-                    buttonName: "Save Details",
-                    onPressed: () {},
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      }
     );
   }
 }
