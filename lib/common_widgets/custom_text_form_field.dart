@@ -83,18 +83,13 @@ class CustomTextFormField extends StatelessWidget {
     return TextFormField(
       cursorColor: AppColors.c000000,
 
-       style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                  color: const Color(0xFF161C24),
-                  fontSize: 15.sp,
-
-                  fontWeight: FontWeight.w500,
-                ),
-                
-     /*  style:
+      style:
           style ??
-          TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
-           color: const Color(0xFF212B36),
-          ), */
+          TextFontStyle.textStyle11c94969Poppins400.copyWith(
+            color: const Color(0xFF161C24),
+            fontSize: 15.sp,
+            fontWeight: FontWeight.w500,
+          ),
       obscuringCharacter: obscuringCharacter,
       controller: controller,
       obscureText: obscureText,
@@ -108,14 +103,14 @@ class CustomTextFormField extends StatelessWidget {
       onFieldSubmitted: onFieldSubmitted,
       validator: validator,
       textInputAction: textInputAction,
-      inputFormatters: inputFormatters, 
+      inputFormatters: inputFormatters,
       onTap: onTap,
       decoration: InputDecoration(
         hintStyle:
             hintStyle ??
             TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
-          color: const Color(0xFF919EAB),
-          ),
+              color: const Color(0xFF919EAB),
+            ),
         fillColor: fillColor,
         filled: filled,
         labelText: labelText,
@@ -145,18 +140,17 @@ class CustomTextFormField extends StatelessWidget {
               borderRadius: BorderRadius.circular(8.sp),
               borderSide: BorderSide(color: AppColors.cDFE3E8, width: 1.w),
             ),
-         enabledBorder:
+        enabledBorder:
             enabledBorder ??
-             OutlineInputBorder(
+            OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.sp),
               borderSide: BorderSide(color: AppColors.cDFE3E8, width: 1.w),
-            ), 
+            ),
         focusedBorder:
             focusedBorder ??
-           OutlineInputBorder(
+            OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.sp),
-              borderSide: BorderSide(
-                color: AppColors.cDFE3E8, width: 1.w),
+              borderSide: BorderSide(color: AppColors.cDFE3E8, width: 1.w),
             ),
         errorBorder:
             errorBorder ??
