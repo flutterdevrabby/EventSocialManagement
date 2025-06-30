@@ -9,7 +9,8 @@ import '../../../../common_widgets/custom_gradiant_button.dart';
 import '../../../../common_widgets/custom_gradiant_outerbutton .dart';
 
 class PreviousEventTabWidget extends StatefulWidget {
-  const PreviousEventTabWidget({super.key});
+  final bool isDarkMode;
+  const PreviousEventTabWidget({super.key, required this.isDarkMode});
 
   @override
   State<PreviousEventTabWidget> createState() => _PreviousEventTabWidgetState();
@@ -59,6 +60,7 @@ class _PreviousEventTabWidgetState extends State<PreviousEventTabWidget> {
         UIHelper.verticalSpaceSemiLarge,
 
         CustomGradiantOuterButton(
+          boxDecorateColor: widget.isDarkMode ? Colors.black : Colors.white,
           buttonName: 'Add to Calender',
           onPressed: () {},
         ),

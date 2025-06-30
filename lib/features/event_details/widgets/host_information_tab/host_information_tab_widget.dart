@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../common_widgets/custom_gradiant_button.dart';
 import '../../../../common_widgets/custom_gradiant_outerbutton .dart';
 import '../../../../common_widgets/custom_outline_button.dart';
 
@@ -18,6 +17,7 @@ class HostInformationTabWidget extends StatefulWidget {
   final String location;
   final String toalFollower;
   final String totalFollowing;
+  final bool isDarkMode;
   const HostInformationTabWidget({
     super.key,
     required this.name,
@@ -26,6 +26,7 @@ class HostInformationTabWidget extends StatefulWidget {
     required this.location,
     required this.totalFollowing,
     required this.toalFollower,
+    required this.isDarkMode,
   });
 
   @override
@@ -68,7 +69,7 @@ class _HostInformationTabWidgetState extends State<HostInformationTabWidget> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
-              color: const Color(0xFF212B36),
+              color: widget.isDarkMode ? Colors.white : const Color(0xFF212B36),
               fontWeight: FontWeight.w700,
               fontSize: 18.sp,
             ),
@@ -83,7 +84,7 @@ class _HostInformationTabWidgetState extends State<HostInformationTabWidget> {
             overflow: TextOverflow.ellipsis,
             widget.lyricsName,
             style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-              color: const Color(0xFF454F5B),
+              color: widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF454F5B),
               fontSize: 14.sp,
             ),
           ),
@@ -102,13 +103,18 @@ class _HostInformationTabWidgetState extends State<HostInformationTabWidget> {
                 width: 20.w,
                 height: 20.h,
                 fit: BoxFit.cover,
+                colorFilter: ColorFilter.mode(
+                  widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF212B36),
+                  BlendMode.srcIn,
+                ),
               ),
               Text(
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 widget.location,
                 style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                  color: const Color(0xFF454F5B),
+                  color:
+                      widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF454F5B),
                   fontSize: 14.sp,
                 ),
               ),
@@ -126,7 +132,8 @@ class _HostInformationTabWidgetState extends State<HostInformationTabWidget> {
               overflow: TextOverflow.ellipsis,
               widget.toalFollower,
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                color: const Color(0xFF161C24),
+                color:
+                    widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF161C24),
                 fontSize: 18.sp,
               ),
             ),
@@ -135,7 +142,8 @@ class _HostInformationTabWidgetState extends State<HostInformationTabWidget> {
             Text(
               "Followers",
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                color: const Color(0xFF454F5B),
+                color:
+                    widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF454F5B),
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
               ),
@@ -148,7 +156,8 @@ class _HostInformationTabWidgetState extends State<HostInformationTabWidget> {
               overflow: TextOverflow.ellipsis,
               widget.totalFollowing,
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                color: const Color(0xFF161C24),
+                color:
+                    widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF161C24),
                 fontSize: 18.sp,
               ),
             ),
@@ -157,7 +166,8 @@ class _HostInformationTabWidgetState extends State<HostInformationTabWidget> {
             Text(
               "Following",
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                color: const Color(0xFF454F5B),
+                color:
+                    widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF454F5B),
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
               ),
@@ -171,13 +181,24 @@ class _HostInformationTabWidgetState extends State<HostInformationTabWidget> {
           children: [
             Expanded(
               child: CustomGradiantOuterButton(
+                boxDecorateColor:
+                    widget.isDarkMode ? Colors.black : Colors.white,
                 buttonName: 'Follow',
                 onPressed: () {},
                 borderRadius: 99.r,
               ),
             ),
             Expanded(
-              child: CustomOutlinedButton(text: 'Contact', onPressed: () {}),
+              child:
+                  widget.isDarkMode
+                      ? CustomGradiantOuterButton(
+                        boxDecorateColor:
+                            widget.isDarkMode ? Colors.black : Colors.white,
+                        buttonName: 'Contact',
+                        onPressed: () {},
+                        borderRadius: 99.r,
+                      )
+                      : CustomOutlinedButton(text: 'Contact', onPressed: () {}),
             ),
           ],
         ),
@@ -217,14 +238,6 @@ class _HostInformationTabWidgetState extends State<HostInformationTabWidget> {
           },
         ),
 
-        UIHelper.verticalSpaceSemiLarge,
-        CustomGradiantOuterButton(
-          buttonName: 'Add to Calender',
-          onPressed: () {},
-        ),
-        UIHelper.verticalSpace(10.h),
-
-        CustomGradiantButton(buttonName: "Register Now", onPressed: () {}),
         UIHelper.verticalSpaceSemiLarge,
       ],
     );

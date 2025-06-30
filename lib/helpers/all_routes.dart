@@ -200,6 +200,7 @@ final class RouteGenerator {
               widget: PostPageScreen(
                 name: args['name'],
                 userPhoto: args['userPhoto'],
+                isDarkMode: args['isDarkMode'],
               ),
               settings: settings,
             )
@@ -208,6 +209,7 @@ final class RouteGenerator {
                   (context) => PostPageScreen(
                     name: args['name'],
                     userPhoto: args['userPhoto'],
+                    isDarkMode: args['isDarkMode'],
                   ),
             );
       case Routes.eventDetailsScreen:
