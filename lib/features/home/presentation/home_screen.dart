@@ -135,6 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       var data = {
                         "name": "Evaneo",
                         "userPhoto": Assets.images.avatar.path,
+                        "isDarkMode": provider.isDarkMode,
                       };
                       NavigationService.navigateToWithArgs(
                         Routes.postPageScreen,

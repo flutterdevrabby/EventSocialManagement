@@ -17,6 +17,7 @@ class DjInfromtationTabWidget extends StatefulWidget {
   final String location;
   final String toalFollower;
   final String totalFollowing;
+  final bool isDarkMode;
   const DjInfromtationTabWidget({
     super.key,
     required this.name,
@@ -25,6 +26,7 @@ class DjInfromtationTabWidget extends StatefulWidget {
     required this.location,
     required this.totalFollowing,
     required this.toalFollower,
+    required this.isDarkMode,
   });
 
   @override
@@ -67,7 +69,7 @@ class _DjInfromtationTabWidgetState extends State<DjInfromtationTabWidget> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
-              color: const Color(0xFF212B36),
+              color: widget.isDarkMode ? Colors.white : const Color(0xFF212B36),
               fontWeight: FontWeight.w700,
               fontSize: 18.sp,
             ),
@@ -82,7 +84,7 @@ class _DjInfromtationTabWidgetState extends State<DjInfromtationTabWidget> {
             overflow: TextOverflow.ellipsis,
             widget.lyricsName,
             style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-              color: const Color(0xFF454F5B),
+              color: widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF454F5B),
               fontSize: 14.sp,
             ),
           ),
@@ -101,13 +103,18 @@ class _DjInfromtationTabWidgetState extends State<DjInfromtationTabWidget> {
                 width: 20.w,
                 height: 20.h,
                 fit: BoxFit.cover,
+                colorFilter: ColorFilter.mode(
+                  widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF212B36),
+                  BlendMode.srcIn,
+                ),
               ),
               Text(
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 widget.location,
                 style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                  color: const Color(0xFF454F5B),
+                  color:
+                      widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF454F5B),
                   fontSize: 14.sp,
                 ),
               ),
@@ -125,7 +132,8 @@ class _DjInfromtationTabWidgetState extends State<DjInfromtationTabWidget> {
               overflow: TextOverflow.ellipsis,
               widget.toalFollower,
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                color: const Color(0xFF161C24),
+                color:
+                    widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF161C24),
                 fontSize: 18.sp,
               ),
             ),
@@ -134,7 +142,8 @@ class _DjInfromtationTabWidgetState extends State<DjInfromtationTabWidget> {
             Text(
               "Followers",
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                color: const Color(0xFF454F5B),
+                color:
+                    widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF454F5B),
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
               ),
@@ -147,7 +156,8 @@ class _DjInfromtationTabWidgetState extends State<DjInfromtationTabWidget> {
               overflow: TextOverflow.ellipsis,
               widget.totalFollowing,
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                color: const Color(0xFF161C24),
+                color:
+                    widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF161C24),
                 fontSize: 18.sp,
               ),
             ),
@@ -156,7 +166,8 @@ class _DjInfromtationTabWidgetState extends State<DjInfromtationTabWidget> {
             Text(
               "Following",
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                color: const Color(0xFF454F5B),
+                color:
+                    widget.isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF454F5B),
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
               ),
@@ -170,13 +181,24 @@ class _DjInfromtationTabWidgetState extends State<DjInfromtationTabWidget> {
           children: [
             Expanded(
               child: CustomGradiantOuterButton(
+                boxDecorateColor:
+                    widget.isDarkMode ? Colors.black : Colors.white,
                 buttonName: 'Follow',
                 onPressed: () {},
                 borderRadius: 99.r,
               ),
             ),
             Expanded(
-              child: CustomOutlinedButton(text: 'Contact', onPressed: () {}),
+              child:
+                  widget.isDarkMode
+                      ? CustomGradiantOuterButton(
+                        boxDecorateColor:
+                            widget.isDarkMode ? Colors.black : Colors.white,
+                        buttonName: 'Contact',
+                        onPressed: () {},
+                        borderRadius: 99.r,
+                      )
+                      : CustomOutlinedButton(text: 'Contact', onPressed: () {}),
             ),
           ],
         ),
@@ -184,7 +206,7 @@ class _DjInfromtationTabWidgetState extends State<DjInfromtationTabWidget> {
         UIHelper.verticalSpace(12.h),
 
         Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
-       UIHelper.verticalSpace(12.h),
+        UIHelper.verticalSpace(12.h),
 
         // Grid Photo
         GridView.builder(

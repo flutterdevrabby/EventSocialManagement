@@ -1,19 +1,21 @@
 import 'package:avatar_stack/animated_avatar_stack.dart';
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
+import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:text_gradiate/text_gradiate.dart';
 
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../provider/theme_provider.dart';
+import '../music_location_time_widget.dart';
 import '../widgets/dj_tab/dj_infromtation_tab_widget.dart';
 import '../widgets/event_card_details.dart';
 import '../widgets/host_information_tab/host_information_tab_widget.dart';
+import '../widgets/like_commets_widget.dart';
 import '../widgets/previous_event_gallery_tab/previous_event_tab_widget.dart';
 
 class EventDetailsScreen extends StatefulWidget {
@@ -104,7 +106,6 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                   child: ListView.builder(
                     itemCount: widget.tagList.length,
                     scrollDirection: Axis.horizontal,
-
                     itemBuilder: (context, index) {
                       return Container(
                         margin: EdgeInsets.only(right: 10.w),
@@ -120,23 +121,13 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                           ),
                         ),
 
-                        child: TextGradiate(
-                          text: Text(
-                            widget.tagList[index],
-                            style: TextFontStyle.textStyle14c000000Poppins500
-                                .copyWith(
-                                  color: const Color(0xFFF54550),
-                                  fontSize: 12.sp,
-                                ),
-                          ),
-                          colors: [
-                            AppColors.c38B7FF,
-                            AppColors.cCD6AD2,
-                            AppColors.cF54650,
-                          ],
-                          gradientType: GradientType.linear,
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
+                        child: GradiantTextWidget(
+                          text: widget.tagList[index],
+                          style: TextFontStyle.textStyle14c000000Poppins500
+                              .copyWith(
+                                color: const Color(0xFFF54550),
+                                fontSize: 12.sp,
+                              ),
                         ),
                       );
                     },
@@ -144,71 +135,54 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                 ),
 
                 UIHelper.verticalSpace(16.h),
-
                 Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
                 UIHelper.verticalSpace(10.h),
 
                 // Like, Comment, Share Row
-                FittedBox(
-                  child: Row(
-                    children: [
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            Assets.icons.like,
-                            width: 20.w,
-                            height: 20.h,
-                          ),
-                          UIHelper.horizontalSpace(5.w),
+                Row(
+                  children: [
+                    LikeCommetsWidget(
+                      icon: Assets.icons.like,
+                      totalCount: '${widget.totalLikes} Likes',
+                      isDarkMode: provider.isDarkMode,
+                    ),
 
-                          Text("${widget.totalLikes} Likes"),
-                        ],
-                      ),
-                      UIHelper.horizontalSpace(10.w),
-                      SvgPicture.asset(
-                        Assets.icons.line,
-                        width: 20.w,
-                        height: 20.h,
-                      ),
-                      UIHelper.horizontalSpace(10.w),
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            Assets.icons.comment,
-                            width: 20.w,
-                            height: 20.h,
-                          ),
-                          UIHelper.horizontalSpace(5.w),
-                          Text("${widget.totalComments} Comment"),
-                        ],
-                      ),
-                      UIHelper.horizontalSpace(10.w),
-                      SvgPicture.asset(
-                        Assets.icons.line,
-                        width: 20.w,
-                        height: 20.h,
-                      ),
-                      UIHelper.horizontalSpace(10.w),
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            Assets.icons.send,
-                            width: 20.w,
-                            height: 20.h,
-                          ),
-                          UIHelper.horizontalSpace(5.w),
-                          Text("${widget.totalShare} Share"),
-                        ],
-                      ),
-                    ],
-                  ),
+                    // Line Icon
+                    SvgPicture.asset(
+                      Assets.icons.line,
+                      width: 20.w,
+                      height: 20.h,
+                    ),
+                    UIHelper.horizontalSpace(10.w),
+                    LikeCommetsWidget(
+                      icon: Assets.icons.comment,
+                      totalCount: '${widget.totalComments} Comments',
+                      isDarkMode: provider.isDarkMode,
+                    ),
+
+                    // Line Icon
+                    UIHelper.horizontalSpace(10.w),
+                    SvgPicture.asset(
+                      Assets.icons.line,
+                      width: 20.w,
+                      height: 20.h,
+                    ),
+                    LikeCommetsWidget(
+                      icon: Assets.icons.send,
+                      totalCount: '${widget.totalShare} Share',
+                      isDarkMode: provider.isDarkMode,
+                    ),
+                  ],
                 ),
 
                 UIHelper.verticalSpace(10.h),
                 Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
+                UIHelper.verticalSpace(10.h),
 
+                //  User Info  || Description || Time
                 Row(
                   children: [
+                    // Profile Image
                     ClipRRect(
                       borderRadius: BorderRadius.circular(99.r),
                       child: Image.asset(
@@ -223,15 +197,27 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // userr name
                           Text(
                             widget.userName,
-                            style: TextFontStyle.textStyle16c212B36Poppinsw600,
+                            style: TextFontStyle.textStyle16c212B36Poppinsw600
+                                .copyWith(
+                                  color:
+                                      provider.isDarkMode
+                                          ? Colors.white
+                                          : AppColors.c212B36,
+                                ),
                           ),
+                          // TIme
                           Text(
                             widget.time,
                             style: TextFontStyle.textStyle16c212B36Poppinsw600
                                 .copyWith(
-                                  color: const Color(0xFF919EAB),
+                                  color:
+                                      provider.isDarkMode
+                                          ? Color(0xFFA7B0B9)
+                                          : Color(0xFF919EAB),
+
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -242,91 +228,60 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                   ],
                 ),
                 UIHelper.verticalSpace(12.h),
-                // Music Title
+
+                // Music Title || Description  || Location || TIme
+                // Music Title || Description  || Location || TIme
                 Text(
                   widget.musicTitle,
                   style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode ? Colors.white : AppColors.c212B36,
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-
                 UIHelper.verticalSpace(5.h),
-
                 Text(
                   widget.musicDescription,
                   style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
-                    color: const Color(0xFF637381),
+                    color:
+                        provider.isDarkMode
+                            ? Color(0xFFA7B0B9)
+                            : Color(0xFF919EAB),
                     fontSize: 14.sp,
-
                     fontWeight: FontWeight.w400,
                   ),
                 ),
 
                 UIHelper.verticalSpace(5.h),
-                // Location
-                Row(
-                  children: [
-                    SvgPicture.asset(
-                      Assets.icons.location,
-                      width: 20.w,
-                      height: 20.h,
-                      fit: BoxFit.none,
-                    ),
-                    UIHelper.horizontalSpace(5.w),
-                    Expanded(
-                      child: Text(
-                        widget.location,
-                        style: TextFontStyle.textStyle16c212B36Poppinsw600
-                            .copyWith(
-                              color: const Color(0xFF454F5B),
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                            ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-                UIHelper.verticalSpace(5.h),
 
-                // Date and Time
-                Row(
-                  children: [
-                    SvgPicture.asset(
-                      Assets.icons.timer,
-                      width: 20.w,
-                      height: 20.h,
-                      fit: BoxFit.none,
-                    ),
-                    UIHelper.horizontalSpace(5.w),
-                    Expanded(
-                      child: Text(
-                        widget.dateTime,
-                        style: TextFontStyle.textStyle16c212B36Poppinsw600
-                            .copyWith(
-                              color: const Color(0xFF454F5B),
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                            ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
+                // Location
+                MusicLocationTimeWidget(
+                  icon: Assets.icons.location,
+                  text: widget.location,
+                  isDarkMode: provider.isDarkMode,
                 ),
+
+                UIHelper.verticalSpace(5.h),
+                // Date and Time
+                MusicLocationTimeWidget(
+                  icon: Assets.icons.timer,
+                  text: widget.dateTime,
+                  isDarkMode: provider.isDarkMode,
+                ),
+
                 UIHelper.verticalSpace(5.h),
                 // Profile Views
                 AnimatedAvatarStack(
                   height: 28.h,
                   avatars: [
-                    for (var n = 0; n < 3; n++)
+                    for (var n = 0; n < 10; n++)
                       NetworkImage('https://i.pravatar.cc/150?img=$n'),
                   ],
                 ),
+                UIHelper.verticalSpace(10.h),
 
-                UIHelper.verticalSpace(5.h),
-
+                // Event Card Widget
                 // Event Card Widget
                 EventCardDetails(
                   dateTime: widget.dateTime,
@@ -356,25 +311,14 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                           },
                           child:
                               isSelected
-                                  ? TextGradiate(
-                                    text: Text(
-                                      _tabList[index],
-                                      style: TextFontStyle
-                                          .textStyle16c212B36Poppinsw600
-                                          .copyWith(
-                                            color: const Color(0xFFF54550),
-                                            fontSize: 14.sp,
-                                          ),
-                                    ),
-                                    colors: const [
-                                      Color(0xFF38B7FF),
-                                      Color(0xFFCD6AD2),
-                                      Color(0xFFF54550),
-                                    ],
-                                    gradientType: GradientType.linear,
-                                    begin: Alignment.centerLeft,
-                                    end: Alignment.centerRight,
-                                    tileMode: TileMode.clamp,
+                                  ? GradiantTextWidget(
+                                    text: _tabList[index],
+                                    style: TextFontStyle
+                                        .textStyle16c212B36Poppinsw600
+                                        .copyWith(
+                                          color: const Color(0xFFF54550),
+                                          fontSize: 14.sp,
+                                        ),
                                   )
                                   : Text(
                                     _tabList[index],
@@ -393,6 +337,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
 
                 if (selectedTabIndex == 0)
                   DjInfromtationTabWidget(
+                    isDarkMode: provider.isDarkMode,
                     toalFollower: "1000",
                     totalFollowing: "1000",
                     name: 'DJ Evaneo',
@@ -408,9 +353,10 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                     profileImage: widget.profileImage,
                     lyricsName: "Best DJ in Rock song, Trendy Music and Others",
                     location: 'Los Angels, United States',
+                    isDarkMode: provider.isDarkMode,
                   )
                 else
-                  PreviousEventTabWidget(),
+                  PreviousEventTabWidget(isDarkMode: provider.isDarkMode),
               ],
             ),
           ),

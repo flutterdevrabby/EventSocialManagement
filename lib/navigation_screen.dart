@@ -24,7 +24,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
   final List<Widget> _screenList = [
     HomeScreen(),
     EventScreen(),
-    PostPageScreen(name: 'Evaneo', userPhoto: Assets.images.avatar.path),
+    //PostPageScreen(name: 'Evaneo', userPhoto: Assets.images.avatar.path, isDarkMode: ,),
     ChatScreen(),
     ProfileScreen(),
   ];
