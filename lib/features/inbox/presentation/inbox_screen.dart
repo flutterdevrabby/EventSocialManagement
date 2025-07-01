@@ -36,7 +36,8 @@ class _InboxScreenState extends State<InboxScreen> {
       builder: (context, provider, child) {
         return Scaffold(
           resizeToAvoidBottomInset: true,
-          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+          appBar: CustomAppBar(
+            isDarkMode: provider.isDarkMode,
             title: Row(
               spacing: 10.w,
               children: [
@@ -47,7 +48,7 @@ class _InboxScreenState extends State<InboxScreen> {
                       width: 30.w,
                       height: 30.h,
                     ),
-        
+
                     Positioned(
                       bottom: 2.h,
                       right: 2.w,
@@ -59,24 +60,32 @@ class _InboxScreenState extends State<InboxScreen> {
                     ),
                   ],
                 ),
-        
+
                 //
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Lewis Simmons',
-                      style: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
-                        color: const Color(0xFF161C24),
-                        fontSize: 14.sp,
-                      ),
+                      style: TextFontStyle.textStyle16c0C0C26Poppins600
+                          .copyWith(
+                            color:
+                                provider.isDarkMode
+                                    ? Colors.white
+                                    : const Color(0xFF161C24),
+                            fontSize: 14.sp,
+                          ),
                     ),
                     Text(
                       'Active Now',
-                      style: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
-                        fontSize: 10.sp,
-                        color: const Color(0xFF919EAB),
-                      ),
+                      style: TextFontStyle.textStyle16c0C0C26Poppins600
+                          .copyWith(
+                            fontSize: 10.sp,
+                            color:
+                                provider.isDarkMode
+                                    ? const Color(0xFF637381)
+                                    : const Color(0xFF919EAB),
+                          ),
                     ),
                   ],
                 ),
@@ -99,14 +108,17 @@ class _InboxScreenState extends State<InboxScreen> {
                 itemBuilder:
                     (BuildContext context) => [
                       _buildMenuItem('Unfriend', selectedValue == 'Unfriend'),
-                      _buildMenuItem('Block User', selectedValue == 'Block User'),
+                      _buildMenuItem(
+                        'Block User',
+                        selectedValue == 'Block User',
+                      ),
                       _buildMenuItem('Report', selectedValue == 'Report'),
                     ],
                 icon: const Icon(Icons.more_vert),
               ),
             ],
           ),
-        
+
           body: Column(
             children: [
               Expanded(
@@ -121,6 +133,7 @@ class _InboxScreenState extends State<InboxScreen> {
                     itemBuilder: (_, index) {
                       if (index % 2 == 1) {
                         return ReceiverWidget(
+                          isDarkMode: provider.isDarkMode,
                           image: Assets.images.avatar.path,
                           time: '4:02PM',
                           message:
@@ -128,6 +141,7 @@ class _InboxScreenState extends State<InboxScreen> {
                         );
                       } else {
                         return SenderWidget(
+                          isDarkMode: provider.isDarkMode,
                           time: '4:02PM',
                           message:
                               'Stack admin is the responsive bootstrap 4 admin template.',
@@ -137,24 +151,63 @@ class _InboxScreenState extends State<InboxScreen> {
                   ),
                 ),
               ),
-        
+
               // Message Input Field
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                 child: CustomTextFormField(
                   hintText: "Type a message",
                   controller: _inputController,
+                  hintStyle: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color:
+                        provider.isDarkMode
+                            ? const Color(0xFF637381)
+                            : const Color(0xFF161C24),
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.r),
+                    borderSide: BorderSide(
+                      color:
+                          provider.isDarkMode
+                              ? Color(0xFF454F5B)
+                              : const Color(0xFFC4CDD5),
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.r),
+                    borderSide: BorderSide(
+                      color:
+                          provider.isDarkMode
+                              ? Color(0xFF454F5B)
+                              : const Color(0xFFC4CDD5),
+                    ),
+                  ),
+                  errorBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.r),
+                    borderSide: BorderSide(color: Colors.red),
+                  ),
                   border: OutlineInputBorder(
                     borderSide: BorderSide(
                       width: 1.w,
-                      color: const Color(0xFFC4CDD5),
+                      color:
+                          provider.isDarkMode
+                              ? Color(0xFF454F5B)
+                              : const Color(0xFFC4CDD5),
                     ),
                     borderRadius: BorderRadius.circular(8.r),
                   ),
-                  hintStyle: TextFontStyle.textStyle12c000000Poppins400.copyWith(
-                    color: const Color(0xFF919EAB),
-                    fontSize: 12.sp,
-                  ),
+
                   suffixIcon: Padding(
                     padding: EdgeInsets.all(8.0.sp),
                     child: Row(
@@ -180,7 +233,7 @@ class _InboxScreenState extends State<InboxScreen> {
             ],
           ),
         );
-      }
+      },
     );
   }
 }
