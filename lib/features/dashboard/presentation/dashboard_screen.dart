@@ -79,7 +79,7 @@ class DashboardScreen extends StatelessWidget {
                 // Performace Overview Woidget
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(16),
+                  padding:  EdgeInsets.all(16.sp),
                   decoration: ShapeDecoration(
                     color:
                         provider.isDarkMode

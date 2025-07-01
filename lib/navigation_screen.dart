@@ -1,8 +1,10 @@
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/provider/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 import 'common_widgets/gradiant_text_widget.dart';
 import 'features/chat/presentation/chat_screen.dart';
@@ -33,6 +35,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var isDarkMode = Provider.of<ThemeProvider>(context).isDarkMode;
+
     return Scaffold(
       body: _screenList[_index],
       bottomNavigationBar: ClipRRect(
@@ -42,7 +46,9 @@ class _NavigationScreenState extends State<NavigationScreen> {
         ),
         child: Container(
           padding: EdgeInsets.symmetric(vertical: 10.h),
-          decoration: const BoxDecoration(color: Colors.white),
+          decoration: BoxDecoration(
+            color: isDarkMode ? Colors.black : Colors.white,
+          ),
           child: BottomNavigationBar(
             currentIndex: _index,
             onTap: (value) {
@@ -51,7 +57,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
               });
             },
             type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.white,
+            backgroundColor: isDarkMode ? Colors.black : Colors.white,
             elevation: 0,
             items: List.generate(5, (i) {
               return _buildBottomNavigationBarItem(

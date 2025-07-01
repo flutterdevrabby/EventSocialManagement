@@ -1,10 +1,11 @@
+import 'package:collegepark50_app/common_widgets/custom_gradiant_outerbutton%20.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../common_widgets/custom_button.dart';
+import '../../../gen/colors.gen.dart';
 
 // ignore: must_be_immutable
 class ConnectAppTitleWidget extends StatelessWidget {
@@ -12,6 +13,7 @@ class ConnectAppTitleWidget extends StatelessWidget {
   final String subtitle;
   final String icon;
   final VoidCallback onTap;
+  final bool isDarkMode;
 
   bool isChecked;
   ConnectAppTitleWidget({
@@ -21,6 +23,7 @@ class ConnectAppTitleWidget extends StatelessWidget {
     required this.subtitle,
     required this.icon,
     required this.onTap,
+    required this.isDarkMode,
   });
 
   @override
@@ -42,20 +45,34 @@ class ConnectAppTitleWidget extends StatelessWidget {
                     ],
                   )
                   : null,
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(16.r),
           border:
               isChecked
                   ? null
-                  : Border.all(width: 1.w, color: const Color(0xFFDCDCDC)),
+                  : Border.all(
+                    width: 1.w,
+                    color: isDarkMode ? Colors.black : Color(0xFFDCDCDC),
+                  ),
         ),
+
         padding: EdgeInsets.all(1.sp),
         child: Container(
           width: double.infinity,
           padding: EdgeInsets.all(16.sp),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(8.r),
+          decoration: ShapeDecoration(
+            color:
+                isDarkMode
+                    ? AppColors.scaffoldDarkBackgroundColor
+                    : Colors.white,
+            shape: RoundedRectangleBorder(
+              side: BorderSide(
+                width: 1.w,
+                color: isDarkMode ? Color(0xFF474E57) : const Color(0xFFDFE3E8),
+              ),
+              borderRadius: BorderRadius.circular(16.r),
+            ),
           ),
+
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -82,7 +99,10 @@ class ConnectAppTitleWidget extends StatelessWidget {
                           'Ticketmaster',
                           style: TextFontStyle.textStyle22c0C0C26Poppins700
                               .copyWith(
-                                color: const Color(0xFF212B36),
+                                color:
+                                    isDarkMode
+                                        ? Colors.white
+                                        : const Color(0xFF212B36),
                                 fontSize: 16.sp,
                               ),
                         ),
@@ -92,7 +112,10 @@ class ConnectAppTitleWidget extends StatelessWidget {
                           'Connect to discover events and purchase tickets directly within the app.',
                           style: TextFontStyle.textStyle11c94969Poppins400
                               .copyWith(
-                                color: const Color(0xFF161C24),
+                                color:
+                                    isDarkMode
+                                        ? Colors.white
+                                        : const Color(0xFF161C24),
                                 fontSize: 14.sp,
                               ),
                         ),
@@ -104,8 +127,14 @@ class ConnectAppTitleWidget extends StatelessWidget {
 
               UIHelper.verticalSpace(16.h),
 
+              CustomGradiantOuterButton(
+                boxDecorateColor: isDarkMode ? Colors.black : Colors.white,
+                buttonName: 'Connect',
+                onPressed: () {},
+              ),
+
               // Full-width Connect Button
-              CustomButton(
+              /*  CustomButton(
                 buttonName: 'Connect',
                 onPressed: () {},
                 side: BorderSide(color: Color(0xFFC4CDD5), width: 1.w),
@@ -116,8 +145,7 @@ class ConnectAppTitleWidget extends StatelessWidget {
                 color: Colors.white,
                 padding: EdgeInsets.symmetric(vertical: 15.h),
                 width: double.infinity,
-              ),
-            
+              ), */
             ],
           ),
         ),

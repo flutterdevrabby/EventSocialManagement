@@ -8,6 +8,7 @@ class CustomDropdownWidget extends StatelessWidget {
   final String? value;
   final Function(String?) onChanged;
   final String hintText;
+  final bool isDarkMode;
 
   const CustomDropdownWidget({
     super.key,
@@ -15,6 +16,7 @@ class CustomDropdownWidget extends StatelessWidget {
     required this.value,
     required this.onChanged,
     required this.hintText,
+    required this.isDarkMode,
   });
 
   @override
@@ -24,20 +26,21 @@ class CustomDropdownWidget extends StatelessWidget {
       value: value,
       onChanged: onChanged,
       borderRadius: BorderRadius.circular(20.r),
-      icon: const Icon(
+      icon: Icon(
         Icons.keyboard_arrow_down_rounded,
-        color: Colors.deepPurple,
+        color: isDarkMode ? Colors.white : Colors.black,
       ),
-
+      hint: Text(
+        hintText,
+        style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
+          color: isDarkMode ? Colors.white : const Color(0xFF919EAB),
+        ),
+      ),
       style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-        color: const Color(0xFF161C24),
+        color: isDarkMode ? Colors.white : const Color(0xFF161C24),
         fontWeight: FontWeight.w900,
       ),
       decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
-          color: const Color(0xFF919EAB),
-        ),
         contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         filled: true,
         border: OutlineInputBorder(
@@ -48,10 +51,9 @@ class CustomDropdownWidget extends StatelessWidget {
           borderSide: BorderSide(width: 1.w, color: const Color(0xFFC4CDD5)),
           borderRadius: BorderRadius.circular(8.r),
         ),
-        fillColor: Colors.white,
+        fillColor: isDarkMode ? Colors.black : Colors.white,
       ),
-
-      dropdownColor: Colors.white,
+      dropdownColor: isDarkMode ? Colors.black : Colors.white,
       items:
           items.map((item) {
             return DropdownMenuItem<String>(value: item, child: Text(item));

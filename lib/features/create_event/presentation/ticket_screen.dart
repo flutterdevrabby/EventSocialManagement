@@ -1,6 +1,5 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
-import 'package:collegepark50_app/common_widgets/custom_outline_button.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,12 +28,13 @@ class _TicketScreenState extends State<TicketScreen> {
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
-          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+          appBar: CustomAppBar(
+            isDarkMode: provider.isDarkMode,
             automaticallyImplyLeading: true,
             centerTitle: false,
             titleText: 'Tickets',
           ),
-        
+
           body: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Column(
@@ -44,13 +44,23 @@ class _TicketScreenState extends State<TicketScreen> {
                 Text(
                   'Ticket Type',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode ? Colors.white : Color(0xFF161C24),
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  fillColor: AppColors.cFFFFFF,
+                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  fillColor:
+                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
                   filled: true,
                   hintText: "Enter Ticket Type here",
                   //controller: _emailControler,
@@ -62,38 +72,31 @@ class _TicketScreenState extends State<TicketScreen> {
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                 ),
-        
-                /* UIHelper.verticalSpace(16.h),
-        
-                 Row(
-                  spacing: 10.w,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SvgPicture.asset(Assets.icons.about, width: 20.w, height: 20.h),
-                    Expanded(
-                      child: Text(
-                        "Lorem ipsum dolor sit sed consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-                        style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
-                          color: const Color(0xFF454F5B),
-                          fontSize: 14.sp,
-                        ),
-                      ),
-                    ),
-                  ],
-                ), */
+
                 UIHelper.verticalSpace(16.h),
                 // Event Description Controller
                 Text(
                   'Ticket Description',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  fillColor: AppColors.cFFFFFF,
+                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  fillColor:
+                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
                   filled: true,
                   maxLines: 5,
                   hintText: "Type here",
@@ -106,9 +109,9 @@ class _TicketScreenState extends State<TicketScreen> {
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(16.h),
-        
+
                 //  Start Date and Start TIme
                 Row(
                   spacing: 10.w,
@@ -118,20 +121,28 @@ class _TicketScreenState extends State<TicketScreen> {
                     Expanded(
                       child: Text(
                         'Start Date',
-                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                          color: const Color(0xFF161C24),
-                          fontWeight: FontWeight.w900,
-                        ),
+                        style: TextFontStyle.textStyle14c000000Poppins500
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF161C24),
+                              fontWeight: FontWeight.w900,
+                            ),
                       ),
                     ),
                     // Last Name Controller
                     Expanded(
                       child: Text(
                         'Start Time',
-                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                          color: const Color(0xFF161C24),
-                          fontWeight: FontWeight.w900,
-                        ),
+                        style: TextFontStyle.textStyle14c000000Poppins500
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF161C24),
+                              fontWeight: FontWeight.w900,
+                            ),
                       ),
                     ),
                   ],
@@ -145,7 +156,19 @@ class _TicketScreenState extends State<TicketScreen> {
                     Expanded(
                       child: CustomTextFormField(
                         readOnly: true,
-                        fillColor: AppColors.cFFFFFF,
+                        style: TextFontStyle.textStyle11c94969Poppins400
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF161C24),
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                        fillColor:
+                            provider.isDarkMode
+                                ? Colors.black
+                                : AppColors.cFFFFFF,
                         filled: true,
                         hintText: "DD - MM - YYYY",
                         suffixIcon: InkWell(
@@ -157,7 +180,7 @@ class _TicketScreenState extends State<TicketScreen> {
                               //DateTime.now() - not to allow to choose before today.
                               lastDate: DateTime(2100),
                             );
-        
+
                             if (pickedDate != null) {
                               /* String formattedDate = DateFormat(
                                 'yyyy-MM-dd',
@@ -169,7 +192,13 @@ class _TicketScreenState extends State<TicketScreen> {
                               }); */
                             } else {}
                           },
-                          child: Icon(Icons.calendar_month),
+                          child: Icon(
+                            Icons.calendar_month,
+                            color:
+                                provider.isDarkMode
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
                         ),
                         // controller: _firstNameControler,
                         border: OutlineInputBorder(
@@ -183,11 +212,32 @@ class _TicketScreenState extends State<TicketScreen> {
                     ),
                     Expanded(
                       child: CustomTextFormField(
-                        fillColor: AppColors.cFFFFFF,
+                        style: TextFontStyle.textStyle11c94969Poppins400
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF161C24),
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                        fillColor:
+                            provider.isDarkMode
+                                ? Colors.black
+                                : AppColors.cFFFFFF,
                         filled: true,
                         readOnly: true,
                         hintText: "HH - MM",
-                        suffixIcon: InkWell(onTap: () {}, child: Icon(Icons.timer)),
+                        suffixIcon: InkWell(
+                          onTap: () {},
+                          child: Icon(
+                            Icons.timer,
+                            color:
+                                provider.isDarkMode
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
                         // controller: _lastNameControler,
                         border: OutlineInputBorder(
                           borderSide: BorderSide(
@@ -200,7 +250,7 @@ class _TicketScreenState extends State<TicketScreen> {
                     ),
                   ],
                 ),
-        
+
                 UIHelper.verticalSpace(8.h),
                 //  End Date and End TIme
                 Row(
@@ -211,20 +261,28 @@ class _TicketScreenState extends State<TicketScreen> {
                     Expanded(
                       child: Text(
                         'End Date',
-                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                          color: const Color(0xFF161C24),
-                          fontWeight: FontWeight.w900,
-                        ),
+                        style: TextFontStyle.textStyle14c000000Poppins500
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF161C24),
+                              fontWeight: FontWeight.w900,
+                            ),
                       ),
                     ),
                     // Last Name Controller
                     Expanded(
                       child: Text(
                         'End Time',
-                        style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                          color: const Color(0xFF161C24),
-                          fontWeight: FontWeight.w900,
-                        ),
+                        style: TextFontStyle.textStyle14c000000Poppins500
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF161C24),
+                              fontWeight: FontWeight.w900,
+                            ),
                       ),
                     ),
                   ],
@@ -238,7 +296,19 @@ class _TicketScreenState extends State<TicketScreen> {
                     Expanded(
                       child: CustomTextFormField(
                         readOnly: true,
-                        fillColor: AppColors.cFFFFFF,
+                        style: TextFontStyle.textStyle11c94969Poppins400
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF161C24),
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                        fillColor:
+                            provider.isDarkMode
+                                ? Colors.black
+                                : AppColors.cFFFFFF,
                         filled: true,
                         hintText: "DD - MM - YYYY",
                         suffixIcon: InkWell(
@@ -250,7 +320,7 @@ class _TicketScreenState extends State<TicketScreen> {
                               //DateTime.now() - not to allow to choose before today.
                               lastDate: DateTime(2100),
                             );
-        
+
                             if (pickedDate != null) {
                               /*   print(
                                 pickedDate,
@@ -267,7 +337,13 @@ class _TicketScreenState extends State<TicketScreen> {
                               }); */
                             } else {}
                           },
-                          child: Icon(Icons.calendar_month),
+                          child: Icon(
+                            Icons.calendar_month,
+                            color:
+                                provider.isDarkMode
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
                         ),
                         // controller: _firstNameControler,
                         border: OutlineInputBorder(
@@ -281,11 +357,32 @@ class _TicketScreenState extends State<TicketScreen> {
                     ),
                     Expanded(
                       child: CustomTextFormField(
-                        fillColor: AppColors.cFFFFFF,
+                        style: TextFontStyle.textStyle11c94969Poppins400
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF161C24),
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                        fillColor:
+                            provider.isDarkMode
+                                ? Colors.black
+                                : AppColors.cFFFFFF,
                         filled: true,
                         readOnly: true,
                         hintText: "HH - MM",
-                        suffixIcon: InkWell(onTap: () {}, child: Icon(Icons.timer)),
+                        suffixIcon: InkWell(
+                          onTap: () {},
+                          child: Icon(
+                            Icons.timer,
+                            color:
+                                provider.isDarkMode
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
                         // controller: _lastNameControler,
                         border: OutlineInputBorder(
                           borderSide: BorderSide(
@@ -299,18 +396,30 @@ class _TicketScreenState extends State<TicketScreen> {
                   ],
                 ),
                 UIHelper.verticalSpace(8.h),
-        
+
                 // Ticker Price Controller
                 Text(
                   'Ticket',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  fillColor: AppColors.cFFFFFF,
+                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  fillColor:
+                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
                   filled: true,
                   hintText: "\$ Enter Tiker Price, Leave blank if free ticket",
                   // controller: _firstNameControler,
@@ -322,18 +431,20 @@ class _TicketScreenState extends State<TicketScreen> {
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(8.h),
                 Text(
                   'Share Capacity',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode ? Colors.white : Color(0xFF161C24),
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-        
+
                 CustomDropdownWidget(
+                  isDarkMode: provider.isDarkMode,
                   items: _shareCapacityList,
                   value: selectCapacity,
                   hintText: 'Select Capacity',
@@ -343,18 +454,22 @@ class _TicketScreenState extends State<TicketScreen> {
                     });
                   },
                 ),
-        
+
                 UIHelper.verticalSpace(8.h),
                 Text(
                   'Independent Capacity',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-        
+
                 CustomDropdownWidget(
+                  isDarkMode: provider.isDarkMode,
                   items: _shareCapacityList,
                   value: selectCapacity,
                   hintText: 'Select Independent Capacity',
@@ -364,31 +479,20 @@ class _TicketScreenState extends State<TicketScreen> {
                     });
                   },
                 ),
-                UIHelper.verticalSpace(16.h),
-                Row(
-                  spacing: 10.w,
-                  children: [
-                    Expanded(
-                      child: CustomOutlinedButton(text: "Cancel", onPressed: () {}),
-                    ),
-                    Expanded(
-                      child: CustomGradiantButton(
-                        buttonName: "Save & Next",
-                        onPressed: () {
-                          NavigationService.navigateTo(
-                            Routes.othersScreen,
-                          );
-                        },
-                      ),
-                    ),
-                  ],
+                UIHelper.verticalSpace(20.h),
+                CustomGradiantButton(
+                  buttonName: "Save & Next",
+                  onPressed: () {
+                    NavigationService.navigateTo(Routes.othersScreen);
+                  },
                 ),
-                UIHelper.verticalSpaceSmall,
+
+                UIHelper.verticalSpaceSemiLarge,
               ],
             ),
           ),
         );
-      }
+      },
     );
   }
 }

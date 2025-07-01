@@ -133,21 +133,32 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           } else if (title == 'Venue') {
             NavigationService.navigateTo(Routes.venueScreen);
           } else if (title == 'Settings') {
-            NavigationService.navigateTo(Routes.settingScreen);
+            NavigationService.navigateTo(Routes.settingsScreen);
           }
         },
         child: Container(
           decoration:
               isSelected
                   ? ShapeDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment(0.10, 1.64),
-                      end: Alignment(0.90, 1.00),
-                      colors: [
-                        const Color(0xFFEFF6FE),
-                        const Color(0xFFFCEEF3),
-                      ],
-                    ),
+                    gradient:
+                        isDarkMode
+                            ? LinearGradient(
+                              begin: Alignment.bottomRight,
+                              end: Alignment.bottomLeft,
+                              colors: [
+                                const Color(0xFFF54550).withAlpha(30),
+                                const Color(0xFFCD6AD2).withAlpha(30),
+                                const Color(0xFF38B7FF).withAlpha(30),
+                              ],
+                            )
+                            : LinearGradient(
+                              begin: Alignment(0.10, 1.64),
+                              end: Alignment(0.90, 1.00),
+                              colors: [
+                                const Color(0xFFEFF6FE),
+                                const Color(0xFFFCEEF3),
+                              ],
+                            ),
                     shape: RoundedRectangleBorder(
                       side: BorderSide(
                         width: 1.w,
