@@ -8,11 +8,13 @@ class ReceiverWidget extends StatelessWidget {
   final String time;
   final String image;
   final String message;
+  final bool isDarkMode;
   const ReceiverWidget({
     super.key,
     required this.time,
     required this.message,
     required this.image,
+    required this.isDarkMode,
   });
 
   @override
@@ -34,30 +36,45 @@ class ReceiverWidget extends StatelessWidget {
               Text(
                 time,
                 style: TextFontStyle.textStyle12c000000Poppins400.copyWith(
-                  color: const Color(0xFF637381),
+                  color:
+                      isDarkMode
+                          ? const Color(0xFF637381)
+                          : const Color(0xFF637381),
                 ),
               ),
 
               // Message
-              Container(
-                width: 0.7.sw,
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-                decoration: ShapeDecoration(
-                  color: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                ),
+              isDarkMode
+                  ? Text(
+                    message,
+                    style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
+                      color: const Color(0xFFA7B0B9),
+                      fontSize: 14.sp,
+                    ),
+                  )
+                  : Container(
+                    width: 0.7.sw,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 8.h,
+                    ),
+                    decoration: ShapeDecoration(
+                      color: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                    ),
 
-                child: Text(
-                  message,
+                    child: Text(
+                      message,
 
-                  style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
-                    color: const Color(0xFF161C24),
-                    fontSize: 14.sp,
+                      style: TextFontStyle.textStyle13cA7A7A7Poppins400
+                          .copyWith(
+                            color: const Color(0xFF161C24),
+                            fontSize: 14.sp,
+                          ),
+                    ),
                   ),
-                ),
-              ),
 
               UIHelper.verticalSpace(5.h),
             ],
