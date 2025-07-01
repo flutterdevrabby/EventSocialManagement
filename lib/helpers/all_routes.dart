@@ -14,7 +14,7 @@ import '../features/create_event/presentation/create_event_screen.dart';
 import '../features/create_event/presentation/others_screen.dart';
 import '../features/create_event/presentation/ticket_screen.dart';
 import '../features/create_event/presentation/venue_details_location_screen.dart';
-import '../features/dashboard/dashboard_screen.dart';
+import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/event_details/presentation/event_details_screen.dart';
 import '../common_widgets/full_screen_gallery_widget.dart';
 import '../features/home/widgets/all_event/all_event_screen.dart';

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
 import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
@@ -7,9 +5,11 @@ import 'package:collegepark50_app/helpers/all_routes.dart';
 import 'package:collegepark50_app/helpers/di.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
+import 'package:collegepark50_app/provider/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../gen/assets.gen.dart';
 
@@ -25,82 +25,92 @@ class _DrawerWidgetState extends State<DrawerWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Drawer(
-      backgroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(topLeft: Radius.circular(24.r)),
-      ),
-      child: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: IntrinsicHeight(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.max,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Logo
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20.w),
-                        child: Align(
-                          alignment: Alignment.topLeft,
-                          child: SvgPicture.asset(
-                            Assets.icons.logo,
-                            width: 30.w,
-                            height: 30.h,
-                            fit: BoxFit.cover,
+    return Consumer<ThemeProvider>(
+      builder: (context, provider, child) {
+        return Drawer(
+          backgroundColor: provider.isDarkMode ? Colors.black : Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(topLeft: Radius.circular(24.r)),
+          ),
+          child: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.max,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Logo
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 20.w),
+                            child: Align(
+                              alignment: Alignment.topLeft,
+                              child: SvgPicture.asset(
+                                Assets.icons.logo,
+                                width: 30.w,
+                                height: 30.h,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
                           ),
-                        ),
+
+                          UIHelper.verticalSpace(10.h),
+                          Divider(
+                            color: const Color(0xFFDFE3E8),
+                            thickness: 1.w,
+                          ),
+
+                          // Menu Items
+                          //
+                          ...(appData.read(kKeyAccountType) == '0'
+                              ? [_buildNavItem('Setting', provider.isDarkMode)]
+                              : [
+                                _buildNavItem('Dashboard', provider.isDarkMode),
+                                _buildNavItem('Calendar', provider.isDarkMode),
+                                _buildNavItem('Venue', provider.isDarkMode),
+                                _buildNavItem('Settings', provider.isDarkMode),
+                              ]),
+
+                          const Spacer(),
+
+                          Divider(
+                            color: const Color(0xFFDFE3E8),
+                            thickness: 1.w,
+                          ),
+
+                          Padding(
+                            padding: EdgeInsets.only(
+                              top: 10.h,
+                              bottom: 20.h,
+                              left: 20.w,
+                              right: 20.w,
+                            ),
+                            child: CustomGradiantButton(
+                              buttonName: 'Log out',
+                              onPressed: () {
+                                //   log(appData.read(kKeyAccountType));
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-
-                      UIHelper.verticalSpace(10.h),
-                      Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
-
-                      // Menu Items
-// 
-                    ...(appData.read(kKeyAccountType) == '0'
-                        ? [
-                            _buildNavItem('Setting'),
-                          ]
-                        : [
-                            _buildNavItem('Dashboard'),
-                            _buildNavItem('Calendar'),
-                            _buildNavItem('Venue'),
-                            _buildNavItem('Setting'),
-                          ]),
-
-                      const Spacer(),
-
-                      Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
-
-                      Padding(
-                        padding: EdgeInsets.only(
-                          top: 10.h,
-                          bottom: 20.h,
-                          left: 20.w,
-                          right: 20.w,
-                        ),
-                        child: CustomGradiantButton(
-                          buttonName: 'Log out',
-                          onPressed: () {
-                            log(appData.read(kKeyAccountType));
-                          },
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-            );
-          },
-        ),
-      ),
+                );
+              },
+            ),
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildNavItem(String title) {
+  Widget _buildNavItem(String title, bool isDarkMode) {
     final bool isSelected = selectedItem == title;
 
     return Padding(
@@ -122,7 +132,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
             // NavigationService.navigateTo(Routes.connectAppScreen);
           } else if (title == 'Venue') {
             NavigationService.navigateTo(Routes.venueScreen);
-          } else if (title == 'Setting') {
+          } else if (title == 'Settings') {
             NavigationService.navigateTo(Routes.settingScreen);
           }
         },
@@ -154,7 +164,12 @@ class _DrawerWidgetState extends State<DrawerWidget> {
               Text(
                 title,
                 style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                  color: isSelected ? Colors.red : const Color(0xFF637381),
+                  color:
+                      isSelected
+                          ? Colors.red
+                          : isDarkMode
+                          ? Colors.white
+                          : Color(0xFF637381),
                 ),
               ),
               Icon(

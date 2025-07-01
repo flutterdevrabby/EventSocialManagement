@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../gen/colors.gen.dart';
+
 class EventCardWidget extends StatelessWidget {
   final String icon;
   final String eventNumber;
   final String eventTitle;
   final String eventInfo;
+  final bool isDarkMode;
 
   const EventCardWidget({
     super.key,
@@ -16,6 +19,7 @@ class EventCardWidget extends StatelessWidget {
     required this.eventNumber,
     required this.eventTitle,
     required this.eventInfo,
+    required this.isDarkMode,
   });
 
   @override
@@ -23,10 +27,14 @@ class EventCardWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       decoration: ShapeDecoration(
-        color: Colors.white,
+        color:
+            isDarkMode ? AppColors.scaffoldDarkBackgroundColor : Colors.white,
         shape: RoundedRectangleBorder(
-          side: BorderSide(width: 1.w, color: const Color(0xFFE5E7EB)),
-          borderRadius: BorderRadius.circular(12.r),
+          side: BorderSide(
+            width: 1.w,
+            color: isDarkMode ? Color(0xFF474E57) : const Color(0xFFDFE3E8),
+          ),
+          borderRadius: BorderRadius.circular(16.r),
         ),
       ),
       child: Column(
@@ -39,21 +47,39 @@ class EventCardWidget extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(6.sp),
                 decoration: ShapeDecoration(
-                  color: const Color(0xFFF3F4F6),
+                  color:
+                      isDarkMode
+                          ? AppColors.scaffoldDarkBackgroundColor
+                          : Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.r),
+                    side: BorderSide(
+                      width: 1.w,
+                      color:
+                          isDarkMode
+                              ? Color(0xFF474E57)
+                              : const Color(0xFFDFE3E8),
+                    ),
+                    borderRadius: BorderRadius.circular(16.r),
                   ),
                 ),
-                child: SvgPicture.asset(icon, width: 20.w, height: 20.h),
+                child: SvgPicture.asset(
+                  icon,
+                  width: 20.w,
+                  height: 20.h,
+                  colorFilter: ColorFilter.mode(
+                    isDarkMode ? Color(0xFFFFFFFF) : const Color(0xFFDFE3E8),
+                    BlendMode.srcIn,
+                  ),
+                ),
               ),
-              UIHelper.horizontalSpace( 10.w), 
+              UIHelper.horizontalSpace(10.w),
               Expanded(
                 child: Text(
                   eventNumber,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
-                    color: const Color(0xFF1F2937),
+                    color: isDarkMode ? Colors.white : Color(0xFF1F2937),
                   ),
                 ),
               ),
@@ -67,7 +93,7 @@ class EventCardWidget extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-              color: const Color(0xFF212B36),
+              color: isDarkMode ? Colors.white : const Color(0xFF212B36),
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -88,7 +114,10 @@ class EventCardWidget extends StatelessWidget {
                 TextSpan(
                   text: eventInfo,
                   style: TextFontStyle.textStyle12c000000Poppins400.copyWith(
-                    color: const Color(0xFF637381),
+                    color:
+                        isDarkMode
+                            ? const Color(0xFFA7B0B9)
+                            : const Color(0xFF637381),
                   ),
                 ),
               ],
