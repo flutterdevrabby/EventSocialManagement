@@ -7,8 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../common_widgets/custom_gradiant_outerbutton .dart';
 import '../../../../constants/text_font_style.dart';
+import '../../../common_widgets/custom_gradiant_outerbutton .dart';
+import '../../../gen/colors.gen.dart';
 
 class VenueCardWidget extends StatelessWidget {
   final String image;
@@ -16,6 +17,7 @@ class VenueCardWidget extends StatelessWidget {
   final String location;
   final String venueDescription;
   final String venueRating;
+  final bool isDarkMode;
 
   const VenueCardWidget({
     super.key,
@@ -24,6 +26,7 @@ class VenueCardWidget extends StatelessWidget {
     required this.location,
     required this.venueDescription,
     required this.venueRating,
+    required this.isDarkMode,
   });
 
   @override
@@ -32,12 +35,17 @@ class VenueCardWidget extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(20.sp),
       decoration: ShapeDecoration(
-        color: Colors.white,
+        color:
+            isDarkMode ? AppColors.scaffoldDarkBackgroundColor : Colors.white,
         shape: RoundedRectangleBorder(
-          side: BorderSide(width: 1.w, color: const Color(0xFFDFE3E8)),
-          borderRadius: BorderRadius.circular(12.sp),
+          side: BorderSide(
+            width: 1.w,
+            color: isDarkMode ? Color(0xFF474E57) : const Color(0xFFDFE3E8),
+          ),
+          borderRadius: BorderRadius.circular(16.r),
         ),
       ),
+
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -60,12 +68,13 @@ class VenueCardWidget extends StatelessWidget {
               Text(
                 venueTitle,
                 style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
-                  color: const Color(0xFF212B36),
+                  color: isDarkMode ? Colors.white : const Color(0xFF212B36),
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w700,
                 ),
               ),
 
+              // Rating Star
               Row(
                 spacing: 4.w,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -74,11 +83,16 @@ class VenueCardWidget extends StatelessWidget {
                     Assets.icons.starIcon,
                     width: 14.w,
                     height: 14.h,
+                    colorFilter: ColorFilter.mode(
+                      Colors.amber,
+
+                      BlendMode.srcIn,
+                    ),
                   ),
                   Text(
                     venueRating,
                     style: TextFontStyle.textStyle12c000000Poppins400.copyWith(
-                      color: const Color(0xFF161C24),
+                      color: isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF919EAB),
                     ),
                   ),
                 ],
@@ -88,14 +102,18 @@ class VenueCardWidget extends StatelessWidget {
 
           UIHelper.verticalSpace(16.h),
 
-          _buildContent(icon: Assets.icons.location, text: location),
+          _buildContent(
+            icon: Assets.icons.location,
+            text: location,
+            isDarkMode: isDarkMode,
+          ),
 
           UIHelper.verticalSpace(10.h),
 
           Text(
             venueDescription,
             style: TextFontStyle.textStyle13SFProText400.copyWith(
-              color: const Color(0xFF454F5B),
+              color: isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF919EAB),
               fontSize: 12.sp,
             ),
           ),
@@ -106,6 +124,7 @@ class VenueCardWidget extends StatelessWidget {
             children: [
               Expanded(
                 child: CustomGradiantOuterButton(
+                  boxDecorateColor: isDarkMode ? Colors.black : Colors.white,
                   buttonName: 'View Details',
                   onPressed: () {
                     Map<String, dynamic> data = {
@@ -138,14 +157,27 @@ class VenueCardWidget extends StatelessWidget {
   }
 }
 
-Widget _buildContent({required String icon, required String text}) {
+Widget _buildContent({
+  required String icon,
+  required String text,
+  required bool isDarkMode,
+}) {
   return Row(
     spacing: 8.w,
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisAlignment: MainAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
     children: [
-      SvgPicture.asset(icon, width: 20.w, height: 20.h, fit: BoxFit.none),
+      SvgPicture.asset(
+        icon,
+        width: 20.w,
+        height: 20.h,
+        fit: BoxFit.none,
+        colorFilter: ColorFilter.mode(
+          isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF919EAB),
+          BlendMode.srcIn,
+        ),
+      ),
 
       Expanded(
         child: Text(
@@ -153,7 +185,7 @@ Widget _buildContent({required String icon, required String text}) {
           overflow: TextOverflow.ellipsis,
           maxLines: 2,
           style: TextFontStyle.textStyle13SFProText400.copyWith(
-            color: const Color(0xFF454F5B),
+            color: isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF919EAB),
             fontSize: 12.sp,
           ),
         ),

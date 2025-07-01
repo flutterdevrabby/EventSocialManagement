@@ -80,7 +80,7 @@ class PerformanceOverviewWidget extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
-                    color:isDarkMode ? Colors.white : const Color(0xFF1F2937),
+                    color: isDarkMode ? Colors.white : const Color(0xFF1F2937),
                     fontSize: 16.sp,
                   ),
                 ),
@@ -119,7 +119,12 @@ class PerformanceOverviewWidget extends StatelessWidget {
                     TextSpan(
                       text: eventInfo,
                       style: TextFontStyle.textStyle12c000000Poppins400
-                          .copyWith(color:isDarkMode ? const Color(0xFFA7B0B9):  const Color(0xFF637381)),
+                          .copyWith(
+                            color:
+                                isDarkMode
+                                    ? const Color(0xFFA7B0B9)
+                                    : const Color(0xFF637381),
+                          ),
                     ),
                   ],
                 ),
