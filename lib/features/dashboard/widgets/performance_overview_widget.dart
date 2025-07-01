@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../constants/text_font_style.dart';
+import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
 
 class PerformanceOverviewWidget extends StatelessWidget {
@@ -11,12 +12,14 @@ class PerformanceOverviewWidget extends StatelessWidget {
   final String title;
   final String rating;
   final String eventInfo;
+  final bool isDarkMode;
   const PerformanceOverviewWidget({
     super.key,
     required this.icon,
     required this.title,
     required this.rating,
     required this.eventInfo,
+    required this.isDarkMode,
   });
 
   @override
@@ -26,10 +29,14 @@ class PerformanceOverviewWidget extends StatelessWidget {
       padding: EdgeInsets.all(16.sp),
       clipBehavior: Clip.antiAlias,
       decoration: ShapeDecoration(
-        color: Colors.white,
+        color:
+            isDarkMode ? AppColors.scaffoldDarkBackgroundColor : Colors.white,
         shape: RoundedRectangleBorder(
-          side: BorderSide(width: 1, color: const Color(0xFFE5E7EB)),
-          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            width: 1.w,
+            color: isDarkMode ? Color(0xFF474E57) : const Color(0xFFDFE3E8),
+          ),
+          borderRadius: BorderRadius.circular(16.r),
         ),
       ),
       child: Column(
@@ -41,12 +48,30 @@ class PerformanceOverviewWidget extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(6.sp),
                 decoration: ShapeDecoration(
-                  color: const Color(0xFFF3F4F6),
+                  color:
+                      isDarkMode
+                          ? AppColors.scaffoldDarkBackgroundColor
+                          : Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.r),
+                    side: BorderSide(
+                      width: 1.w,
+                      color:
+                          isDarkMode
+                              ? Color(0xFF474E57)
+                              : const Color(0xFFDFE3E8),
+                    ),
+                    borderRadius: BorderRadius.circular(16.r),
                   ),
                 ),
-                child: SvgPicture.asset(icon, width: 20.w, height: 20.h),
+                child: SvgPicture.asset(
+                  icon,
+                  width: 20.w,
+                  height: 20.h,
+                  colorFilter: ColorFilter.mode(
+                    isDarkMode ? Color(0xFFFFFFFF) : const Color(0xFFDFE3E8),
+                    BlendMode.srcIn,
+                  ),
+                ),
               ),
               UIHelper.horizontalSpace(10.w),
               Expanded(
@@ -55,7 +80,7 @@ class PerformanceOverviewWidget extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
-                    color: const Color(0xFF1F2937),
+                    color:isDarkMode ? Colors.white : const Color(0xFF1F2937),
                     fontSize: 16.sp,
                   ),
                 ),
@@ -70,7 +95,7 @@ class PerformanceOverviewWidget extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextFontStyle.textStyle20c212B36PoppinsW600.copyWith(
-              color: const Color(0xFF1F2937),
+              color: isDarkMode ? Colors.white : const Color(0xFF1F2937),
               fontSize: 16.sp,
             ),
           ),
@@ -94,7 +119,7 @@ class PerformanceOverviewWidget extends StatelessWidget {
                     TextSpan(
                       text: eventInfo,
                       style: TextFontStyle.textStyle12c000000Poppins400
-                          .copyWith(color: const Color(0xFF637381)),
+                          .copyWith(color:isDarkMode ? const Color(0xFFA7B0B9):  const Color(0xFF637381)),
                     ),
                   ],
                 ),
