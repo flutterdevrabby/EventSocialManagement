@@ -1,12 +1,14 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
+import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:text_gradiate/text_gradiate.dart';
 
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
+import '../../../gen/colors.gen.dart';
+import '../../../provider/home_feed_provider.dart';
 import '../../../provider/theme_provider.dart';
 import '../widgets/followers_tab_widget.dart';
 import '../widgets/following_tab_widget.dart';
@@ -46,25 +48,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
-          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+          appBar: CustomAppBar(
+            isDarkMode: provider.isDarkMode,
             centerTitle: false,
             automaticallyImplyLeading: false,
-            title: TextGradiate(
-              text: Text(
-                'Profile',
-                style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
-                  fontSize: 22.sp,
-                ),
+            title: GradiantTextWidget(
+              text: "Profile",
+              style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
+                fontSize: 22.sp,
               ),
-              colors: const [
-                Color(0xFF38B7FF),
-                Color(0xFFCD6AD2),
-                Color(0xFFF54550),
-              ],
-              gradientType: GradientType.linear,
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-              tileMode: TileMode.clamp,
             ),
           ),
           body: SingleChildScrollView(
@@ -79,7 +71,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   location: 'United Kingdom',
                 ),
                 UIHelper.verticalSpace(24.h),
-        
+
                 // Tab bar
                 SizedBox(
                   height: 40.h,
@@ -98,25 +90,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           },
                           child:
                               isSelected
-                                  ? TextGradiate(
-                                    text: Text(
-                                      _tabList[index],
-                                      style: TextFontStyle
-                                          .textStyle16c212B36Poppinsw600
-                                          .copyWith(
-                                            color: const Color(0xFFF54550),
-                                            fontSize: 14.sp,
-                                          ),
-                                    ),
-                                    colors: const [
-                                      Color(0xFF38B7FF),
-                                      Color(0xFFCD6AD2),
-                                      Color(0xFFF54550),
-                                    ],
-                                    gradientType: GradientType.linear,
-                                    begin: Alignment.centerLeft,
-                                    end: Alignment.centerRight,
-                                    tileMode: TileMode.clamp,
+                                  ? GradiantTextWidget(
+                                    text: _tabList[index],
+                                    style: TextFontStyle
+                                        .textStyle16c212B36Poppinsw600
+                                        .copyWith(fontSize: 14.sp),
                                   )
                                   : Text(
                                     _tabList[index],
@@ -132,42 +110,49 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     },
                   ),
                 ),
-        
+
                 // Tab content
                 if (selectedTabIndex == 0)
-                  ListView.builder(
-                    itemCount: 10,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemBuilder: (_, index) {
-                      return Padding(
-                        padding: EdgeInsets.symmetric(vertical: 10.h),
-                        child: PostTabWidget(
-                          userPhoto: Assets.images.avatar.path,
-                          userName: 'Dj Smith',
-                          time: '12 min ago',
-                          caption:
-                              "This was one of the most epic journeys I've ever taken to attend a program",
-                          tagList: [
-                            '#enjoymoment',
-                            ' #party',
-                            ' #moment',
-                            '#nightout',
-                            '#enjoymoment',
-                            ' #party',
-                            ' #moment',
-                            '#nightout',
-                          ],
-                          imageList: [
-                            Assets.images.feed1.path,
-                            Assets.images.feed2.path,
-                            Assets.images.feed2.path,
-                            Assets.images.feed1.path,
-                          ],
-                          totalLike: '899',
-                          totalComments: '25',
-                          totalShare: '26',
-                        ),
+                  Consumer<HomeFeedProvider>(
+                    builder: (context, provider, child) {
+                      return ListView.builder(
+                        itemCount: 10,
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemBuilder: (_, index) {
+                          return Padding(
+                            padding: EdgeInsets.symmetric(vertical: 10.h),
+                            child: PostTabWidget(
+                              userPhoto: Assets.images.avatar.path,
+                              userName: 'Dj Smith',
+                              time: '12 min ago',
+                              caption:
+                                  "This was one of the most epic journeys I've ever taken to attend a program",
+                              tagList: [
+                                '#enjoymoment',
+                                ' #party',
+                                ' #moment',
+                                '#nightout',
+                                '#enjoymoment',
+                                ' #party',
+                                ' #moment',
+                                '#nightout',
+                              ],
+                              imageList: [
+                                Assets.images.feed1.path,
+                                Assets.images.feed2.path,
+                                Assets.images.feed2.path,
+                                Assets.images.feed1.path,
+                              ],
+                              totalLike: '899',
+                              totalComments: '25',
+                              totalShare: '26',
+                              isLike: provider.likeList.contains(index),
+                              onTapLike: () => provider.toggleLikeUpdate(index),
+                              index: index,
+                            ),
+                          );
+                        },
                       );
                     },
                   )
@@ -176,15 +161,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     width: 1.sw,
                     padding: EdgeInsets.all(16.sp),
                     decoration: ShapeDecoration(
-                      color: Colors.white,
+                      color:
+                          provider.isDarkMode
+                              ? AppColors.scaffoldDarkBackgroundColor
+                              : Colors.white,
                       shape: RoundedRectangleBorder(
                         side: BorderSide(
                           width: 1.w,
-                          color: const Color(0x19010313),
+                          color:
+                              provider.isDarkMode
+                                  ? Color(0xFF474E57)
+                                  : const Color(0xFFDFE3E8),
                         ),
-                        borderRadius: BorderRadius.circular(12.sp),
+                        borderRadius: BorderRadius.circular(16.r),
                       ),
                     ),
+
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -192,7 +184,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           '512 Friends',
                           style: TextFontStyle.textStyle11c0C0C26Poppins500
                               .copyWith(
-                                color: const Color(0xFF161C24),
+                                color:
+                                    provider.isDarkMode
+                                        ? Colors.white
+                                        : const Color(0xFF161C24),
                                 fontSize: 16.sp,
                               ),
                         ),
@@ -218,13 +213,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     width: 1.sw,
                     padding: EdgeInsets.all(16.sp),
                     decoration: ShapeDecoration(
-                      color: Colors.white,
+                      color:
+                          provider.isDarkMode
+                              ? AppColors.scaffoldDarkBackgroundColor
+                              : Colors.white,
                       shape: RoundedRectangleBorder(
                         side: BorderSide(
                           width: 1.w,
-                          color: const Color(0x19010313),
+                          color:
+                              provider.isDarkMode
+                                  ? Color(0xFF474E57)
+                                  : const Color(0xFFDFE3E8),
                         ),
-                        borderRadius: BorderRadius.circular(12.sp),
+                        borderRadius: BorderRadius.circular(16.r),
                       ),
                     ),
                     child: Column(
@@ -234,7 +235,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           '512 Followers',
                           style: TextFontStyle.textStyle11c0C0C26Poppins500
                               .copyWith(
-                                color: const Color(0xFF161C24),
+                                color:
+                                    provider.isDarkMode
+                                        ? Colors.white
+                                        : const Color(0xFF161C24),
                                 fontSize: 16.sp,
                               ),
                         ),
@@ -260,13 +264,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     width: 1.sw,
                     padding: EdgeInsets.all(16.sp),
                     decoration: ShapeDecoration(
-                      color: Colors.white,
+                      color:
+                          provider.isDarkMode
+                              ? AppColors.scaffoldDarkBackgroundColor
+                              : Colors.white,
                       shape: RoundedRectangleBorder(
                         side: BorderSide(
                           width: 1.w,
-                          color: const Color(0x19010313),
+                          color:
+                              provider.isDarkMode
+                                  ? Color(0xFF474E57)
+                                  : const Color(0xFFDFE3E8),
                         ),
-                        borderRadius: BorderRadius.circular(12.sp),
+                        borderRadius: BorderRadius.circular(16.r),
                       ),
                     ),
                     child: Column(
@@ -276,7 +286,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           '512 Following',
                           style: TextFontStyle.textStyle11c0C0C26Poppins500
                               .copyWith(
-                                color: const Color(0xFF161C24),
+                                color:
+                                    provider.isDarkMode
+                                        ? Colors.white
+                                        : const Color(0xFF161C24),
                                 fontSize: 16.sp,
                               ),
                         ),
@@ -306,7 +319,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         );
-      }
+      },
     );
   }
 }
