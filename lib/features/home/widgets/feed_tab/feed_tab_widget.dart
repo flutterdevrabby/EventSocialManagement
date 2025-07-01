@@ -105,7 +105,7 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                                 color:
                                     provider.isDarkMode
                                         ? Colors.white
-                                        : AppColors.c212B36,
+                                        : Color(0xFF212B36),
                               ),
                         ),
                         Text(

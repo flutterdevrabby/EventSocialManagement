@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-
 import '../constants/text_font_style.dart';
 import '../gen/colors.gen.dart';
 
@@ -14,9 +12,9 @@ class MediaPickerWidget extends StatefulWidget {
 }
 
 class _MediaPickerWidgetState extends State<MediaPickerWidget> {
+  
   final List<Map<String, dynamic>> _items = [
     {'title': 'Take a Photo', 'icon': Icons.camera},
-
     {'title': 'Choose from Album', 'icon': Icons.photo},
   ];
 
