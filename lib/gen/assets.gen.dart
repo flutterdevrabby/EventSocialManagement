@@ -268,6 +268,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/map.png
   AssetGenImage get map => const AssetGenImage('assets/images/map.png');
 
+  /// File path: assets/images/my_event.png
+  AssetGenImage get myEvent =>
+      const AssetGenImage('assets/images/my_event.png');
+
   /// File path: assets/images/no_image_available.png
   AssetGenImage get noImageAvailable =>
       const AssetGenImage('assets/images/no_image_available.png');
@@ -295,6 +299,7 @@ class $AssetsImagesGen {
     feed2,
     getDirection,
     map,
+    myEvent,
     noImageAvailable,
     onboard1,
     onboard2,

@@ -15,7 +15,7 @@ import '../../../common_widgets/custom_gradiant_button.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../provider/theme_provider.dart';
 import '../widgets/all_events_tab_widget.dart';
-import '../widgets/my_event_tab_widget.dart';
+import '../widgets/my_event_empty_widget.dart';
 import '../widgets/past_event_tab_widget.dart';
 import '../widgets/upcomming_event_tab_widget.dart';
 
@@ -217,18 +217,18 @@ class _EventScreenState extends State<EventScreen> {
 
   Widget _buildMyEventsTab() {
     return ListView.builder(
-      itemCount: 10,
+      itemCount: 1,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (_, index) {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 10.h),
-          child: MyEventTabWidget(
+          child: MyEventEmptyWidget(),/* MyEventTabWidget(
             image: Assets.images.feed1.path,
             musicTitle: 'Music Festival',
             location: 'New School Tishman Auditorium 63 5th Ave, New York',
             dateTime: 'Jan 6 2025 8:00pm',
-          ),
+          ), */
         );
       },
     );
