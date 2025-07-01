@@ -120,7 +120,7 @@ class PostPageScreen extends StatelessWidget {
                   ],
                 ),
                 UIHelper.verticalSpace(12.h),
-                CustomTextFormField(
+                CustomTextFormField( 
                   fillColor:
                       provider.isDarkMode
                           ? Colors.black

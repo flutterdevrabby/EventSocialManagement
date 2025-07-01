@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:collegepark50_app/features/auth/presentation/sign_up/sign_up_screen.dart';
 import 'package:flutter/cupertino.dart';
 
+import '../common_widgets/full_screen_gallery_widget.dart';
 import '../features/account_type/presentation/account_type_screen.dart';
 import '../features/auth/presentation/forget_password/forget_password_screen.dart';
 import '../features/auth/presentation/otp_screen/otp_screen.dart';
@@ -16,7 +17,6 @@ import '../features/create_event/presentation/ticket_screen.dart';
 import '../features/create_event/presentation/venue_details_location_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/event_details/presentation/event_details_screen.dart';
-import '../common_widgets/full_screen_gallery_widget.dart';
 import '../features/home/widgets/all_event/all_event_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/location_preference/location_preference_screen.dart';
@@ -24,7 +24,7 @@ import '../features/manage_account/manage_account_screen.dart';
 import '../features/notification/notification_screen.dart';
 import '../features/post_page/post_page_screen.dart';
 import '../features/privacy_setting/privacy_setting_screen.dart';
-import '../features/setting/setting_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/venue/presentation/venue_screen.dart';
 import '../features/venue_details/presentation/venue_details_screen.dart';
 import '../navigation_screen.dart';
@@ -51,7 +51,7 @@ final class Routes {
   static const String fullScreenGallery = '/fullScreenGallery';
   static const String inboxScreen = '/inboxScreen';
   static const String dashboardScreen = '/dashboardScreen';
-  static const String settingScreen = '/settingScreen';
+  static const String settingsScreen = '/settingsScreen';
   static const String manageAccountScreen = '/manageAccountScreen';
   static const String privacySettingScreen = '/privacySettingScreen';
   static const String locationPreferencesScreen = '/locationPreferencesScreen';
@@ -153,10 +153,10 @@ final class RouteGenerator {
               settings: settings,
             )
             : CupertinoPageRoute(builder: (context) => ManageAccountScreen());
-      case Routes.settingScreen:
+      case Routes.settingsScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: SettingScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => SettingScreen());
+            ? _FadedTransitionRoute(widget: SettingsScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => SettingsScreen());
       case Routes.dashboardScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

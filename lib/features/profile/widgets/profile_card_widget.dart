@@ -1,6 +1,8 @@
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/features/profile/widgets/edit_profile_button_widget.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:collegepark50_app/provider/theme_provider.dart';
 import 'package:flutter/material.dart';
@@ -93,7 +95,9 @@ class ProfileCardWidget extends StatelessWidget {
               EditProfileButtonWidget(
                 icon: Assets.icons.edit,
                 text: 'Edit Info',
-                onTap: () {},
+                onTap: () {
+                  NavigationService.navigateTo(Routes.manageAccountScreen);
+                },
               ),
             ],
           ),

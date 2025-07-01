@@ -27,12 +27,13 @@ class _OthersScreenState extends State<OthersScreen> {
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
-          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+          appBar: CustomAppBar(
+            isDarkMode: provider.isDarkMode,
             automaticallyImplyLeading: true,
             centerTitle: false,
             titleText: "Others",
           ),
-        
+
           body: SingleChildScrollView(
             physics: BouncingScrollPhysics(),
             padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -42,7 +43,10 @@ class _OthersScreenState extends State<OthersScreen> {
                 Text(
                   'Event Website Link',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w900,
                     fontSize: 20.sp,
                   ),
@@ -51,14 +55,26 @@ class _OthersScreenState extends State<OthersScreen> {
                 Text(
                   'Website link',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w900,
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  fillColor: AppColors.cFFFFFF,
+                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  fillColor:
+                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
                   filled: true,
                   hintText: "Enter URL",
                   // controller: _emailControler,
@@ -70,12 +86,15 @@ class _OthersScreenState extends State<OthersScreen> {
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(16.h),
                 Text(
                   'Advance',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w900,
                     fontSize: 20.sp,
                   ),
@@ -86,12 +105,24 @@ class _OthersScreenState extends State<OthersScreen> {
                 Text(
                   'SKU',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 CustomTextFormField(
-                  fillColor: AppColors.cFFFFFF,
+                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  fillColor:
+                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
                   filled: true,
                   hintText: "Enter here your SKU",
                   // controller: _emailControler,
@@ -113,18 +144,22 @@ class _OthersScreenState extends State<OthersScreen> {
                     Expanded(
                       child: Text(
                         "A unique identifying code for each ticket type you’re selling",
-        
-                        style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                          color: const Color(0xFF454F5B),
-                          fontSize: 14.sp,
-                        ),
+
+                        style: TextFontStyle.textStyle11c94969Poppins400
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF454F5B),
+                              fontSize: 14.sp,
+                            ),
                       ),
                     ),
                   ],
                 ),
-        
+
                 UIHelper.verticalSpace(20.h),
-        
+
                 CustomGradiantButton(
                   buttonName: 'Create new Event',
                   onPressed: () {
@@ -132,6 +167,8 @@ class _OthersScreenState extends State<OthersScreen> {
                       context: context,
                       builder: (BuildContext context) {
                         return Dialog(
+                          backgroundColor:
+                              provider.isDarkMode ? Colors.black : Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16.r),
                           ),
@@ -149,27 +186,40 @@ class _OthersScreenState extends State<OthersScreen> {
                                 UIHelper.verticalSpace(16.h),
                                 Text(
                                   'Your event has been successfully published',
-                                  style: TextFontStyle.textStyle16c212B36Poppinsw600
-                                      .copyWith(color: const Color(0xFF161C24)),
+                                  style: TextFontStyle
+                                      .textStyle16c212B36Poppinsw600
+                                      .copyWith(
+                                        color:
+                                            provider.isDarkMode
+                                                ? Colors.white
+                                                : const Color(0xFF161C24),
+                                      ),
                                   textAlign: TextAlign.center,
                                 ),
                                 UIHelper.verticalSpace(10.h),
                                 Text(
                                   'There are currently no scheduled events. Please check back later or explore other sections in the meantime.',
-                                  style: TextFontStyle.textStyle12c000000Poppins400
+                                  style: TextFontStyle
+                                      .textStyle12c000000Poppins400
                                       .copyWith(
-                                        color: const Color(0xFF454F5B),
+                                        color:
+                                            provider.isDarkMode
+                                                ? Colors.white
+                                                : const Color(0xFF454F5B),
                                         fontSize: 14.sp,
                                       ),
                                   textAlign: TextAlign.center,
                                 ),
                                 UIHelper.verticalSpace(24.h),
-        
+
                                 CustomOutlinedButton(
                                   textStyle: TextFontStyle
                                       .textStyle20c212B36PoppinsW600
                                       .copyWith(
-                                        color: const Color(0xFF637381),
+                                        color:
+                                            provider.isDarkMode
+                                                ? Colors.white
+                                                : const Color(0xFF637381),
                                         fontSize: 16.sp,
                                       ),
                                   width: 0.50.sw,
@@ -190,7 +240,7 @@ class _OthersScreenState extends State<OthersScreen> {
             ),
           ),
         );
-      }
+      },
     );
   }
 }

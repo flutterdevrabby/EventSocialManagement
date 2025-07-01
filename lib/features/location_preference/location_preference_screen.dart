@@ -1,5 +1,6 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,7 +8,6 @@ import 'package:provider/provider.dart';
 
 import '../../common_widgets/custom_drop_down_button.dart';
 import '../../common_widgets/custom_gradiant_button.dart';
-import '../../common_widgets/custom_outline_button.dart';
 import '../../common_widgets/custom_text_form_field.dart';
 import '../../gen/colors.gen.dart';
 import '../../provider/theme_provider.dart';
@@ -33,25 +33,16 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
     "Dallas",
     "San Jose",
   ];
-
   List<String> stateList = [
     "New York",
-
     "California",
-
     "Illinois",
-
     "Texas",
-
-    "Arizona",
-
+    "Ariona",
     "Pennsylvania",
-
     "Texas",
     "California",
-
     "Texas",
-
     "California",
   ];
   final TextEditingController _addressControler = TextEditingController();
@@ -79,9 +70,10 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
           appBar: CustomAppBar(
             automaticallyImplyLeading: true,
             centerTitle: false,
-            titleText: "Location Preferences", isDarkMode: provider.isDarkMode,
+            titleText: "Location Preferences",
+            isDarkMode: provider.isDarkMode,
           ),
-        
+
           body: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Column(
@@ -90,7 +82,10 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                 Text(
                   'Location Preferences',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w900,
                   ),
@@ -99,24 +94,39 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                 Text(
                   'Easily link your favorite social media platforms to enhance your experience. ',
                   style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
-                    color: const Color(0xFF4E576A),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF4E576A),
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(16.h),
                 Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
                 UIHelper.verticalSpace(16.h),
                 Text(
                   'Address',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  fillColor: AppColors.cFFFFFF,
                   filled: true,
+                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  fillColor:
+                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
                   hintText: "Write your address",
                   controller: _addressControler,
                   border: OutlineInputBorder(
@@ -128,16 +138,20 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-        
+
                 Text(
                   'City',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomDropdownWidget(
+                  isDarkMode: provider.isDarkMode,
                   items: cityList,
                   value: selectedCity,
                   hintText: 'Select City',
@@ -147,17 +161,21 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                     });
                   },
                 ),
-        
+
                 UIHelper.verticalSpace(8.h),
                 Text(
                   'State',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 UIHelper.verticalSpace(10.h),
                 CustomDropdownWidget(
+                  isDarkMode: provider.isDarkMode,
                   items: stateList,
                   value: selectedState,
                   hintText: 'Select State',
@@ -167,19 +185,31 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                     });
                   },
                 ),
-        
+
                 UIHelper.verticalSpace(8.h),
-        
+
                 Text(
                   'Zip',
                   style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  fillColor: AppColors.cFFFFFF,
+                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  fillColor:
+                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
                   filled: true,
                   hintText: "Zip Code",
                   controller: _zipControler,
@@ -191,27 +221,34 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(24.h),
-                Row(
+
+                CustomGradiantButton(
+                  buttonName: "Save Details",
+                  onPressed: () {
+                    NavigationService.goBack;
+                  },
+                ),
+                /* Row(
                   spacing: 10.w,
                   children: [
                     Expanded(
-                      child: CustomOutlinedButton(text: "Cancel", onPressed: () {}),
-                    ),
-                    Expanded(
-                      child: CustomGradiantButton(
-                        buttonName: "Save Details",
+                      child: CustomOutlinedButton(
+                        text: "Cancel",
                         onPressed: () {},
                       ),
                     ),
+                    Expanded(
+                      child: 
+                    ),
                   ],
-                ),
+                ), */
               ],
             ),
           ),
         );
-      }
+      },
     );
   }
 }

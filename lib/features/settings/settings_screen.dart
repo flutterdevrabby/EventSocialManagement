@@ -4,18 +4,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../constants/text_font_style.dart';
+import '../../gen/colors.gen.dart';
 import '../../helpers/all_routes.dart';
 import '../../helpers/navigation_service.dart';
 import '../../provider/theme_provider.dart';
 
-class SettingScreen extends StatefulWidget {
-  const SettingScreen({super.key});
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
 
   @override
-  State<SettingScreen> createState() => _SettingScreenState();
+  State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingScreenState extends State<SettingScreen> {
+class _SettingsScreenState extends State<SettingsScreen> {
   String? selectedItem; // Initially no selected item
 
   bool isOn = false;
@@ -28,9 +29,10 @@ class _SettingScreenState extends State<SettingScreen> {
           appBar: CustomAppBar(
             automaticallyImplyLeading: true,
             centerTitle: false,
-            titleText: 'Settings', isDarkMode: provider.isDarkMode,
+            titleText: 'Settings',
+            isDarkMode: provider.isDarkMode,
           ),
-        
+
           body: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Container(
@@ -38,30 +40,64 @@ class _SettingScreenState extends State<SettingScreen> {
               height: 1.sh,
               padding: EdgeInsets.all(16.sp),
               decoration: ShapeDecoration(
-                color: Colors.white,
+                color:
+                    provider.isDarkMode
+                        ? AppColors.scaffoldDarkBackgroundColor
+                        : Colors.white,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.r),
+                  side: BorderSide(
+                    width: 1.w,
+                    color:
+                        provider.isDarkMode
+                            ? Color(0xFF474E57)
+                            : const Color(0xFFDFE3E8),
+                  ),
+                  borderRadius: BorderRadius.circular(16.r),
                 ),
               ),
-        
+
               child: Column(
                 children: [
                   // Menu Items
-                  _buildNavItem("Manage Account", false),
-                  _buildNavItem("Privacy Setting", false),
-                  _buildNavItem("Location Preferences", false),
-                  _buildNavItem("Connect Socail Accounts", false),
-                  _buildNavItem("Dark Mode", true),
+                  _buildNavItem(
+                    title: "Manage Account",
+                    isSwitch: false,
+                    isDarkMode: provider.isDarkMode,
+                  ),
+                  _buildNavItem(
+                    title: "Privacy Setting",
+                    isSwitch: false,
+                    isDarkMode: provider.isDarkMode,
+                  ),
+                  _buildNavItem(
+                    title: "Location Preferences",
+                    isSwitch: false,
+                    isDarkMode: provider.isDarkMode,
+                  ),
+                  _buildNavItem(
+                    title: "Connect Socail Accounts",
+                    isSwitch: false,
+                    isDarkMode: provider.isDarkMode,
+                  ),
+                  _buildNavItem(
+                    title: "Dark Mode",
+                    isSwitch: true,
+                    isDarkMode: provider.isDarkMode,
+                  ),
                 ],
               ),
             ),
           ),
         );
-      }
+      },
     );
   }
 
-  Widget _buildNavItem(String title, bool isSwitch) {
+  Widget _buildNavItem({
+    required String title,
+    required bool isSwitch,
+    required bool isDarkMode,
+  }) {
     final bool isSelected = selectedItem == title;
 
     return Padding(
@@ -91,14 +127,25 @@ class _SettingScreenState extends State<SettingScreen> {
           decoration:
               isSelected
                   ? ShapeDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment(0.10, 1.64),
-                      end: Alignment(0.90, 1.00),
-                      colors: [
-                        const Color(0xFFEFF6FE),
-                        const Color(0xFFFCEEF3),
-                      ],
-                    ),
+                    gradient:
+                        isDarkMode
+                            ? LinearGradient(
+                              begin: Alignment.bottomRight,
+                              end: Alignment.bottomLeft,
+                              colors: [
+                                const Color(0xFFF54550).withAlpha(30),
+                                const Color(0xFFCD6AD2).withAlpha(30),
+                                const Color(0xFF38B7FF).withAlpha(30),
+                              ],
+                            )
+                            : LinearGradient(
+                              begin: Alignment(0.10, 1.64),
+                              end: Alignment(0.90, 1.00),
+                              colors: [
+                                const Color(0xFFEFF6FE),
+                                const Color(0xFFFCEEF3),
+                              ],
+                            ),
                     shape: RoundedRectangleBorder(
                       side: BorderSide(
                         width: 1.w,
@@ -115,7 +162,12 @@ class _SettingScreenState extends State<SettingScreen> {
               Text(
                 title,
                 style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                  color: isSelected ? Colors.red : const Color(0xFF637381),
+                  color:
+                      isSelected
+                          ? Colors.red
+                          : isDarkMode
+                          ? Colors.white
+                          : const Color(0xFF637381),
                 ),
               ),
 
@@ -124,12 +176,7 @@ class _SettingScreenState extends State<SettingScreen> {
                     builder: (context, provider, child) {
                       return GestureDetector(
                         onTap: () {
-                         /*  setState(() {
-                            isOn = !isOn;
-                            provider.toggleTheme(isOn);
-                          }); */
-
-                           provider.toggleTheme(!provider.isDarkMode);
+                          provider.toggleTheme(!provider.isDarkMode);
                         },
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 300),

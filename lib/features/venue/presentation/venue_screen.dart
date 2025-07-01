@@ -53,19 +53,17 @@ class _VenueScreenState extends State<VenueScreen> {
                 ListView.builder(
                   itemCount: 10,
                   shrinkWrap: true,
+                  padding: EdgeInsets.zero,
                   physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (_, index) {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 10.h),
-                      child: VenueCardWidget(
-                        isDarkMode : provider.isDarkMode,
-                        venueRating: "4.8",
-                        image: Assets.images.feed1.path,
-                        venueTitle: 'Grand Horizon Ballroom',
-                        location: 'Downtown',
-                        venueDescription:
-                            'An elegant venue perfect for weddings, corporate events, and special occasions.',
-                      ),
+                    return VenueCardWidget(
+                      isDarkMode: provider.isDarkMode,
+                      venueRating: "4.8",
+                      image: Assets.images.feed1.path,
+                      venueTitle: 'Grand Horizon Ballroom',
+                      location: 'Downtown',
+                      venueDescription:
+                          'An elegant venue perfect for weddings, corporate events, and special occasions.',
                     );
                   },
                 ),
