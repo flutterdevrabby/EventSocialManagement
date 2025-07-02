@@ -202,17 +202,15 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                               lastDate: DateTime(2100),
                             );
 
-                            if (pickedDate != null) {
-                              /* String formattedDate = DateFormat(
-                                'yyyy-MM-dd',
-                              ).format(pickedDate);
-                            
-                              setState(() {
-                                /*   dateInput.text =
-                            formattedDate; */ //set output date to TextField value.
-                              }); */
-                            } else {}
-                          },
+                            /* String formattedDate = DateFormat(
+                              'yyyy-MM-dd',
+                            ).format(pickedDate);
+                          
+                            setState(() {
+                              /*   dateInput.text =
+                          formattedDate; */ //set output date to TextField value.
+                            }); */
+                                                    },
                           child: Icon(
                             Icons.calendar_month,
                             color:
@@ -342,22 +340,20 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                               lastDate: DateTime(2100),
                             );
 
-                            if (pickedDate != null) {
-                              /*   print(
-                                pickedDate,
-                              ); //pickedDate output format => 2021-03-10 00:00:00.000
-                              String formattedDate = DateFormat(
-                                'yyyy-MM-dd',
-                              ).format(pickedDate);
-                              print(
-                                formattedDate,
-                              ); //formatted date output using intl package =>  2021-03-16
-                              setState(() {
-                                /*  dateInput.text =
-                            formattedDate; */ //set output date to TextField value.
-                              }); */
-                            } else {}
-                          },
+                            /*   print(
+                              pickedDate,
+                            ); //pickedDate output format => 2021-03-10 00:00:00.000
+                            String formattedDate = DateFormat(
+                              'yyyy-MM-dd',
+                            ).format(pickedDate);
+                            print(
+                              formattedDate,
+                            ); //formatted date output using intl package =>  2021-03-16
+                            setState(() {
+                              /*  dateInput.text =
+                          formattedDate; */ //set output date to TextField value.
+                            }); */
+                                                    },
                           child: Icon(
                             Icons.calendar_month,
                             color:

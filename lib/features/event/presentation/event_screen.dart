@@ -149,7 +149,7 @@ class _EventScreenState extends State<EventScreen> {
                 else if (tabList[selectedTabIndex]['text'] == 'Past Events')
                   _buildPastEventsTab()
                 else if (tabList[selectedTabIndex]['text'] == 'My Events')
-                  _buildMyEventsTab(),
+                  _buildMyEventsTab( provider.isDarkMode),
               ],
             ),
           ),
@@ -215,7 +215,7 @@ class _EventScreenState extends State<EventScreen> {
     );
   }
 
-  Widget _buildMyEventsTab() {
+  Widget _buildMyEventsTab(bool isDarkMode) {
     return ListView.builder(
       itemCount: 1,
       shrinkWrap: true,
@@ -223,7 +223,7 @@ class _EventScreenState extends State<EventScreen> {
       itemBuilder: (_, index) {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 10.h),
-          child: MyEventEmptyWidget(),/* MyEventTabWidget(
+          child: MyEventEmptyWidget(isDarkMode:isDarkMode ,),/* MyEventTabWidget(
             image: Assets.images.feed1.path,
             musicTitle: 'Music Festival',
             location: 'New School Tishman Auditorium 63 5th Ave, New York',

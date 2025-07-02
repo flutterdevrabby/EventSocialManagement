@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MyEventEmptyWidget extends StatelessWidget {
-  const MyEventEmptyWidget({super.key});
+
+  final bool isDarkMode;
+  const MyEventEmptyWidget({super.key, required this.isDarkMode});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +15,7 @@ class MyEventEmptyWidget extends StatelessWidget {
       width: 1.sw,
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 40.h),
       decoration: ShapeDecoration(
-        color: const Color(0xFF161C24),
+        color:isDarkMode ? const Color(0xFF161C24) : Colors.white,
         shape: RoundedRectangleBorder(
           side: BorderSide(width: 1.w, color: const Color(0xFF212B36)),
           borderRadius: BorderRadius.circular(16.r),
