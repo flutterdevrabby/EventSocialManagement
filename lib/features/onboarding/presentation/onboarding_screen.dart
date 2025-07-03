@@ -85,8 +85,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _buildTitle(currentPage, isDarkMode),
-                  UIHelper.verticalSpace(16.h),
-                  _buildDescription(currentPage),
+                  UIHelper.verticalSpace(16.h), 
+                  _buildDescription(currentPage, isDarkMode),
                   UIHelper.verticalSpace(48.h),
 
                   // ✅ Smooth Page Indicator with Gradient Dot
@@ -122,6 +122,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
                   UIHelper.verticalSpace(28.h),
                   _buildButtons(),
+                    UIHelper.verticalSpace(30.h),
                 ],
               ),
             ),
@@ -143,7 +144,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   'Welcome to ',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                     fontSize: 24.sp,
-                    color: isDarkMode ? AppColors.c0C0C26 : AppColors.cFFFFFF,
+                    color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
                   ),
                 ),
                 GradiantTextWidget(
@@ -159,7 +160,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               "Let's Get Started!",
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                 fontSize: 24.sp,
-                color: isDarkMode ? AppColors.c0C0C26 : AppColors.cFFFFFF,
+                color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
               ),
             ),
           ],
@@ -171,7 +172,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               'Discover and Add',
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                 fontSize: 24.sp,
-                color: isDarkMode ? AppColors.c0C0C26 : AppColors.cFFFFFF,
+                color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
               ),
             ),
             UIHelper.verticalSpace(4.h),
@@ -182,7 +183,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   'New ',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                     fontSize: 24.sp,
-                    color: isDarkMode ? AppColors.c0C0C26 : AppColors.cFFFFFF,
+                    color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
                   ),
                 ),
                 GradiantTextWidget(
@@ -205,7 +206,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Text(
                   'Your ',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                    fontSize: 24.sp,
+                    fontSize: 24.sp,  color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
                   ),
                 ),
                 GradiantTextWidget(
@@ -217,7 +218,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Text(
                   'is',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                    fontSize: 24.sp,
+                    fontSize: 24.sp,  color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
                   ),
                 ),
               ],
@@ -226,7 +227,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Text(
               'One Tap Away',
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                fontSize: 24.sp,
+                fontSize: 24.sp,  color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
               ),
             ),
           ],
@@ -236,12 +237,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
-  Widget _buildDescription(int page) {
+  Widget _buildDescription(int page, bool isDarkMode) {
     return Text(
       _descriptions[page],
       textAlign: TextAlign.center,
       style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
-        color: const Color(0xFF637381),
+        color: isDarkMode ? Color(0xFFA7B0B9) :   const Color(0xFF637381),
         fontSize: 16.sp,
       ),
     );

@@ -3,12 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GradientCheckboxWidget extends StatefulWidget {
   final bool value;
+  final bool isDarkMode;
   final Function(bool) onChanged;
 
   const GradientCheckboxWidget({
     super.key,
     required this.value,
     required this.onChanged,
+    required this.isDarkMode,
   });
 
   @override
@@ -41,7 +43,7 @@ class _GradientCheckboxWidgetState extends State<GradientCheckboxWidget> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(6.r),
             side: BorderSide(
-              color: Color(0xFFD1D5DB),
+              color: widget.isDarkMode ? Colors.black : Color(0xFFD1D5DB),
               width: widget.value ? 0.w : 2.w,
             ),
           ),
@@ -49,7 +51,11 @@ class _GradientCheckboxWidgetState extends State<GradientCheckboxWidget> {
 
         child:
             widget.value
-                ? Icon(Icons.check, color: Colors.white, size: 18.sp)
+                ? Icon(
+                  Icons.check,
+                  color: widget.isDarkMode ? Colors.black : Colors.white,
+                  size: 18.sp,
+                )
                 : null,
       ),
     );

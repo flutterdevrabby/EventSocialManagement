@@ -86,6 +86,7 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
           Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
 
           CustomTextFormField(
+            isDarkMode: true,
             fillColor: AppColors.cFFFFFF,
             filled: true,
             maxLines: 3,  

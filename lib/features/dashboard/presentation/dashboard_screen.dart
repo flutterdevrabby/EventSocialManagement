@@ -8,6 +8,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
 import '../../../provider/theme_provider.dart';
 import '../widgets/event_card_widget.dart';
 import '../widgets/performance_overview_widget.dart';
@@ -49,7 +51,9 @@ class DashboardScreen extends StatelessWidget {
                 // Button
                 CustomGradiantButton(
                   buttonName: 'Create Events',
-                  onPressed: () {},
+                  onPressed: () {
+                    NavigationService.navigateTo(Routes.createEventScreen);
+                  },
                 ),
 
                 UIHelper.verticalSpace(16.h),
@@ -79,7 +83,7 @@ class DashboardScreen extends StatelessWidget {
                 // Performace Overview Woidget
                 Container(
                   width: double.infinity,
-                  padding:  EdgeInsets.all(16.sp),
+                  padding: EdgeInsets.all(16.sp),
                   decoration: ShapeDecoration(
                     color:
                         provider.isDarkMode
@@ -104,7 +108,10 @@ class DashboardScreen extends StatelessWidget {
                         'Performance Overview',
                         style: TextFontStyle.textStyle22c0C0C26Poppins700
                             .copyWith(
-                              color: provider.isDarkMode ? Colors.white : const Color(0xFF1B1F3B),
+                              color:
+                                  provider.isDarkMode
+                                      ? Colors.white
+                                      : const Color(0xFF1B1F3B),
                               fontSize: 16.sp,
                             ),
                       ),
@@ -113,7 +120,10 @@ class DashboardScreen extends StatelessWidget {
                         'Comprehensive analytics about your events and audience performance',
                         style: TextFontStyle.textStyle11c94969Poppins400
                             .copyWith(
-                              color: provider.isDarkMode ? const Color(0xFFA7B0B9) : const Color(0xFF454F5B),
+                              color:
+                                  provider.isDarkMode
+                                      ? const Color(0xFFA7B0B9)
+                                      : const Color(0xFF454F5B),
                               fontSize: 14.sp,
                             ),
                       ),
@@ -131,7 +141,7 @@ class DashboardScreen extends StatelessWidget {
                               title: 'Avg. Event Rating',
                               rating: '4.5',
                               eventInfo: 'from last month',
-                             isDarkMode: provider.isDarkMode,
+                              isDarkMode: provider.isDarkMode,
                             ),
                           );
                         },

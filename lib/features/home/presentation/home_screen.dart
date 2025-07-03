@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
       endDrawer: DrawerWidget(),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
-        physics: ClampingScrollPhysics(),
+        physics: BouncingScrollPhysics(),
         child: SafeArea(
           child: Consumer<ThemeProvider>(
             builder: (context, provider, child) {
@@ -218,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
 
-                  UIHelper.verticalSpace(10.h),
+                  UIHelper.verticalSpace(5.h),
                   // Tab Content
                   if (selectedTabIndex == 0)
                     // Feed Tab
@@ -230,7 +230,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           physics: NeverScrollableScrollPhysics(),
                           itemBuilder: (_, index) {
                             return Padding(
-                              padding: EdgeInsets.symmetric(vertical: 10.h),
+                              padding: EdgeInsets.symmetric(vertical: 5.h),
                               child: FeedCardWidget(
                                 isLike: provider.likeList.contains(index),
                                 onTapLike:

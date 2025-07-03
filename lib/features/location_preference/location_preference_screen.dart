@@ -9,7 +9,6 @@ import 'package:provider/provider.dart';
 import '../../common_widgets/custom_drop_down_button.dart';
 import '../../common_widgets/custom_gradiant_button.dart';
 import '../../common_widgets/custom_text_form_field.dart';
-import '../../gen/colors.gen.dart';
 import '../../provider/theme_provider.dart';
 
 class LocationPreferencesScreen extends StatefulWidget {
@@ -117,16 +116,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
                   filled: true,
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                    isDarkMode: provider.isDarkMode,
                   hintText: "Write your address",
                   controller: _addressControler,
                   border: OutlineInputBorder(
@@ -200,16 +190,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                    isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "Zip Code",
                   controller: _zipControler,

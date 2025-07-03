@@ -42,6 +42,9 @@ class CustomTextFormField extends StatelessWidget {
   final InputBorder? errorBorder;
   final InputBorder? focusedErrorBorder;
 
+
+  final bool isDarkMode;
+
   const CustomTextFormField({
     super.key,
     this.controller,
@@ -77,6 +80,7 @@ class CustomTextFormField extends StatelessWidget {
     this.filled = false,
     this.obscuringCharacter = '*',
     this.prefixIconColorFilter,
+   required this.isDarkMode,
   });
 
   @override
@@ -87,7 +91,7 @@ class CustomTextFormField extends StatelessWidget {
       style:
           style ??
           TextFontStyle.textStyle11c94969Poppins400.copyWith(
-            color: const Color(0xFF161C24),
+            color: isDarkMode ? Colors.white : const Color(0xFF161C24),
             fontSize: 15.sp,
             fontWeight: FontWeight.w500,
           ),
@@ -112,7 +116,7 @@ class CustomTextFormField extends StatelessWidget {
             TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
               color: const Color(0xFF919EAB),
             ),
-        fillColor: fillColor,
+        fillColor: fillColor ?? (isDarkMode ? Colors.black : const Color(0xFFF1F1F1)),
         filled: filled,
         labelText: labelText,
         hintText: hintText,

@@ -93,6 +93,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/google.svg
   String get google => 'assets/icons/google.svg';
 
+  /// File path: assets/icons/host.svg
+  String get host => 'assets/icons/host.svg';
+
   /// File path: assets/icons/instragram.svg
   String get instragram => 'assets/icons/instragram.svg';
 
@@ -215,6 +218,7 @@ class $AssetsIconsGen {
     gallery,
     gmail,
     google,
+    host,
     instragram,
     like,
     line,

@@ -44,7 +44,9 @@ class NewPostWidget extends StatelessWidget {
                     isDarkMode
                         ? AppColors.scaffoldDarkBackgroundColor
                         : Color(0xFFF1F1F1),
-                border: Border.all(color: Color(0xFF474E57), width: 1.w),
+                border: Border.all(
+                  color: isDarkMode ?   Color(0xFF474E57) : Color(0XffDFE3E8),
+                  width: 1.w),
                 borderRadius: BorderRadius.circular(8.sp),
               ),
               child: Text(
