@@ -13,6 +13,7 @@ class AccountTypeTileWidget extends StatelessWidget {
   final String title;
   final String description;
   bool isChecked;
+  bool isDarkMode;
   final Function(bool) onChanged;
 
   AccountTypeTileWidget({
@@ -22,6 +23,7 @@ class AccountTypeTileWidget extends StatelessWidget {
     required this.title,
     required this.onChanged,
     required this.description,
+    required this.isDarkMode,
   });
 
   @override
@@ -44,14 +46,14 @@ class AccountTypeTileWidget extends StatelessWidget {
         border:
             isChecked
                 ? null
-                : Border.all(width: 1.w, color: const Color(0xFFDFE3E8)),
+                : Border.all(width: 1.w, color:   const Color(0xFFDFE3E8)),
       ),
       padding: EdgeInsets.all(1.sp),
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.all(16.sp),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: isDarkMode ? Colors.black :  Colors.white,
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Column(
@@ -82,10 +84,10 @@ class AccountTypeTileWidget extends StatelessWidget {
                     : Text(
                       title,
                       style: TextFontStyle.textStyle14c000000Poppins500
-                          .copyWith(color: const Color(0xFF454F5B)),
+                          .copyWith(color: isDarkMode ? Colors.white :  const Color(0xFF454F5B)),
                     ),
                 Spacer(),
-                GradientCheckboxWidget(value: isChecked, onChanged: onChanged),
+                GradientCheckboxWidget(value: isChecked, onChanged: onChanged, isDarkMode:  isDarkMode,),
               ],
             ),
             if (isChecked) ...[
@@ -93,7 +95,7 @@ class AccountTypeTileWidget extends StatelessWidget {
               Text(
                 description,
                 style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
-                  color: const Color(0xFF454F5B),
+                  color : isDarkMode ? Colors.white : const Color(0xFF454F5B),
                   fontSize: 12.sp,
                 ),
               ),

@@ -29,7 +29,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
-          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+          appBar: CustomAppBar(
+            isDarkMode: provider.isDarkMode,
             automaticallyImplyLeading: true,
             actions: [],
             titleText: 'Reset your password',
@@ -44,56 +45,62 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   UIHelper.verticalSpace(10.h),
-        
+
                   Text(
                     'Enter the email used for your account.',
                     style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                      color: const Color(0xFF454F5B),
+                      color: provider.isDarkMode ? Colors.white : const Color(0xFF454F5B),
                       fontSize: 14.sp,
                     ),
                   ),
-        
+
                   UIHelper.verticalSpace(20.h),
-        
+
                   Text(
                     'Enter your email',
                     style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                      color: const Color(0xFF161C24),
+                      color:provider.isDarkMode ? Colors.white : const Color(0xFF161C24),
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-        
+
                   UIHelper.verticalSpace(20.h),
-        
+
                   // Email
-                  Text('Email', style: TextFontStyle.textStyle14c111A2CPoppins500),
+                  Text(
+                    'Email',
+                    style: TextFontStyle.textStyle14c111A2CPoppins500.copyWith(
+                      color: provider.isDarkMode ? Colors.white : const Color(0xFF111A2C),
+                    ),
+                  ),
                   UIHelper.verticalSpace(8.h),
                   CustomTextFormField(
+                    isDarkMode: provider.isDarkMode,
                     controller: _emailController,
                     hintText: 'Email',
                     validator: emailValidator,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.done,
                   ),
-        
+
                   UIHelper.verticalSpace(20.h),
-        
+
                   CustomButton(
                     buttonName: 'Reset Password',
                     onPressed: () {
-                     // if (_formKey.currentState!.validate()) {}
-                     NavigationService.navigateTo(Routes.otpScreen);
+                      // if (_formKey.currentState!.validate()) {}
+                      NavigationService.navigateTo(Routes.otpScreen);
                     },
                   ),
-        
+
                   UIHelper.verticalSpaceSemiLarge,
                 ],
               ),
             ),
           ),
         );
-      }
+      },
     );
   }
 }

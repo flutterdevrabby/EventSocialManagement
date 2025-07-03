@@ -121,20 +121,9 @@ class PostPageScreen extends StatelessWidget {
                 ),
                 UIHelper.verticalSpace(12.h),
                 CustomTextFormField( 
-                  fillColor:
-                      provider.isDarkMode
-                          ? Colors.black
-                          : const Color(0xFFF1F1F1),
+                isDarkMode: provider.isDarkMode,
                   filled: true,
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-
-                    fontWeight: FontWeight.w500,
-                  ),
+                 
                   hintText: "What's on your mind?",
                   // controller: ,
                   maxLines: 10,

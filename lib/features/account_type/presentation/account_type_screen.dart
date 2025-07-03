@@ -62,6 +62,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
+        bool isDarkMode = provider.isDarkMode;
         return Scaffold(
           appBar: CustomAppBar(
           isDarkMode: provider.isDarkMode,
@@ -81,7 +82,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                     Text(
                       'Choose your account type.',
                       style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                        color: const Color(0xFF454F5B),
+                        color:isDarkMode ? Colors.white :   const Color(0xFF454F5B),
                         fontSize: 14.sp,
                       ),
                     ),
@@ -89,6 +90,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
         
                     /// List
                     ListView.builder(
+                      padding: EdgeInsets.zero,
                       itemCount: dataList.length,
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
@@ -96,7 +98,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                         final data = dataList[index];
                         return Padding(
                           padding: EdgeInsets.symmetric(vertical: 10.h),
-                          child: AccountTypeTileWidget(
+                          child: AccountTypeTileWidget(isDarkMode: isDarkMode,
                             description: data['description'],
                             icon: data['icon'],
                             title: data['title'],
@@ -153,6 +155,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                         }
                       },
                     ),
+                    UIHelper.verticalSpaceLarge,
                   ],
                 );
               },

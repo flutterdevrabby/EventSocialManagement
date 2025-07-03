@@ -51,7 +51,7 @@ class ConnectAppTitleWidget extends StatelessWidget {
                   ? null
                   : Border.all(
                     width: 1.w,
-                    color: isDarkMode ? Colors.black : Color(0xFFDCDCDC),
+                    color: isDarkMode ? Colors.black : Color(0xfFDCDCDC),
                   ),
         ),
 
@@ -65,10 +65,10 @@ class ConnectAppTitleWidget extends StatelessWidget {
                     ? AppColors.scaffoldDarkBackgroundColor
                     : Colors.white,
             shape: RoundedRectangleBorder(
-              side: BorderSide(
-                width: 1.w,
-                color: isDarkMode ? Color(0xFF474E57) : const Color(0xFFDFE3E8),
-              ),
+            /*   side: BorderSide(
+           //     width: 1.w,
+              //  color: isDarkMode ? Color(0xFF474E57) : const Color(0xFFDFE3E8),
+              ), */
               borderRadius: BorderRadius.circular(16.r),
             ),
           ),

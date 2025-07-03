@@ -32,7 +32,8 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
-          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+          appBar: CustomAppBar(
+            isDarkMode: provider.isDarkMode,
             automaticallyImplyLeading: true,
             actions: [],
             titleText: 'Verification',
@@ -45,28 +46,34 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UIHelper.verticalSpace(10.h),
-        
+
                 Text(
                   'We send you a verification code to abcd@.com. Please click this link to confirm your email address.',
                   style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color: const Color(0xFF454F5B),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF454F5B),
                     fontSize: 14.sp,
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(20.h),
-        
+
                 Text(
                   'Enter your OTP code',
                   style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(20.h),
-        
+
                 /// Pinput Form Field
                 Consumer<OtpProvider>(
                   builder: (context, provider, child) {
@@ -88,18 +95,22 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                             height: 20.h,
                             color: Colors.red,
                           ),
-        
                           animationCurve: Curves.fastEaseInToSlowEaseOut,
                           textInputAction: TextInputAction.done,
                           length: 4,
-                          defaultPinTheme: defaultPinTheme,
-                          focusedPinTheme: focusedPinTheme,
+                          defaultPinTheme: PinputThemeWidget.defaultTheme(
+                            context,
+                          ),
+                          focusedPinTheme: PinputThemeWidget.focusedTheme(
+                            context,
+                          ),
                           submittedPinTheme:
                               provider.isOtpInvalid
-                                  ? errorPinTheme
-                                  : defaultPinTheme,
-                          errorPinTheme: errorPinTheme,
-                          pinputAutovalidateMode: PinputAutovalidateMode.onSubmit,
+                                  ? PinputThemeWidget.errorTheme(context)
+                                  : PinputThemeWidget.submittedTheme(context),
+                          errorPinTheme: PinputThemeWidget.errorTheme(context),
+                          pinputAutovalidateMode:
+                              PinputAutovalidateMode.onSubmit,
                           showCursor: true,
                           onChanged: (pin) {
                             provider.validateOtp(pin);
@@ -123,16 +134,17 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                     );
                   },
                 ),
-        
+
                 UIHelper.verticalSpace(20.h),
-        
+
                 CustomButton(
                   buttonName: 'Confirm',
                   onPressed: () async {
                     await showModalBottomSheet(
                       context: context,
                       isScrollControlled: true,
-                      backgroundColor: Colors.white,
+                      backgroundColor:
+                          provider.isDarkMode ? Colors.black : Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.vertical(
                           top: Radius.circular(20.r),
@@ -144,7 +156,8 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                             left: 20.w,
                             right: 20.w,
                             top: 20.h,
-                            bottom: MediaQuery.of(context).viewInsets.bottom + 20.h,
+                            bottom:
+                                MediaQuery.of(context).viewInsets.bottom + 20.h,
                           ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -159,9 +172,13 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                               UIHelper.verticalSpace(10.h),
                               Text(
                                 'Verification Complete',
-                                style: TextFontStyle.textStyle16c0C0C26Poppins600
+                                style: TextFontStyle
+                                    .textStyle16c0C0C26Poppins600
                                     .copyWith(
-                                      color: const Color(0xFF212B36),
+                                      color:
+                                          provider.isDarkMode
+                                              ? Colors.white
+                                              : const Color(0xFF212B36),
                                       fontSize: 20.sp,
                                     ),
                               ),
@@ -171,7 +188,10 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                                 textAlign: TextAlign.center,
                                 style: TextFontStyle.textStyle11c94969Poppins400
                                     .copyWith(
-                                      color: const Color(0xFF637381),
+                                      color:
+                                          provider.isDarkMode
+                                              ? Colors.white
+                                              : const Color(0xFF637381),
                                       fontSize: 14.sp,
                                     ),
                               ),
@@ -179,9 +199,12 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                               CustomButton(
                                 buttonName: 'Continue',
                                 onPressed: () {
-                                  NavigationService.navigateTo(Routes.accountTypeScreen);
+                                  NavigationService.navigateToReplacement(
+                                    Routes.accountTypeScreen,
+                                  );
                                 },
                               ),
+                              UIHelper.verticalSpaceLarge,
                             ],
                           ),
                         );
@@ -189,7 +212,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                     );
                   },
                 ),
-        
+
                 UIHelper.verticalSpace(20.h),
                 Align(
                   alignment: Alignment.center,
@@ -201,10 +224,13 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                           style: TextFontStyle.textStyle10cFAFAFDPoppins500
                               .copyWith(
                                 fontSize: 14.sp,
-                                color: const Color(0xFF454F5B),
+                                color:
+                                    provider.isDarkMode
+                                        ? Colors.white
+                                        : const Color(0xFF454F5B),
                               ),
                         ),
-        
+
                         TextSpan(
                           text: ' Resend OTP',
                           style: TextFontStyle.textStyle10cFAFAFDPoppins500
@@ -212,7 +238,10 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w600,
                                 decoration: TextDecoration.underline,
-                                color: const Color(0xFF161C24),
+                                color:
+                                    provider.isDarkMode
+                                        ? Colors.white
+                                        : const Color(0xFF161C24),
                               ),
                           recognizer:
                               TapGestureRecognizer()
@@ -227,13 +256,13 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                     textAlign: TextAlign.center,
                   ),
                 ),
-        
+
                 UIHelper.verticalSpaceSemiLarge,
               ],
             ),
           ),
         );
-      }
+      },
     );
   }
 }

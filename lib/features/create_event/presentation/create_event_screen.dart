@@ -10,7 +10,6 @@ import 'package:provider/provider.dart';
 import '../../../common_widgets/custom_drop_down_button.dart';
 import '../../../common_widgets/custom_text_form_field.dart';
 import '../../../constants/text_font_style.dart';
-import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../provider/theme_provider.dart';
@@ -56,16 +55,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                 isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "Enter event title here",
                   //controller: _emailControler,
@@ -92,16 +82,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                  isDarkMode: provider.isDarkMode,
                   filled: true,
                   maxLines: 5,
                   hintText: "Type here",
@@ -177,19 +158,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     Expanded(
                       child: CustomTextFormField(
                         readOnly: true,
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                        isDarkMode: provider.isDarkMode,
                         filled: true,
                         hintText: "DD - MM - YYYY",
                         suffixIcon: InkWell(
@@ -231,19 +200,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     ),
                     Expanded(
                       child: CustomTextFormField(
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                       isDarkMode: provider.isDarkMode,
                         filled: true,
                         readOnly: true,
                         hintText: "HH - MM",
@@ -315,19 +272,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     Expanded(
                       child: CustomTextFormField(
                         readOnly: true,
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                       isDarkMode: provider.isDarkMode,
                         filled: true,
                         hintText: "DD - MM - YYYY",
                         suffixIcon: InkWell(
@@ -374,19 +319,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     ),
                     Expanded(
                       child: CustomTextFormField(
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                       isDarkMode: provider.isDarkMode,
                         filled: true,
                         readOnly: true,
                         hintText: "HH - MM",
@@ -487,16 +420,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                 ),
 
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                 isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "Type here to find tags",
                   //controller: _emailControler,

@@ -53,7 +53,7 @@ class _ConnectAppScreenState extends State<ConnectAppScreen> {
                 UIHelper.verticalSpace(20.h),
 
                 ListView.builder(
-                  itemCount: 5,
+                  itemCount: 10,
                   padding: EdgeInsets.zero,
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
@@ -84,7 +84,7 @@ class _ConnectAppScreenState extends State<ConnectAppScreen> {
                   },
                 ),
 
-                UIHelper.verticalSpaceMedium,
+             UIHelper.verticalSpaceLarge,
               ],
             ),
           ),

@@ -23,6 +23,7 @@ class DiscoverTabWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            UIHelper.verticalSpace(5.h),
             // Title Here
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -86,7 +87,7 @@ class DiscoverTabWidget extends StatelessWidget {
                 ),
               ],
             ),
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpace(5.h),
 
             //   Discover all Events Individual Item Selection
             ListView.builder(
@@ -95,7 +96,7 @@ class DiscoverTabWidget extends StatelessWidget {
               physics: NeverScrollableScrollPhysics(),
               itemBuilder: (_, index) {
                 return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
+                  padding: EdgeInsets.symmetric(vertical: 5.h),
                   child: InkWell(
                     onTap: () {
                       // Discover all Events Individual Item Selection
@@ -122,7 +123,7 @@ class DiscoverTabWidget extends StatelessWidget {
                 );
               },
             ),
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpace(10.h),
 
             //Trending Events
             Text(
@@ -133,7 +134,7 @@ class DiscoverTabWidget extends StatelessWidget {
               ),
             ),
 
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpace(10.h),
 
             // Trending Events Horizontal List
             SizedBox(
@@ -215,7 +216,7 @@ class DiscoverTabWidget extends StatelessWidget {
               ),
             ),
 
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpace(10.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -281,15 +282,16 @@ class DiscoverTabWidget extends StatelessWidget {
               ],
             ),
 
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpace(5.h),
 
             ListView.builder(
               itemCount: 3,
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: NeverScrollableScrollPhysics(),
               itemBuilder: (_, index) {
                 return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
+                  padding: EdgeInsets.symmetric(vertical: 5.h),
                   child: RecommendationCardWidget(
                     image: Assets.images.feed1.path,
                     musicTitle: 'Music Festival',

@@ -2,7 +2,6 @@ import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
 import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
-import 'package:collegepark50_app/gen/colors.gen.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
@@ -105,19 +104,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                     // First Name Controller
                     Expanded(
                       child: CustomTextFormField(
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                           isDarkMode: provider.isDarkMode,
                         filled: true,
                         hintText: "Enter your First Name",
                         controller: _firstNameControler,
@@ -132,19 +119,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                     ),
                     Expanded(
                       child: CustomTextFormField(
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                           isDarkMode: provider.isDarkMode,
                         filled: true,
                         hintText: "Enter your Last Name",
                         controller: _lastNameControler,
@@ -174,16 +149,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                     isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "Enter your email here",
                   controller: _emailControler,
@@ -210,16 +176,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                  isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "Select your profession",
                   controller: _professionControler,
@@ -322,16 +279,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                 isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "Write your address",
                   controller: _addressControler,

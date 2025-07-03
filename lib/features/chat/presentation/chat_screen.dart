@@ -81,14 +81,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   UIHelper.verticalSpace(10.h),
                   // Search Field
                   CustomTextFormField(
-                    style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                      color:
-                          provider.isDarkMode
-                              ? Colors.white
-                              : Color(0xFF161C24),
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
+                     isDarkMode: provider.isDarkMode,
                     controller: _seachController,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(99.r),

@@ -8,7 +8,6 @@ import 'package:provider/provider.dart';
 import '../../../common_widgets/custom_drop_down_button.dart';
 import '../../../common_widgets/custom_text_form_field.dart';
 import '../../../constants/text_font_style.dart';
-import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../provider/theme_provider.dart';
@@ -51,16 +50,9 @@ class _TicketScreenState extends State<TicketScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                 isDarkMode: provider.isDarkMode,
+                  
+                  
                   filled: true,
                   hintText: "Enter Ticket Type here",
                   //controller: _emailControler,
@@ -87,16 +79,7 @@ class _TicketScreenState extends State<TicketScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                isDarkMode: provider.isDarkMode,
                   filled: true,
                   maxLines: 5,
                   hintText: "Type here",
@@ -156,19 +139,7 @@ class _TicketScreenState extends State<TicketScreen> {
                     Expanded(
                       child: CustomTextFormField(
                         readOnly: true,
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                      isDarkMode: provider.isDarkMode,
                         filled: true,
                         hintText: "DD - MM - YYYY",
                         suffixIcon: InkWell(
@@ -210,19 +181,7 @@ class _TicketScreenState extends State<TicketScreen> {
                     ),
                     Expanded(
                       child: CustomTextFormField(
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                        isDarkMode: provider.isDarkMode,
                         filled: true,
                         readOnly: true,
                         hintText: "HH - MM",
@@ -294,19 +253,7 @@ class _TicketScreenState extends State<TicketScreen> {
                     Expanded(
                       child: CustomTextFormField(
                         readOnly: true,
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                         isDarkMode: provider.isDarkMode,
                         filled: true,
                         hintText: "DD - MM - YYYY",
                         suffixIcon: InkWell(
@@ -353,19 +300,7 @@ class _TicketScreenState extends State<TicketScreen> {
                     ),
                     Expanded(
                       child: CustomTextFormField(
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF161C24),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        fillColor:
-                            provider.isDarkMode
-                                ? Colors.black
-                                : AppColors.cFFFFFF,
+                        isDarkMode: provider.isDarkMode,
                         filled: true,
                         readOnly: true,
                         hintText: "HH - MM",
@@ -406,16 +341,7 @@ class _TicketScreenState extends State<TicketScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                   isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "\$ Enter Tiker Price, Leave blank if free ticket",
                   // controller: _firstNameControler,

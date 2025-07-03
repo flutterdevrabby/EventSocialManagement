@@ -30,7 +30,8 @@ class _OtpScreenState extends State<OtpScreen> {
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
-          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+          appBar: CustomAppBar(
+            isDarkMode: provider.isDarkMode,
             automaticallyImplyLeading: true,
             actions: [],
             titleText: 'Verification',
@@ -43,28 +44,34 @@ class _OtpScreenState extends State<OtpScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UIHelper.verticalSpace(10.h),
-        
+
                 Text(
                   'we send you a code for verify your email',
                   style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color: const Color(0xFF454F5B),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF454F5B),
                     fontSize: 14.sp,
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(20.h),
-        
+
                 Text(
                   'Enter your OTP code',
                   style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color: const Color(0xFF161C24),
+                    color:
+                        provider.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF161C24),
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-        
+
                 UIHelper.verticalSpace(20.h),
-        
+
                 /// Pinput Form Field
                 Consumer<OtpProvider>(
                   builder: (context, provider, child) {
@@ -86,18 +93,22 @@ class _OtpScreenState extends State<OtpScreen> {
                             height: 20.h,
                             color: Colors.red,
                           ),
-        
                           animationCurve: Curves.fastEaseInToSlowEaseOut,
                           textInputAction: TextInputAction.done,
                           length: 4,
-                          defaultPinTheme: defaultPinTheme,
-                          focusedPinTheme: focusedPinTheme,
+                          defaultPinTheme: PinputThemeWidget.defaultTheme(
+                            context,
+                          ),
+                          focusedPinTheme: PinputThemeWidget.focusedTheme(
+                            context,
+                          ),
                           submittedPinTheme:
                               provider.isOtpInvalid
-                                  ? errorPinTheme
-                                  : defaultPinTheme,
-                          errorPinTheme: errorPinTheme,
-                          pinputAutovalidateMode: PinputAutovalidateMode.onSubmit,
+                                  ? PinputThemeWidget.errorTheme(context)
+                                  : PinputThemeWidget.submittedTheme(context),
+                          errorPinTheme: PinputThemeWidget.errorTheme(context),
+                          pinputAutovalidateMode:
+                              PinputAutovalidateMode.onSubmit,
                           showCursor: true,
                           onChanged: (pin) {
                             provider.validateOtp(pin);
@@ -121,18 +132,18 @@ class _OtpScreenState extends State<OtpScreen> {
                     );
                   },
                 ),
-        
+
                 UIHelper.verticalSpace(20.h),
-        
+
                 CustomButton(
                   buttonName: 'Confirm',
                   onPressed: () {
                     //  if (_formKey.currentState!.validate()) {}
-                    
-                      NavigationService.navigateTo(Routes.resetPasswordScreen);
+
+                    NavigationService.navigateTo(Routes.resetPasswordScreen);
                   },
                 ),
-        
+
                 UIHelper.verticalSpace(20.h),
                 Align(
                   alignment: Alignment.center,
@@ -144,10 +155,13 @@ class _OtpScreenState extends State<OtpScreen> {
                           style: TextFontStyle.textStyle10cFAFAFDPoppins500
                               .copyWith(
                                 fontSize: 14.sp,
-                                color: const Color(0xFF454F5B),
+                                color:
+                                    provider.isDarkMode
+                                        ? Colors.white
+                                        : const Color(0xFF454F5B),
                               ),
                         ),
-        
+
                         TextSpan(
                           text: ' Resend OTP',
                           style: TextFontStyle.textStyle10cFAFAFDPoppins500
@@ -155,26 +169,25 @@ class _OtpScreenState extends State<OtpScreen> {
                                 decoration: TextDecoration.underline,
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFF161C24),
+                                color:
+                                    provider.isDarkMode
+                                        ? Colors.white
+                                        : const Color(0xFF161C24),
                               ),
-                          recognizer:
-                              TapGestureRecognizer()
-                                ..onTap = () {
-                                 
-                                },
+                          recognizer: TapGestureRecognizer()..onTap = () {},
                         ),
                       ],
                     ),
                     textAlign: TextAlign.center,
                   ),
                 ),
-        
+
                 UIHelper.verticalSpaceSemiLarge,
               ],
             ),
           ),
         );
-      }
+      },
     );
   }
 }

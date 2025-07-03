@@ -43,11 +43,11 @@ class _EventScreenState extends State<EventScreen> {
   @override
   Widget build(BuildContext context) {
     final String accountType = appData.read(kKeyAccountType).toString();
-
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
-          appBar: CustomAppBar(isDarkMode: provider.isDarkMode,
+          appBar: CustomAppBar(
+            isDarkMode: provider.isDarkMode,
             centerTitle: false,
             title: GradiantTextWidget(
               text: 'Event',
@@ -68,7 +68,7 @@ class _EventScreenState extends State<EventScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(16.h),
-        
+
                 // Show button only when accountType is not 0
                 if (accountType != '0')
                   CustomGradiantButton(
@@ -77,15 +77,16 @@ class _EventScreenState extends State<EventScreen> {
                       NavigationService.navigateTo(Routes.createEventScreen);
                     },
                   ),
-        
-                UIHelper.verticalSpace(16.h),
-        
+
+                UIHelper.verticalSpace(10.h),
+
                 /// Custom Tabbar
                 SizedBox(
                   height: 40.h,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: tabList.length,
+                    padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
                       final bool isSelected = selectedTabIndex == index;
                       return Padding(
@@ -138,9 +139,7 @@ class _EventScreenState extends State<EventScreen> {
                     },
                   ),
                 ),
-        
-                UIHelper.verticalSpace(12.h),
-        
+
                 /// Tab View
                 if (tabList[selectedTabIndex]['text'] == 'All Events')
                   _buildAllEventsTab()
@@ -149,12 +148,12 @@ class _EventScreenState extends State<EventScreen> {
                 else if (tabList[selectedTabIndex]['text'] == 'Past Events')
                   _buildPastEventsTab()
                 else if (tabList[selectedTabIndex]['text'] == 'My Events')
-                  _buildMyEventsTab( provider.isDarkMode),
+                  _buildMyEventsTab(provider.isDarkMode),
               ],
             ),
           ),
         );
-      }
+      },
     );
   }
 
@@ -165,7 +164,7 @@ class _EventScreenState extends State<EventScreen> {
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (_, index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 10.h),
+          padding: EdgeInsets.symmetric(vertical: 5.h),
           child: AllEventsTabWidget(
             image: Assets.images.feed1.path,
             musicTitle: 'Music Festival',
@@ -184,7 +183,7 @@ class _EventScreenState extends State<EventScreen> {
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (_, index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 10.h),
+          padding: EdgeInsets.symmetric(vertical: 5.h),
           child: UpCommingEventWidget(
             image: Assets.images.feed1.path,
             musicTitle: 'Music Festival',
@@ -203,7 +202,7 @@ class _EventScreenState extends State<EventScreen> {
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (_, index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 10.h),
+          padding: EdgeInsets.symmetric(vertical: 5.h),
           child: PastEventTabWidget(
             image: Assets.images.feed1.path,
             musicTitle: 'Music Festival',
@@ -222,13 +221,13 @@ class _EventScreenState extends State<EventScreen> {
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (_, index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 10.h),
-          child: MyEventEmptyWidget(isDarkMode:isDarkMode ,),/* MyEventTabWidget(
+          padding: EdgeInsets.symmetric(vertical: 5.h),
+          child: MyEventEmptyWidget(isDarkMode: isDarkMode) /* MyEventTabWidget(
             image: Assets.images.feed1.path,
             musicTitle: 'Music Festival',
             location: 'New School Tishman Auditorium 63 5th Ave, New York',
             dateTime: 'Jan 6 2025 8:00pm',
-          ), */
+          ), */,
         );
       },
     );

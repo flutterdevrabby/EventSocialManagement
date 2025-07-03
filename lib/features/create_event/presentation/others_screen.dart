@@ -11,7 +11,6 @@ import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_text_form_field.dart';
 import '../../../constants/text_font_style.dart';
-import '../../../gen/colors.gen.dart';
 import '../../../provider/theme_provider.dart';
 
 class OthersScreen extends StatefulWidget {
@@ -65,16 +64,7 @@ class _OthersScreenState extends State<OthersScreen> {
 
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                  isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "Enter URL",
                   // controller: _emailControler,
@@ -113,16 +103,7 @@ class _OthersScreenState extends State<OthersScreen> {
                   ),
                 ),
                 CustomTextFormField(
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  fillColor:
-                      provider.isDarkMode ? Colors.black : AppColors.cFFFFFF,
+                 isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "Enter here your SKU",
                   // controller: _emailControler,

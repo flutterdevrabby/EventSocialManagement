@@ -149,7 +149,9 @@ class AllEventsTabWidget extends StatelessWidget {
                   Expanded(
                     child: CustomGradiantButton(
                       buttonName: 'Register Now',
-                      onPressed: () {},
+                      onPressed: () {
+                        NavigationService.navigateTo(Routes.registerScreen);
+                      },
                     ),
                   ),
                 ],

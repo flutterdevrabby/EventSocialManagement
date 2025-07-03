@@ -24,6 +24,7 @@ import '../features/manage_account/manage_account_screen.dart';
 import '../features/notification/notification_screen.dart';
 import '../features/post_page/post_page_screen.dart';
 import '../features/privacy_setting/privacy_setting_screen.dart';
+import '../features/register/presentation/register_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/venue/presentation/venue_screen.dart';
 import '../features/venue_details/presentation/venue_details_screen.dart';
@@ -63,6 +64,7 @@ final class Routes {
   static const String ticketScreen = '/ticketScreen';
   static const String othersScreen = '/othersScreen';
   static const String notificationScreen = '/notificationScreen';
+  static const String registerScreen = '/registerScreen';
 }
 
 final class RouteGenerator {
@@ -72,6 +74,13 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.registerScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: RegisterScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => RegisterScreen());
       case Routes.notificationScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

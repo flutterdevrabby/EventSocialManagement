@@ -34,8 +34,8 @@ class _PreviousEventTabWidgetState extends State<PreviousEventTabWidget> {
           physics: NeverScrollableScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 4,
-            mainAxisSpacing: 10.w,
-            crossAxisSpacing: 10.h,
+             mainAxisSpacing: 5.w,
+            crossAxisSpacing: 5.h,
           ),
           itemBuilder: (_, index) {
             return GestureDetector(

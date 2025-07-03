@@ -45,7 +45,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
           topRight: Radius.circular(30.r),
         ),
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: 10.h),
+          padding: EdgeInsets.only(top: 10.h),
           decoration: BoxDecoration(
             color: isDarkMode ? Colors.black : Colors.white,
           ),

@@ -154,8 +154,9 @@ class _InboxScreenState extends State<InboxScreen> {
 
               // Message Input Field
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
                 child: CustomTextFormField(
+                  isDarkMode: provider.isDarkMode,
                   hintText: "Type a message",
                   controller: _inputController,
                   hintStyle: TextFontStyle.textStyle11c94969Poppins400.copyWith(
@@ -164,14 +165,6 @@ class _InboxScreenState extends State<InboxScreen> {
                             ? const Color(0xFF637381)
                             : const Color(0xFF161C24),
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontSize: 15.sp,
                     fontWeight: FontWeight.w500,
                   ),
 
