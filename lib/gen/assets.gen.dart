@@ -114,6 +114,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
 
+  /// File path: assets/icons/minus.svg
+  String get minus => 'assets/icons/minus.svg';
+
   /// File path: assets/icons/my_event.svg
   String get myEvent => 'assets/icons/my_event.svg';
 
@@ -140,6 +143,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/past_event.svg
   String get pastEvent => 'assets/icons/past_event.svg';
+
+  /// File path: assets/icons/plus.svg
+  String get plus => 'assets/icons/plus.svg';
 
   /// File path: assets/icons/price.svg
   String get price => 'assets/icons/price.svg';
@@ -186,6 +192,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/video_icon.svg
   String get videoIcon => 'assets/icons/video_icon.svg';
 
+  /// File path: assets/icons/voucher_chart.svg
+  String get voucherChart => 'assets/icons/voucher_chart.svg';
+
   /// File path: assets/icons/whatsapp.svg
   String get whatsapp => 'assets/icons/whatsapp.svg';
 
@@ -225,6 +234,7 @@ class $AssetsIconsGen {
     location,
     locationIcon,
     logo,
+    minus,
     myEvent,
     navCreate,
     navEvent,
@@ -234,6 +244,7 @@ class $AssetsIconsGen {
     notification,
     organizerLogo,
     pastEvent,
+    plus,
     price,
     profile,
     rockStart,
@@ -249,6 +260,7 @@ class $AssetsIconsGen {
     unselectUser,
     upcommingEvent,
     videoIcon,
+    voucherChart,
     whatsapp,
   ];
 }
