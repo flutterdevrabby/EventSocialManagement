@@ -5,6 +5,7 @@ import '../provider/account_type_provider.dart';
 import '../provider/home_feed_provider.dart';
 import '../provider/login_provider.dart';
 import '../provider/otp_provider.dart';
+import '../provider/register_provider.dart';
 import '../provider/reset_password_provider.dart';
 import '../provider/signup_otp_provider.dart';
 import '../provider/theme_provider.dart';
@@ -18,4 +19,5 @@ var providers = [
   ChangeNotifierProvider<AccountTypeProvider>(create: ((context) => AccountTypeProvider())),
   ChangeNotifierProvider<ThemeProvider>(create: ((context) => ThemeProvider())),
   ChangeNotifierProvider<HomeFeedProvider>(create: ((context) => HomeFeedProvider())),
+  ChangeNotifierProvider<RegisterProvider>(create: ((context) => RegisterProvider())),
 ];
