@@ -7,7 +7,7 @@ import '../gen/colors.gen.dart';
 class CustomGradiantButton extends StatelessWidget {
   final String buttonName;
   final VoidCallback? onPressed;
-  //  final double? height;
+  //final double? height;
   final BorderSide? side;
   final double? width;
   final double? borderRadius;
@@ -18,7 +18,7 @@ class CustomGradiantButton extends StatelessWidget {
   const CustomGradiantButton({
     required this.buttonName,
     required this.onPressed,
-    // this.height,
+    //this.height,
     this.width,
     this.borderRadius,
     this.color,
@@ -34,16 +34,20 @@ class CustomGradiantButton extends StatelessWidget {
       onTap: onPressed,
       child: Container(
         width: width ?? 1.sw,
-        // height: height ?? 48.h,
+      //  height: height ?? 48.h,
         padding: padding ?? EdgeInsets.symmetric(vertical: 12.h),
         decoration: ShapeDecoration(
           gradient: LinearGradient(
             begin: Alignment(1.00, 1.22),
             end: Alignment(-1.50, -0.24),
             colors: [
-              const Color(0xFFF54550),
+              /* const Color(0xFFF54550),
               const Color(0xFFCD6AD2),
-              const Color(0xFF38B7FF),
+              const Color(0xFF38B7FF), */
+              const Color(0xFFFFC233),
+              const Color(0xFF52C7DB),
+
+              // const Color(0xFF38B7FF),
             ],
           ),
           shape: RoundedRectangleBorder(

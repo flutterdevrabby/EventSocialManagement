@@ -10,6 +10,7 @@ import '../features/auth/presentation/otp_screen/otp_screen.dart';
 import '../features/auth/presentation/reset_password/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 import '../features/auth/presentation/signup_otp/signup_otp_screen.dart';
+import '../features/calender/presentation/calender_screen.dart';
 import '../features/connect_app/presentation/connect_app_screen.dart';
 import '../features/create_event/presentation/create_event_screen.dart';
 import '../features/create_event/presentation/others_screen.dart';
@@ -65,6 +66,7 @@ final class Routes {
   static const String othersScreen = '/othersScreen';
   static const String notificationScreen = '/notificationScreen';
   static const String registerScreen = '/registerScreen';
+  static const String calenderScreen = '/calenderScreen';
 }
 
 final class RouteGenerator {
@@ -304,6 +306,13 @@ final class RouteGenerator {
               settings: settings,
             )
             : CupertinoPageRoute(builder: (context) => ConnectAppScreen());
+      case Routes.calenderScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: CalenderScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => CalenderScreen());
       case Routes.signupOtpScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

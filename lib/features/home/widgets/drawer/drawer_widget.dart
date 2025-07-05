@@ -8,7 +8,6 @@ import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:collegepark50_app/provider/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../gen/assets.gen.dart';
@@ -50,12 +49,19 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                             padding: EdgeInsets.symmetric(horizontal: 20.w),
                             child: Align(
                               alignment: Alignment.topLeft,
-                              child: SvgPicture.asset(
+                              child: Image.asset(
+                                Assets.images.logos.path,
+                                width: 150.w,
+                                // height: 30.h,
+                                fit: BoxFit.cover,
+                              ),
+
+                              /* SvgPicture.asset(
                                 Assets.icons.logo,
                                 width: 30.w,
                                 height: 30.h,
                                 fit: BoxFit.cover,
-                              ),
+                              ), */
                             ),
                           ),
 
@@ -129,7 +135,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           if (title == 'Dashboard') {
             NavigationService.navigateTo(Routes.dashboardScreen);
           } else if (title == 'Calendar') {
-            // NavigationService.navigateTo(Routes.connectAppScreen);
+             NavigationService.navigateTo(Routes.calenderScreen);
           } else if (title == 'Venue') {
             NavigationService.navigateTo(Routes.venueScreen);
           } else if (title == 'Settings') {
