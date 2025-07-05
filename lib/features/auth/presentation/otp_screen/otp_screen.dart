@@ -7,7 +7,7 @@ import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
-import '../../../../common_widgets/custom_button.dart';
+import '../../../../common_widgets/custom_gradiant_button.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
@@ -135,7 +135,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
                 UIHelper.verticalSpace(20.h),
 
-                CustomButton(
+                CustomGradiantButton(
                   buttonName: 'Confirm',
                   onPressed: () {
                     //  if (_formKey.currentState!.validate()) {}

@@ -46,10 +46,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       // Logo
-                      SvgPicture.asset(
-                        Assets.icons.logo,
-                        width: 30.w,
-                        height: 30.h,
+                      Image.asset(
+                        Assets.images.logos.path,
+                        width: 150.w,
+                       // height: 30.h,
                         fit: BoxFit.cover,
                       ),
 

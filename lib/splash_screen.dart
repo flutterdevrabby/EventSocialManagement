@@ -1,7 +1,5 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 import 'gen/assets.gen.dart';
@@ -20,10 +18,10 @@ final class SplashScreen extends StatelessWidget {
               ? AppColors.scaffoldDarkBackgroundColor
               : AppColors.cFFFFFF,
       body: Center(
-        child: SvgPicture.asset(
-          width: 150.w,
-          height: 50.h,
-          Assets.icons.logo,
+        child: Image.asset(
+          width: 200.w,
+          // height: 50.h,
+          Assets.images.logos.path,
           fit: BoxFit.cover,
         ),
       ),

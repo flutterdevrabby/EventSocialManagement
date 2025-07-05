@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:collegepark50_app/common_widgets/custom_button.dart';
 import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/helpers/di.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../common_widgets/custom_appbar.dart';
+import '../../../common_widgets/custom_gradiant_button.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../helpers/all_routes.dart';
@@ -143,7 +143,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                     UIHelper.verticalSpace(20.h),
         
                     /// Buttons
-                    CustomButton(
+                    CustomGradiantButton(
                       buttonName: 'Continue',
                       onPressed: () {
                         if (provider.selectedIndex == -1) {

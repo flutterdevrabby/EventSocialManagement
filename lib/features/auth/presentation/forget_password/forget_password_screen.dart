@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
-import '../../../../common_widgets/custom_button.dart';
+import '../../../../common_widgets/custom_gradiant_button.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../provider/theme_provider.dart';
 
@@ -49,7 +49,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   Text(
                     'Enter the email used for your account.',
                     style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                      color: provider.isDarkMode ? Colors.white : const Color(0xFF454F5B),
+                      color:
+                          provider.isDarkMode
+                              ? Colors.white
+                              : const Color(0xFF454F5B),
                       fontSize: 14.sp,
                     ),
                   ),
@@ -59,7 +62,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   Text(
                     'Enter your email',
                     style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                      color:provider.isDarkMode ? Colors.white : const Color(0xFF161C24),
+                      color:
+                          provider.isDarkMode
+                              ? Colors.white
+                              : const Color(0xFF161C24),
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
                     ),
@@ -71,7 +77,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   Text(
                     'Email',
                     style: TextFontStyle.textStyle14c111A2CPoppins500.copyWith(
-                      color: provider.isDarkMode ? Colors.white : const Color(0xFF111A2C),
+                      color:
+                          provider.isDarkMode
+                              ? Colors.white
+                              : const Color(0xFF111A2C),
                     ),
                   ),
                   UIHelper.verticalSpace(8.h),
@@ -86,7 +95,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
                   UIHelper.verticalSpace(20.h),
 
-                  CustomButton(
+                  CustomGradiantButton(
                     buttonName: 'Reset Password',
                     onPressed: () {
                       // if (_formKey.currentState!.validate()) {}

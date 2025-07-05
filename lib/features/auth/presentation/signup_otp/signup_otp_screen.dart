@@ -11,7 +11,7 @@ import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
-import '../../../../common_widgets/custom_button.dart';
+import '../../../../common_widgets/custom_gradiant_button.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../provider/otp_provider.dart';
 import '../../../../provider/theme_provider.dart';
@@ -137,7 +137,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
 
                 UIHelper.verticalSpace(20.h),
 
-                CustomButton(
+                CustomGradiantButton(
                   buttonName: 'Confirm',
                   onPressed: () async {
                     await showModalBottomSheet(
@@ -196,7 +196,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                                     ),
                               ),
                               UIHelper.verticalSpace(20.h),
-                              CustomButton(
+                              CustomGradiantButton(
                                 buttonName: 'Continue',
                                 onPressed: () {
                                   NavigationService.navigateToReplacement(

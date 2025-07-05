@@ -1,6 +1,6 @@
 import 'package:auto_animated/auto_animated.dart';
 import 'package:collegepark50_app/helpers/app_theme.dart';
-import 'package:collegepark50_app/loading_screen.dart';
+import 'package:collegepark50_app/navigation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -93,7 +93,7 @@ class UtillScreenMobile extends StatelessWidget {
 
             onGenerateRoute: RouteGenerator.generateRoute,
 
-            home: Loading(),
+            home: NavigationScreen(),
           ),
         );
       },

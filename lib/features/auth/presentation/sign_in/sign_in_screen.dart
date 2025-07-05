@@ -9,7 +9,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
-import '../../../../common_widgets/custom_button.dart';
+import '../../../../common_widgets/custom_gradiant_button.dart';
 import '../../../../common_widgets/social_widget.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../gen/assets.gen.dart';
@@ -148,7 +148,7 @@ class _SigninScreenState extends State<SigninScreen> {
 
                   UIHelper.verticalSpace(20.h),
 
-                  CustomButton(
+                  CustomGradiantButton(
                     buttonName: 'Sign In',
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {}
