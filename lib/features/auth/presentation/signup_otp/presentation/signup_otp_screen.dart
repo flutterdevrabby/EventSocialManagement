@@ -1,5 +1,6 @@
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/gestures.dart';
@@ -10,15 +11,17 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../common_widgets/custom_appbar.dart';
-import '../../../../common_widgets/custom_gradiant_button.dart';
-import '../../../../constants/text_font_style.dart';
-import '../../../../provider/otp_provider.dart';
-import '../../../../provider/theme_provider.dart';
-import '../../widgets/pinput_theme_widget.dart';
+import '../../../../../common_widgets/custom_appbar.dart';
+import '../../../../../common_widgets/custom_gradiant_button.dart';
+import '../../../../../constants/text_font_style.dart';
+import '../../../../../networks/api_acess.dart';
+import '../../../../../provider/otp_provider.dart';
+import '../../../../../provider/theme_provider.dart';
+import '../../../widgets/pinput_theme_widget.dart';
 
 class SignupOtpScreen extends StatefulWidget {
-  const SignupOtpScreen({super.key});
+  final String email;
+  const SignupOtpScreen({super.key, required this.email});
 
   @override
   State<SignupOtpScreen> createState() => _SignupOtpScreenState();
@@ -48,7 +51,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                 UIHelper.verticalSpace(10.h),
 
                 Text(
-                  'We send you a verification code to abcd@.com. Please click this link to confirm your email address.',
+                  'We send you a verification code to ${widget.email}. Please check your Inbox.',
                   style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
                     color:
                         provider.isDarkMode
@@ -139,77 +142,107 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
 
                 CustomGradiantButton(
                   buttonName: 'Confirm',
-                  onPressed: () async {
-                    await showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor:
-                          provider.isDarkMode ? Colors.black : Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(20.r),
-                        ),
-                      ),
-                      builder: (_) {
-                        return Padding(
-                          padding: EdgeInsets.only(
-                            left: 20.w,
-                            right: 20.w,
-                            top: 20.h,
-                            bottom:
-                                MediaQuery.of(context).viewInsets.bottom + 20.h,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset(
-                                Assets.icons.checkbox,
-                                width: 40.w,
-                                height: 40.h,
-                                fit: BoxFit.cover,
-                              ),
-                              UIHelper.verticalSpace(10.h),
-                              Text(
-                                'Verification Complete',
-                                style: TextFontStyle
-                                    .textStyle16c0C0C26Poppins600
-                                    .copyWith(
-                                      color:
-                                          provider.isDarkMode
-                                              ? Colors.white
-                                              : const Color(0xFF212B36),
-                                      fontSize: 20.sp,
+                  onPressed: () {
+                    final otpProvider = Provider.of<OtpProvider>(
+                      context,
+                      listen: false,
+                    );
+                    if (_formKey.currentState!.validate()) {
+                      signupOtpRxObj
+                          .signupOtpRx(
+                            email: widget.email,
+                            otp: otpProvider.enteredOtp,
+                          )
+                          .waitingForFuture()
+                          .then((success) {
+                            if (success) {
+                              showModalBottomSheet(
+                                // ignore: use_build_context_synchronously
+                                context: context,
+                                isDismissible: true,
+
+                                isScrollControlled: true,
+                                backgroundColor:
+                                    provider.isDarkMode
+                                        ? Colors.black
+                                        : Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(20.r),
+                                  ),
+                                ),
+                                builder: (_) {
+                                  return Padding(
+                                    padding: EdgeInsets.only(
+                                      left: 20.w,
+                                      right: 20.w,
+                                      top: 20.h,
+                                      bottom:
+                                          MediaQuery.of(
+                                            context,
+                                          ).viewInsets.bottom +
+                                          20.h,
                                     ),
-                              ),
-                              UIHelper.verticalSpace(10.h),
-                              Text(
-                                'Your account has been successfully verified. You’ll be redirected to your account in just a moment.',
-                                textAlign: TextAlign.center,
-                                style: TextFontStyle.textStyle11c94969Poppins400
-                                    .copyWith(
-                                      color:
-                                          provider.isDarkMode
-                                              ? Colors.white
-                                              : const Color(0xFF637381),
-                                      fontSize: 14.sp,
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        SvgPicture.asset(
+                                          Assets.icons.checkbox,
+                                          width: 40.w,
+                                          height: 40.h,
+                                          fit: BoxFit.cover,
+                                        ),
+                                        UIHelper.verticalSpace(10.h),
+                                        Text(
+                                          'Verification Complete',
+                                          style: TextFontStyle
+                                              .textStyle16c0C0C26Poppins600
+                                              .copyWith(
+                                                color:
+                                                    provider.isDarkMode
+                                                        ? Colors.white
+                                                        : const Color(
+                                                          0xFF212B36,
+                                                        ),
+                                                fontSize: 20.sp,
+                                              ),
+                                        ),
+                                        UIHelper.verticalSpace(10.h),
+                                        Text(
+                                          'Your account has been successfully verified. You’ll be redirected to your account in just a moment.',
+                                          textAlign: TextAlign.center,
+                                          style: TextFontStyle
+                                              .textStyle11c94969Poppins400
+                                              .copyWith(
+                                                color:
+                                                    provider.isDarkMode
+                                                        ? Colors.white
+                                                        : const Color(
+                                                          0xFF637381,
+                                                        ),
+                                                fontSize: 14.sp,
+                                              ),
+                                        ),
+                                        UIHelper.verticalSpace(20.h),
+                                        CustomGradiantButton(
+                                          buttonName: 'Continue',
+                                          onPressed: () {
+                                            NavigationService.navigateToReplacement(
+                                              Routes.accountTypeScreen,
+                                            );
+                                          },
+                                        ),
+                                        UIHelper.verticalSpaceLarge,
+                                      ],
                                     ),
-                              ),
-                              UIHelper.verticalSpace(20.h),
-                              CustomGradiantButton(
-                                buttonName: 'Continue',
-                                onPressed: () {
-                                  NavigationService.navigateToReplacement(
-                                    Routes.accountTypeScreen,
                                   );
                                 },
-                              ),
-                              UIHelper.verticalSpaceLarge,
-                            ],
-                          ),
-                        );
-                      },
-                    );
+                              );
+                            }
+                          });
+                    }
                   },
                 ),
 

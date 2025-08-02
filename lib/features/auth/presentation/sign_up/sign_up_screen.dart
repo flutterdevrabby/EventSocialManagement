@@ -319,7 +319,6 @@ class _SignupScreenState extends State<SignupScreen> {
                                   TapGestureRecognizer()
                                     ..onTap = () {
                                       urlLuncher('https://flutter.dev/');
-                                      
                                     },
                             ),
 
@@ -347,8 +346,8 @@ class _SignupScreenState extends State<SignupScreen> {
                                   ),
                               recognizer:
                                   TapGestureRecognizer()
-                                    ..onTap = () { urlLuncher('https://flutter.dev/');
-                                     
+                                    ..onTap = () {
+                                      urlLuncher('https://flutter.dev/');
                                     },
                             ),
                           ],
@@ -384,14 +383,15 @@ class _SignupScreenState extends State<SignupScreen> {
                             .waitingForFuture()
                             .then((success) {
                               if (success) {
-                                NavigationService.navigateTo(
+                                NavigationService.navigateToWithArgs(
                                   Routes.signupOtpScreen,
+                                  {"email": _emailController.text.toString()},
                                 );
-                                _firstNameController.clear();
+                                /* _firstNameController.clear();
                                 _lastNameController.clear();
                                 _emailController.clear();
                                 _passwordController.clear();
-                                _confirmController.clear();
+                                _confirmController.clear(); */
                               }
                             });
                       }

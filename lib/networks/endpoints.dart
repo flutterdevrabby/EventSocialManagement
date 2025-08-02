@@ -25,6 +25,8 @@ final class Endpoints {
 
   //Authentication Section
   static String signup() => "/register";
+  static String signupotp() => "/register-otp-verify";
+  static String signIn() => "/login";
  
 
 }

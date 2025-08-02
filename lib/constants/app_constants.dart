@@ -61,6 +61,16 @@ class DeliveryStatusColor {
 
 const String kImageUrl = 'imageUrl';
 // Keys
+
+const String kKeyIsOtpVerified = 'is_otp_verified';
+
+
+
+
+
+
+
+
 const String kKeyfirstTime = "first";
 const String kSelectedCategotyId = "selectedCategotyId";
 const String kKeyStatus = 'status';

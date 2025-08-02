@@ -1,5 +1,6 @@
 import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
 import 'package:collegepark50_app/constants/validator.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:collegepark50_app/provider/login_provider.dart';
 import 'package:flutter/gestures.dart';
@@ -15,6 +16,7 @@ import '../../../../constants/text_font_style.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
+import '../../../../networks/api_acess.dart';
 import '../../../../provider/theme_provider.dart';
 
 class SigninScreen extends StatefulWidget {
@@ -29,6 +31,13 @@ class _SigninScreenState extends State<SigninScreen> {
   final TextEditingController _passwordController = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +160,23 @@ class _SigninScreenState extends State<SigninScreen> {
                   CustomGradiantButton(
                     buttonName: 'Sign In',
                     onPressed: () {
-                      if (_formKey.currentState!.validate()) {}
+                      if (!_formKey.currentState!.validate()) {
+                        return;
+                      } else {
+                        signInRxObj
+                            .signInRx(
+                              email: _emailController.text.toString(),
+                              password: _passwordController.text.toString(),
+                            )
+                            .waitingForFuture()
+                            .then((success) {
+                              if (success) {
+                                NavigationService.navigateToReplacement(
+                                  Routes.navigationScreen,
+                                );
+                              }
+                            });
+                      }
                     },
                   ),
 
@@ -184,7 +209,7 @@ class _SigninScreenState extends State<SigninScreen> {
                       TextSpan(
                         text: "Don't have an account? ",
                         style: TextFontStyle.textStyle14c0C0C26Poppins400
-                           .copyWith(
+                            .copyWith(
                               color:
                                   provider.isDarkMode
                                       ? Colors.white
@@ -195,7 +220,7 @@ class _SigninScreenState extends State<SigninScreen> {
                             text: 'SIGN UP',
                             style: TextFontStyle.textStyle14c0C0C26Poppins400
                                 .copyWith(
-                                     color:
+                                  color:
                                       provider.isDarkMode
                                           ? const Color(0xFFF54550)
                                           : const Color(0xFF16171D),
@@ -216,7 +241,7 @@ class _SigninScreenState extends State<SigninScreen> {
                     ),
                   ),
 
-                 UIHelper.verticalSpaceLarge,
+                  UIHelper.verticalSpaceLarge,
                 ],
               ),
             ),
