@@ -1,5 +1,7 @@
 import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
 import 'package:collegepark50_app/constants/validator.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
+import 'package:collegepark50_app/helpers/toast.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:collegepark50_app/provider/sign_up_provider.dart';
 import 'package:flutter/gestures.dart';
@@ -16,6 +18,8 @@ import '../../../../gen/assets.gen.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
+import '../../../../helpers/url_lunch.dart';
+import '../../../../networks/api_acess.dart';
 import '../../../../provider/theme_provider.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -26,8 +30,8 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
-  final TextEditingController _userNameController = TextEditingController();
-  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _firstNameController = TextEditingController();
+  final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmController = TextEditingController();
@@ -40,6 +44,16 @@ class _SignupScreenState extends State<SignupScreen> {
     setState(() {
       isChecked = !isChecked;
     });
+  }
+
+  @override
+  void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmController.dispose();
+    super.dispose();
   }
 
   @override
@@ -94,7 +108,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
                   // Name
                   Text(
-                    'User Name',
+                    'First Name',
                     style: TextFontStyle.textStyle14c111A2CPoppins500.copyWith(
                       color:
                           provider.isDarkMode
@@ -105,18 +119,19 @@ class _SignupScreenState extends State<SignupScreen> {
                   UIHelper.verticalSpace(8.h),
                   CustomTextFormField(
                     isDarkMode: provider.isDarkMode,
-                    controller: _userNameController,
-                    hintText: 'User Name',
+                    controller: _firstNameController,
+                    hintText: 'First Name',
                     keyboardType: TextInputType.name,
                     textInputAction: TextInputAction.next,
-                    validator: userNameValidator,
+
+                    validator: firstNameValidator,
                   ),
 
                   UIHelper.verticalSpace(12.h),
 
                   // Name
                   Text(
-                    'Name',
+                    'Last Name',
                     style: TextFontStyle.textStyle14c111A2CPoppins500.copyWith(
                       color:
                           provider.isDarkMode
@@ -127,11 +142,11 @@ class _SignupScreenState extends State<SignupScreen> {
                   UIHelper.verticalSpace(8.h),
                   CustomTextFormField(
                     isDarkMode: provider.isDarkMode,
-                    controller: _nameController,
-                    hintText: 'Name',
+                    controller: _lastNameController,
+                    hintText: 'Last Name',
                     keyboardType: TextInputType.name,
                     textInputAction: TextInputAction.next,
-                    validator: nameValidator,
+                    validator: lastNameValidator,
                   ),
 
                   UIHelper.verticalSpace(12.h),
@@ -167,6 +182,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ),
                   UIHelper.verticalSpace(8.h),
+
+                  //Password
                   Consumer<SignupProvider>(
                     builder: (context, provider, child) {
                       return CustomTextFormField(
@@ -220,7 +237,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         hintText: 'Confirm Password',
                         textInputAction: TextInputAction.done,
                         suffixIcon: IconButton(
-                          onPressed: provider.togglePasswordVisibility,
+                          onPressed: provider.toggleConfirmPasswordVisibility,
                           icon: SvgPicture.asset(
                             provider.confirmPasswordVisible
                                 ? Assets.icons.eyeOn
@@ -301,9 +318,8 @@ class _SignupScreenState extends State<SignupScreen> {
                               recognizer:
                                   TapGestureRecognizer()
                                     ..onTap = () {
-                                      NavigationService.navigateTo(
-                                        Routes.signinScreen,
-                                      );
+                                      urlLuncher('https://flutter.dev/');
+                                      
                                     },
                             ),
 
@@ -331,10 +347,8 @@ class _SignupScreenState extends State<SignupScreen> {
                                   ),
                               recognizer:
                                   TapGestureRecognizer()
-                                    ..onTap = () {
-                                      NavigationService.navigateToUntilReplacement(
-                                        Routes.signinScreen,
-                                      );
+                                    ..onTap = () { urlLuncher('https://flutter.dev/');
+                                     
                                     },
                             ),
                           ],
@@ -348,8 +362,39 @@ class _SignupScreenState extends State<SignupScreen> {
                   CustomGradiantButton(
                     buttonName: 'Sign Up',
                     onPressed: () {
-                      // if (_formKey.currentState!.validate()) {}
-                      NavigationService.navigateTo(Routes.signupOtpScreen);
+                      if (!_formKey.currentState!.validate()) {
+                        return;
+                      } else if (!isChecked) {
+                        ToastUtil.showShortToast(
+                          title: 'Agreement Required',
+                          message:
+                              'Please agree to the Privacy Policy and Terms of Service',
+                        );
+                        return;
+                      } else {
+                        signupRxObj
+                            .signupRx(
+                              fName: _firstNameController.text.toString(),
+                              lName: _lastNameController.text.toString(),
+                              email: _emailController.text.toString(),
+                              password: _passwordController.text.toString(),
+                              passwordConfirmation:
+                                  _confirmController.text.toString(),
+                            )
+                            .waitingForFuture()
+                            .then((success) {
+                              if (success) {
+                                NavigationService.navigateTo(
+                                  Routes.signupOtpScreen,
+                                );
+                                _firstNameController.clear();
+                                _lastNameController.clear();
+                                _emailController.clear();
+                                _passwordController.clear();
+                                _confirmController.clear();
+                              }
+                            });
+                      }
                     },
                   ),
 

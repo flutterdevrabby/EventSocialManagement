@@ -52,9 +52,16 @@ String? nameValidator(String? value) {
   return null;
 }
 //validation Name
-String? userNameValidator(String? value) {
+String? lastNameValidator(String? value) {
   if (value == null || value.isEmpty) {
-    return 'Please enter your user name';
+    return 'Please enter your last name';
+  }
+  return null;
+}
+//validation Name
+String? firstNameValidator(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Please enter your first name';
   }
   return null;
 }

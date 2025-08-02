@@ -1,14 +1,12 @@
-/* // ignore_for_file: deprecated_member_use
-
-import 'package:url_launcher/url_launcher.dart';
 import 'dart:io' show Platform;
 
-Future<void> urlLunch(String url) async {
+import 'package:url_launcher/url_launcher.dart';
+
+Future<void> urlLuncher(String url) async {
   final Uri uri = Uri.parse(url);
   if (Platform.isIOS) {
     await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
-  } else if (Platform.isAndroid) {
+  } else  {
     await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
   }
 }
- */

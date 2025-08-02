@@ -28,8 +28,10 @@ extension Loader on Future {
   Future<dynamic> waitingAddToCart() async {
     showDialog(
       context: NavigationService.context,
-      builder: (context) => Center(
-          child: shimmer(context: context, name: Assets.lottie.addToCart)),
+      builder:
+          (context) => Center(
+            child: shimmer(context: context, name: Assets.lottie.addToCart),
+          ),
     );
 
     try {
@@ -48,10 +50,14 @@ extension Loader on Future {
       // barrierDismissible: false,
       // barrierColor: AppColors.cF4F4F4.withOpacity(.8),
       context: NavigationService.context,
-      builder: (context) => Center(
-        child: shimmer(
-            context: context, name: Assets.lottie.removeFromCart, size: 120.sp),
-      ),
+      builder:
+          (context) => Center(
+            child: shimmer(
+              context: context,
+              name: Assets.lottie.removeFromCart,
+              size: 120.sp,
+            ),
+          ),
     );
 
     try {
@@ -93,10 +99,12 @@ extension Loader on Future {
       if (result) {
         showDialog(
           context: NavigationService.context,
-          builder: (context) => shimmer(
-              context: NavigationService.context,
-              name: Assets.lottie.success,
-              size: 120.sp),
+          builder:
+              (context) => shimmer(
+                context: NavigationService.context,
+                name: Assets.lottie.success,
+                size: 120.sp,
+              ),
         );
         await Future.delayed(const Duration(milliseconds: 800), () {
           NavigationService.goBack;
@@ -115,10 +123,12 @@ extension Loader on Future {
       if (result) {
         showDialog(
           context: NavigationService.context,
-          builder: (context) => shimmer(
-              context: NavigationService.context,
-              name: Assets.lottie.success,
-              size: 120.sp),
+          builder:
+              (context) => shimmer(
+                context: NavigationService.context,
+                name: Assets.lottie.success,
+                size: 120.sp,
+              ),
         );
         await Future.delayed(const Duration(milliseconds: 800), () {
           NavigationService.goBack;
@@ -135,10 +145,12 @@ extension Loader on Future {
       (value) async {
         showDialog(
           context: NavigationService.context,
-          builder: (context) => shimmer(
-              context: NavigationService.context,
-              name: Assets.lottie.waiting,
-              size: 120.sp),
+          builder:
+              (context) => shimmer(
+                context: NavigationService.context,
+                name: Assets.lottie.waiting,
+                size: 120.sp,
+              ),
         );
         await Future.delayed(const Duration(milliseconds: 800), () {
           NavigationService.goBack;
@@ -165,4 +177,3 @@ extension Loader on Future {
     return retunValue;
   }
 }
-
