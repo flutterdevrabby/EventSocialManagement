@@ -27,6 +27,10 @@ final class Endpoints {
   static String signup() => "/register";
   static String signupotp() => "/register-otp-verify";
   static String signIn() => "/login";
+  static String forgetPassword() => "/forgot-password";
+  static String forgetPasswordOtp() => "/verify-otp";
+  static String forgetPasswordResendOtp() => "/resend-otp";
+  static String resetPassword() => "/reset-password";
  
 
 }

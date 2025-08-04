@@ -1,3 +1,4 @@
+import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -6,17 +7,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../common_widgets/custom_appbar.dart';
-import '../../../../common_widgets/custom_gradiant_button.dart';
-import '../../../../constants/text_font_style.dart';
-import '../../../../helpers/all_routes.dart';
-import '../../../../helpers/navigation_service.dart';
-import '../../../../provider/otp_provider.dart';
-import '../../../../provider/theme_provider.dart';
-import '../../widgets/pinput_theme_widget.dart';
+import '../../../../../common_widgets/custom_appbar.dart';
+import '../../../../../common_widgets/custom_gradiant_button.dart';
+import '../../../../../constants/text_font_style.dart';
+import '../../../../../helpers/all_routes.dart';
+import '../../../../../helpers/navigation_service.dart';
+import '../../../../../networks/api_acess.dart';
+import '../../../../../provider/otp_provider.dart';
+import '../../../../../provider/theme_provider.dart';
+import '../../../widgets/pinput_theme_widget.dart';
 
 class OtpScreen extends StatefulWidget {
-  const OtpScreen({super.key});
+  final String email;
+  const OtpScreen({super.key, required this.email});
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -138,9 +141,28 @@ class _OtpScreenState extends State<OtpScreen> {
                 CustomGradiantButton(
                   buttonName: 'Confirm',
                   onPressed: () {
-                    //  if (_formKey.currentState!.validate()) {}
-
-                    NavigationService.navigateTo(Routes.resetPasswordScreen);
+                    final otpProvider = Provider.of<OtpProvider>(
+                      context,
+                      listen: false,
+                    );
+                    if (!_formKey.currentState!.validate()) {
+                      return;
+                    } else {
+                      forgetPasswordOtpRxObj
+                          .forgetPasswordOtpRx(
+                            email: widget.email,
+                            otp: otpProvider.enteredOtp.toString(),
+                          )
+                          .waitingForFuture()
+                          .then((success) {
+                            if (success) {
+                              NavigationService.navigateToWithArgs(
+                                Routes.resetPasswordScreen,
+                                {"email": widget.email},
+                              );
+                            }
+                          });
+                    }
                   },
                 ),
 
@@ -174,7 +196,15 @@ class _OtpScreenState extends State<OtpScreen> {
                                         ? Colors.white
                                         : const Color(0xFF161C24),
                               ),
-                          recognizer: TapGestureRecognizer()..onTap = () {},
+                          recognizer:
+                              TapGestureRecognizer()
+                                ..onTap = () {
+                                  forgetPasswordOtpResendRxObj
+                                      .forgetPasswordOtpResendRx(
+                                        email: widget.email,
+                                      )
+                                      .waitingForFuture();
+                                },
                         ),
                       ],
                     ),

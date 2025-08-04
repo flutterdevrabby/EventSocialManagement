@@ -6,7 +6,7 @@ import 'package:flutter/cupertino.dart';
 import '../common_widgets/full_screen_gallery_widget.dart';
 import '../features/account_type/presentation/account_type_screen.dart';
 import '../features/auth/presentation/forget_password/forget_password_screen.dart';
-import '../features/auth/presentation/otp_screen/otp_screen.dart';
+import '../features/auth/presentation/otp_screen/presentation/otp_screen.dart';
 import '../features/auth/presentation/reset_password/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in/sign_in_screen.dart';
 import '../features/auth/presentation/signup_otp/presentation/signup_otp_screen.dart';
@@ -327,16 +327,25 @@ final class RouteGenerator {
               builder: (context) => SignupOtpScreen(email: args["email"]),
             );
       case Routes.resetPasswordScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: ResetPasswordScreen(),
+              widget: ResetPasswordScreen(email: args["email"]),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => ResetPasswordScreen());
+            : CupertinoPageRoute(
+              builder: (context) => ResetPasswordScreen(email: args["email"]),
+            );
       case Routes.otpScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: OtpScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => OtpScreen());
+            ? _FadedTransitionRoute(
+              widget: OtpScreen(email: args["email"]),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => OtpScreen(email: args["email"]),
+            );
       case Routes.forgetPasswordScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

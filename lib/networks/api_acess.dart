@@ -1,5 +1,13 @@
 import 'package:rxdart/rxdart.dart';
 
+import '../features/auth/presentation/forget_password/data/model/forget_password_response_model.dart';
+import '../features/auth/presentation/forget_password/data/rx_post/rx.dart';
+import '../features/auth/presentation/otp_screen/data/model/forget_password_otp_response_model.dart';
+import '../features/auth/presentation/otp_screen/data/model/forget_password_resent_otp_model.dart';
+import '../features/auth/presentation/otp_screen/data/rx_post/rx.dart';
+import '../features/auth/presentation/otp_screen/data/rx_post_resend/rx.dart';
+import '../features/auth/presentation/reset_password/data/model/reset_password_response_model.dart';
+import '../features/auth/presentation/reset_password/data/rx_post/rx.dart';
 import '../features/auth/presentation/sign_in/data/model/signin_response_model.dart';
 import '../features/auth/presentation/sign_in/data/rx_post/rx.dart';
 import '../features/auth/presentation/sign_up/data/model/signup_response_model.dart';
@@ -18,4 +26,20 @@ SignupOtpRx signupOtpRxObj = SignupOtpRx(
 SignInRx signInRxObj = SignInRx(
   empty: SignInResponseModel(),
   dataFetcher: BehaviorSubject<SignInResponseModel>(),
+);
+ForgetPasswordRx forgetPasswordRxObj = ForgetPasswordRx(
+  empty: ForgetPasswordResponseModel(),
+  dataFetcher: BehaviorSubject<ForgetPasswordResponseModel>(),
+);
+ForgetPasswordOtpRx forgetPasswordOtpRxObj = ForgetPasswordOtpRx(
+  empty: ForgetPasswordOtpResponseModel(),
+  dataFetcher: BehaviorSubject<ForgetPasswordOtpResponseModel>(),
+);
+ResetPasswordRx resetPasswordRxObj = ResetPasswordRx(
+  empty: ResetPasswordResponseModel(),
+  dataFetcher: BehaviorSubject<ResetPasswordResponseModel>(),
+);
+ForgetPasswordOtpResendRx forgetPasswordOtpResendRxObj = ForgetPasswordOtpResendRx(
+  empty: ForgetPasswordResendResponseModel(),
+  dataFetcher: BehaviorSubject<ForgetPasswordResendResponseModel>(),
 );

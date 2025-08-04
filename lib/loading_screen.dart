@@ -41,6 +41,9 @@ class _LoadingState extends State<Loading> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const SplashScreen();
+    }
+    if (appData.read(kKeyIsLoggedIn)) {
+      return const SplashScreen();
     } else {
       return const OnboardingScreen();
     }
