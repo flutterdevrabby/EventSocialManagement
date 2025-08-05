@@ -3,7 +3,9 @@ import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/helpers/all_routes.dart';
 import 'package:collegepark50_app/helpers/di.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
+import 'package:collegepark50_app/helpers/strean_cleaner.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:collegepark50_app/provider/theme_provider.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +13,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../gen/assets.gen.dart';
+import '../../../../networks/api_acess.dart';
+import '../../../../networks/dio/dio.dart';
 
 class DrawerWidget extends StatefulWidget {
   const DrawerWidget({super.key});
@@ -56,12 +60,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                                 fit: BoxFit.cover,
                               ),
 
-                              /* SvgPicture.asset(
-                                Assets.icons.logo,
-                                width: 30.w,
-                                height: 30.h,
-                                fit: BoxFit.cover,
-                              ), */
+                              
                             ),
                           ),
 
@@ -73,8 +72,8 @@ class _DrawerWidgetState extends State<DrawerWidget> {
 
                           // Menu Items
                           //
-                          ...(appData.read(kKeyAccountType) == '0'
-                              ? [_buildNavItem('Setting', provider.isDarkMode)]
+                          ...(appData.read(kKeyRole) == 'user'
+                              ? [_buildNavItem('Settings', provider.isDarkMode)]
                               : [
                                 _buildNavItem('Dashboard', provider.isDarkMode),
                                 _buildNavItem('Calendar', provider.isDarkMode),
@@ -99,7 +98,17 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                             child: CustomGradiantButton(
                               buttonName: 'Log out',
                               onPressed: () {
-                                //   log(appData.read(kKeyAccountType));
+                                logoutRxObj.logoutRx().waitingForFuture().then((
+                                  success,
+                                ) {
+                                  if (success) {
+                                    totalDataClean();
+                                     DioSingleton.instance.update('');
+                                    NavigationService.navigateToReplacement(
+                                      Routes.signinScreen,
+                                    );
+                                  }
+                                });
                               },
                             ),
                           ),
@@ -135,7 +144,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           if (title == 'Dashboard') {
             NavigationService.navigateTo(Routes.dashboardScreen);
           } else if (title == 'Calendar') {
-             NavigationService.navigateTo(Routes.calenderScreen);
+            NavigationService.navigateTo(Routes.calenderScreen);
           } else if (title == 'Venue') {
             NavigationService.navigateTo(Routes.venueScreen);
           } else if (title == 'Settings') {

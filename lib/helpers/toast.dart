@@ -43,6 +43,9 @@ final class ToastUtil {
     return Get.snackbar(
       title,
       message,
+
+    //  backgroundColor: appData.read(kKeyIsDarkMode) ? Colors.amber : Colors.red,
+
       duration: Duration(seconds: 2),
       forwardAnimationCurve: Curves.ease,
       snackPosition: SnackPosition.TOP,

@@ -1,8 +1,10 @@
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
+import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/di.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
@@ -43,11 +45,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
+      appData.write(kKeyIsFirstTime, false);
       NavigationService.navigateToReplacement(Routes.signupScreen);
     }
   }
 
   void _handleSkip() {
+    appData.write(kKeyIsFirstTime, false);
     NavigationService.navigateToReplacement(Routes.signupScreen);
   }
 

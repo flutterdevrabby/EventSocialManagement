@@ -63,15 +63,19 @@ const String kImageUrl = 'imageUrl';
 // Keys
 
 const String kKeyIsOtpVerified = 'is_otp_verified';
+const String kKeyIsDarkMode = 'isDarkMode';
+const String kKeyRole = "role";
+const String kKeyFirstName = 'f_name';
+const String kKeyLastName = 'l_name';
+const String kKeyEmail = 'email';
+const String kKeyAccessToken = 'access_token';
+const String kKeyIsLoggedIn = 'is_logged_in';
 
 
 
 
 
-
-
-
-const String kKeyfirstTime = "first";
+const String kKeyIsFirstTime = "KKeyIsFirstTime";
 const String kSelectedCategotyId = "selectedCategotyId";
 const String kKeyStatus = 'status';
 const String kEmail = 'email';
@@ -92,8 +96,8 @@ const String kKeyStringData = 'string_data';
 const String kKeyMessage = 'message';
 const String kKeyData = 'data';
 const String kKeyCode = 'code';
-const String kKeyIsLoggedIn = 'is_logged_in';
-const String kKeyAccessToken = 'access_token';
+
+
 const String kPhone = 'phone_number';
 const String kKeySelectedLocation = 'selected_location';
 const String kKeySelectedLat = 'selected_lot';
@@ -124,8 +128,7 @@ const String kKeyFrench = 'fr';
 const String kKeyGerman = 'de';
 const String kKeySpanish = 'es';
 const String kKeyRussian = 'ru';
-const String kKeyFirstName = 'first_name';
-const String kKeyLastName = 'lst_name';
+
 const String kKeyDeviceID = 'device_id';
 const String kKeyUserID = 'user_id';
 const String kKeyShopID = 'shop_id';

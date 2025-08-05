@@ -28,21 +28,20 @@ class EventScreen extends StatefulWidget {
 
 class _EventScreenState extends State<EventScreen> {
   int selectedTabIndex = 0;
-
+  final String accountType = appData.read(kKeyRole).toString();
   List<Map<String, dynamic>> get tabList {
-    final String accountType = appData.read(kKeyAccountType).toString();
     return [
       {'icon': Assets.icons.allEvents, 'text': "All Events"},
       {'icon': Assets.icons.upcommingEvent, 'text': "Upcoming Events"},
       {'icon': Assets.icons.pastEvent, 'text': "Past Events"},
-      if (accountType != '0')
+      if (accountType != 'user')
         {'icon': Assets.icons.myEvent, 'text': "My Events"},
     ];
   }
 
   @override
   Widget build(BuildContext context) {
-    final String accountType = appData.read(kKeyAccountType).toString();
+    // final String accountType = appData.read(kKeyRole).toString();
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -70,7 +69,7 @@ class _EventScreenState extends State<EventScreen> {
                 UIHelper.verticalSpace(16.h),
 
                 // Show button only when accountType is not 0
-                if (accountType != '0')
+                if (accountType != 'user')
                   CustomGradiantButton(
                     buttonName: 'Create Events',
                     onPressed: () {

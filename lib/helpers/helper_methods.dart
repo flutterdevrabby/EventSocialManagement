@@ -407,7 +407,7 @@ Future<void> initInternetChecker() async {
 Future<void> setInitValue() async {
   await appData.writeIfNull(kKeyIsLoggedIn, false);
   // await appData.writeIfNull(KKeyIsLangaugePage, true);
-  // await appData.writeIfNull(KKeyIsFirstTime, true);
+   await appData.writeIfNull(kKeyIsFirstTime, true);
   // await appData.writeIfNull(KKeyIsAdminFirstTime, true);
   // await appData.writeIfNull(kKeyLanguage, kKeyEnglish);
   // appData.writeIfNull(kKeyCountryCode, countriesCode[kKeyEnglish]);

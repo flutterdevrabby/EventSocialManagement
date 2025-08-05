@@ -1,21 +1,22 @@
 import 'dart:io';
 
-import 'package:collegepark50_app/features/auth/presentation/sign_up/sign_up_screen.dart';
+import 'package:collegepark50_app/features/authentication/presentation/sign_up/sign_up_screen.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../common_widgets/full_screen_gallery_widget.dart';
 import '../features/account_type/presentation/account_type_screen.dart';
-import '../features/auth/presentation/forget_password/forget_password_screen.dart';
-import '../features/auth/presentation/otp_screen/otp_screen.dart';
-import '../features/auth/presentation/reset_password/reset_password_screen.dart';
-import '../features/auth/presentation/sign_in/sign_in_screen.dart';
-import '../features/auth/presentation/signup_otp/presentation/signup_otp_screen.dart';
+import '../features/authentication/presentation/forget_password/forget_password_screen.dart';
+import '../features/authentication/presentation/otp_screen/presentation/otp_screen.dart';
+import '../features/authentication/presentation/reset_password/reset_password_screen.dart';
+import '../features/authentication/presentation/sign_in/sign_in_screen.dart';
+import '../features/authentication/presentation/signup_otp/presentation/signup_otp_screen.dart';
 import '../features/calender/presentation/calender_screen.dart';
 import '../features/connect_app/presentation/connect_app_screen.dart';
 import '../features/create_event/presentation/create_event_screen.dart';
 import '../features/create_event/presentation/others_screen.dart';
 import '../features/create_event/presentation/ticket_screen.dart';
 import '../features/create_event/presentation/venue_details_location_screen.dart';
+import '../features/create_post/create_post_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/event_details/presentation/event_details_screen.dart';
 import '../features/home/widgets/all_event/all_event_screen.dart';
@@ -23,12 +24,12 @@ import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/location_preference/location_preference_screen.dart';
 import '../features/manage_account/manage_account_screen.dart';
 import '../features/notification/notification_screen.dart';
-import '../features/post_page/post_page_screen.dart';
 import '../features/privacy_setting/privacy_setting_screen.dart';
 import '../features/register/presentation/register_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/venue/presentation/venue_screen.dart';
 import '../features/venue_details/presentation/venue_details_screen.dart';
+import '../loading_screen.dart';
 import '../navigation_screen.dart';
 
 final class Routes {
@@ -46,7 +47,7 @@ final class Routes {
   static const String signupOtpScreen = '/signupOtpScreen';
   static const String connectAppScreen = '/connectAppScreen';
   static const String accountTypeScreen = '/accountTypeScreen';
-  static const String postPageScreen = '/postPageScreen';
+  static const String createPostScreen = '/createPostScreen';
   static const String navigationScreen = '/navigationScreen';
   static const String allEventScreen = '/allEventScreen';
   static const String eventDetailsScreen = '/eventDetailsScreen';
@@ -67,6 +68,7 @@ final class Routes {
   static const String notificationScreen = '/notificationScreen';
   static const String registerScreen = '/registerScreen';
   static const String calenderScreen = '/calenderScreen';
+  static const String loading = '/loading';
 }
 
 final class RouteGenerator {
@@ -76,6 +78,10 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.loading:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: Loading(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => Loading());
       case Routes.registerScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
@@ -207,22 +213,15 @@ final class RouteGenerator {
                     itemCount: args["itemCount"],
                   ),
             );
-      case Routes.postPageScreen:
+      case Routes.createPostScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: PostPageScreen(
-                name: args['name'],
-                userPhoto: args['userPhoto'],
-              ),
+              widget: CreatePostScreen(bottomId: args["bottomId"]),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder:
-                  (context) => PostPageScreen(
-                    name: args['name'],
-                    userPhoto: args['userPhoto'],
-                  ),
+              builder: (context) => CreatePostScreen(bottomId: args["bottomId"]),
             );
       case Routes.eventDetailsScreen:
         final args = settings.arguments as Map;
@@ -327,16 +326,25 @@ final class RouteGenerator {
               builder: (context) => SignupOtpScreen(email: args["email"]),
             );
       case Routes.resetPasswordScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: ResetPasswordScreen(),
+              widget: ResetPasswordScreen(email: args["email"]),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => ResetPasswordScreen());
+            : CupertinoPageRoute(
+              builder: (context) => ResetPasswordScreen(email: args["email"]),
+            );
       case Routes.otpScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: OtpScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => OtpScreen());
+            ? _FadedTransitionRoute(
+              widget: OtpScreen(email: args["email"]),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => OtpScreen(email: args["email"]),
+            );
       case Routes.forgetPasswordScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
