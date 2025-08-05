@@ -49,7 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Image.asset(
                         Assets.images.logos.path,
                         width: 150.w,
-                       // height: 30.h,
+                        // height: 30.h,
                         fit: BoxFit.cover,
                       ),
 
@@ -132,14 +132,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   // Post new
                   InkWell(
                     onTap: () {
-                      var data = {
-                        "name": "Evaneo",
-                        "userPhoto": Assets.images.avatar.path,
-                        "isDarkMode": provider.isDarkMode,
-                      };
                       NavigationService.navigateToWithArgs(
-                        Routes.postPageScreen,
-                        data,
+                        Routes.createPostScreen,
+                        {"bottomId": 0},
                       );
                     },
                     child: NewPostWidget(isDarkMode: isDarkMode),

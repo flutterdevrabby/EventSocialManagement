@@ -1,4 +1,7 @@
+import 'package:collegepark50_app/features/account_type/presentation/account_type_screen.dart';
+import 'package:collegepark50_app/features/authentication/presentation/sign_up/sign_up_screen.dart';
 import 'package:collegepark50_app/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:collegepark50_app/navigation_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'constants/app_constants.dart';
@@ -41,11 +44,17 @@ class _LoadingState extends State<Loading> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const SplashScreen();
-    }
-    if (appData.read(kKeyIsLoggedIn)) {
-      return const SplashScreen();
     } else {
-      return const OnboardingScreen();
+      return appData.read(kKeyIsFirstTime)
+          ? OnboardingScreen()
+          : appData.read(kKeyIsLoggedIn) &&
+              (appData.read(kKeyRole) == "" || appData.read(kKeyRole) == null)
+          ? AccountTypeScreen()
+          : appData.read(kKeyIsLoggedIn) &&
+              (appData.read(kKeyRole).toString().isNotEmpty ||
+                  appData.read(kKeyRole) != null)
+          ? NavigationScreen()
+          : SignupScreen();
     }
   }
 }

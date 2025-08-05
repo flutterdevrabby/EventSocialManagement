@@ -8,9 +8,9 @@ import 'package:provider/provider.dart';
 
 import 'common_widgets/gradiant_text_widget.dart';
 import 'features/chat/presentation/chat_screen.dart';
+import 'features/create_post/create_post_screen.dart';
 import 'features/event/presentation/event_screen.dart';
 import 'features/home/presentation/home_screen.dart';
-import 'features/post_page/post_page_screen.dart';
 import 'features/profile/presentation/profile_screen.dart';
 import 'gen/colors.gen.dart';
 import 'helpers/ui_helpers.dart';
@@ -23,15 +23,18 @@ class NavigationScreen extends StatefulWidget {
 }
 
 class _NavigationScreenState extends State<NavigationScreen> {
+
+  int _index = 0;
+
   final List<Widget> _screenList = [
     HomeScreen(),
     EventScreen(),
-    PostPageScreen(name: 'Evaneo', userPhoto: Assets.images.avatar.path),
+    CreatePostScreen(bottomId: 2,),
     ChatScreen(),
     ProfileScreen(),
   ];
 
-  int _index = 0;
+  
 
   @override
   Widget build(BuildContext context) {

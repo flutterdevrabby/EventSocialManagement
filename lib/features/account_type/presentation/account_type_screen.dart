@@ -1,7 +1,6 @@
-import 'dart:developer';
-
 import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/helpers/di.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -13,6 +12,7 @@ import '../../../gen/assets.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../../networks/api_acess.dart';
 import '../../../provider/account_type_provider.dart';
 import '../../../provider/theme_provider.dart';
 import '../widgets/account_type_tile_widget.dart';
@@ -31,30 +31,35 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
       'title': 'Regular User',
       'description':
           'Discover events, follow your favorite artists, and get tailored recommendations just for you.',
+      'role': 'user',
     },
     {
       'icon': Assets.icons.profile,
       'title': 'Dj',
       'description':
           'Show off your mixes, attract bookings, and grow a loyal fanbase.',
+      'role': 'dj',
     },
     {
       'icon': Assets.icons.profile,
       'title': 'Promoter',
       'description':
           'Create and manage events, sell tickets, and engage with attendees',
+      'role': 'promoter',
     },
     {
       'icon': Assets.icons.profile,
       'title': 'Artist',
       'description':
           'Promote your sound, collaborate with venues, and expand your audience.',
+      'role': 'artist',
     },
     {
       'icon': Assets.icons.profile,
       'title': 'Venue',
       'description':
           'Showcase your venue, spotlight events, and collaborate with top artists.',
+      'role': 'venue',
     },
   ];
 
@@ -65,7 +70,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
         bool isDarkMode = provider.isDarkMode;
         return Scaffold(
           appBar: CustomAppBar(
-          isDarkMode: provider.isDarkMode,
+            isDarkMode: provider.isDarkMode,
             actions: [],
             titleText: 'Create Your Account',
             centerTitle: false,
@@ -82,12 +87,13 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                     Text(
                       'Choose your account type.',
                       style: TextFontStyle.textStyle11c94969Poppins400.copyWith(
-                        color:isDarkMode ? Colors.white :   const Color(0xFF454F5B),
+                        color:
+                            isDarkMode ? Colors.white : const Color(0xFF454F5B),
                         fontSize: 14.sp,
                       ),
                     ),
                     UIHelper.verticalSpace(20.h),
-        
+
                     /// List
                     ListView.builder(
                       padding: EdgeInsets.zero,
@@ -98,7 +104,8 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                         final data = dataList[index];
                         return Padding(
                           padding: EdgeInsets.symmetric(vertical: 10.h),
-                          child: AccountTypeTileWidget(isDarkMode: isDarkMode,
+                          child: AccountTypeTileWidget(
+                            isDarkMode: isDarkMode,
                             description: data['description'],
                             icon: data['icon'],
                             title: data['title'],
@@ -114,7 +121,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                         );
                       },
                     ),
-        
+
                     /// Error box
                     if (provider.showError)
                       Padding(
@@ -139,9 +146,9 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                           ),
                         ),
                       ),
-        
+
                     UIHelper.verticalSpace(20.h),
-        
+
                     /// Buttons
                     CustomGradiantButton(
                       buttonName: 'Continue',
@@ -149,9 +156,20 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                         if (provider.selectedIndex == -1) {
                           provider.showErrorMessage();
                         } else {
-                          appData.write(kKeyAccountType, provider.selectedIndex.toString());
-                          log(provider.selectedIndex.toString());
-                           NavigationService.navigateTo(Routes.connectAppScreen);
+                          appData.write(
+                            kKeyRole,
+                            dataList[provider.selectedIndex]['role'],
+                          );
+                          accountTypeRxObj
+                              .accountTypeRx(role: appData.read(kKeyRole))
+                              .waitingForFuture()
+                              .then((success) {
+                                if (success) {
+                                  NavigationService.navigateTo(
+                                    Routes.connectAppScreen,
+                                  );
+                                }
+                              });
                         }
                       },
                     ),
@@ -162,7 +180,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
             ),
           ),
         );
-      }
+      },
     );
   }
 }

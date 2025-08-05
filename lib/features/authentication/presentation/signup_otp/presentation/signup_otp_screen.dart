@@ -159,7 +159,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                               showModalBottomSheet(
                                 // ignore: use_build_context_synchronously
                                 context: context,
-                                isDismissible: true,
+                                isDismissible: false,
 
                                 isScrollControlled: true,
                                 backgroundColor:
@@ -211,7 +211,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                                         ),
                                         UIHelper.verticalSpace(10.h),
                                         Text(
-                                          'Your account has been successfully verified. You’ll be redirected to your account in just a moment.',
+                                          "Your account has been successfully verified. You'll be redirected to your account in just a moment.",
                                           textAlign: TextAlign.center,
                                           style: TextFontStyle
                                               .textStyle11c94969Poppins400
@@ -253,7 +253,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: 'Not receive a code?',
+                          text: "Didn't receive a code? ",
                           style: TextFontStyle.textStyle10cFAFAFDPoppins500
                               .copyWith(
                                 fontSize: 14.sp,
@@ -265,7 +265,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                         ),
 
                         TextSpan(
-                          text: ' Resend OTP',
+                          text: 'Resend OTP',
                           style: TextFontStyle.textStyle10cFAFAFDPoppins500
                               .copyWith(
                                 fontSize: 14.sp,
@@ -279,9 +279,7 @@ class _SignupOtpScreenState extends State<SignupOtpScreen> {
                           recognizer:
                               TapGestureRecognizer()
                                 ..onTap = () {
-                                  /* NavigationService.navigateTo(
-                                        Routes.signupScreen,
-                                      );  */
+                                 
                                 },
                         ),
                       ],

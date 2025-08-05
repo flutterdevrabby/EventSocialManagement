@@ -387,11 +387,6 @@ class _SignupScreenState extends State<SignupScreen> {
                                   Routes.signupOtpScreen,
                                   {"email": _emailController.text.toString()},
                                 );
-                                /* _firstNameController.clear();
-                                _lastNameController.clear();
-                                _emailController.clear();
-                                _passwordController.clear();
-                                _confirmController.clear(); */
                               }
                             });
                       }

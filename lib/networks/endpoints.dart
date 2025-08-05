@@ -31,6 +31,8 @@ final class Endpoints {
   static String forgetPasswordOtp() => "/verify-otp";
   static String forgetPasswordResendOtp() => "/resend-otp";
   static String resetPassword() => "/reset-password";
+  static String logout() => "/logout";
+  static String updateRole() => "/update-role";
  
 
 }

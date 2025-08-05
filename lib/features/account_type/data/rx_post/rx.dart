@@ -6,27 +6,21 @@ import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../../../../../../helpers/toast.dart';
-import '../../../../../../networks/dio/dio.dart';
 import '../../../../../../networks/rx_base.dart';
-import '../model/signin_response_model.dart';
+import '../model/account_type_response_model.dart';
 import 'api.dart';
 
-final class SignInRx extends RxResponseInt<SignInResponseModel> {
-  final api = SignInApi.instance;
+final class AccountTypeRx extends RxResponseInt<AccountTypeResponseModel> {
+  final api = AccountTypeApi.instance;
 
-  SignInRx({required super.empty, required super.dataFetcher});
+  AccountTypeRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<SignInResponseModel> get signInRxStream => dataFetcher.stream;
+  ValueStream<AccountTypeResponseModel> get accountTypeRxStream =>
+      dataFetcher.stream;
 
-  Future<bool> signInRx({
-    required String email,
-    required String password,
-  }) async {
+  Future<bool> accountTypeRx({required String role}) async {
     try {
-      SignInResponseModel data = await api.signInApi(
-        email: email,
-        password: password,
-      );
+      AccountTypeResponseModel data = await api.accountTypeApi(role: role);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
@@ -35,10 +29,8 @@ final class SignInRx extends RxResponseInt<SignInResponseModel> {
   }
 
   @override
-  handleSuccessWithReturn(SignInResponseModel data) {
-    appData.write(kKeyAccessToken, data.data!.token);
-    appData.write(kKeyIsLoggedIn, true);
-    DioSingleton.instance.update(kKeyAccessToken);
+  handleSuccessWithReturn(AccountTypeResponseModel data) {
+    appData.write(kKeyRole, data.data?.role ?? '');
     dataFetcher.sink.add(data);
     return true;
   }

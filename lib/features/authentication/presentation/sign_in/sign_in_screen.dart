@@ -1,5 +1,7 @@
 import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
+import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/validator.dart';
+import 'package:collegepark50_app/helpers/di.dart';
 import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:collegepark50_app/provider/login_provider.dart';
@@ -171,9 +173,18 @@ class _SigninScreenState extends State<SigninScreen> {
                             .waitingForFuture()
                             .then((success) {
                               if (success) {
-                                NavigationService.navigateToReplacement(
-                                  Routes.navigationScreen,
-                                );
+                                // Check role
+                                // Based on role go to each route
+                                if (appData.read(kKeyRole) == null ||
+                                    appData.read(kKeyRole) == '') {
+                                  NavigationService.navigateToUntilReplacement(
+                                    Routes.accountTypeScreen,
+                                  );
+                                } else {
+                                  NavigationService.navigateToUntilReplacement(
+                                    Routes.navigationScreen,
+                                  );
+                                }
                               }
                             });
                       }

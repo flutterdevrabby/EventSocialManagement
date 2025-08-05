@@ -1,6 +1,6 @@
 import 'package:auto_animated/auto_animated.dart';
-import 'package:collegepark50_app/features/auth/presentation/sign_in/sign_in_screen.dart';
 import 'package:collegepark50_app/helpers/app_theme.dart';
+import 'package:collegepark50_app/loading_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -75,16 +75,7 @@ class UtillScreenMobile extends StatelessWidget {
           },
           child: GetMaterialApp(
             theme: theme.isDarkMode ? dark : light,
-            /* ThemeData(
-              unselectedWidgetColor: Colors.white,
-              primarySwatch: CustomTheme.kToDark,
-              useMaterial3: false,
-              scaffoldBackgroundColor: AppColors.scaffoldBackgroundColor,
-              appBarTheme: const AppBarTheme(
-                color: AppColors.scaffoldBackgroundColor,
-                elevation: 0,
-              ),
-            ), */
+           
             debugShowCheckedModeBanner: false,
             builder: (context, widget) {
               return MediaQuery(data: MediaQuery.of(context), child: widget!);
@@ -93,7 +84,7 @@ class UtillScreenMobile extends StatelessWidget {
 
             onGenerateRoute: RouteGenerator.generateRoute,
 
-            home: SigninScreen(),
+            home: Loading(),
           ),
         );
       },
