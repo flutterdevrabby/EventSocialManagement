@@ -16,7 +16,8 @@ import '../features/authentication/presentation/sign_up/data/model/signup_respon
 import '../features/authentication/presentation/sign_up/data/rx_post/rx.dart';
 import '../features/authentication/presentation/signup_otp/data/model/signup_otp_response_model.dart';
 import '../features/authentication/presentation/signup_otp/data/rx_post/rx.dart';
-import '../features/home/data/rx_post/rx.dart';
+import '../features/home/data/model/logout_response_model.dart';
+import '../features/home/data/rx_post_logout/rx.dart';
 
 SignupRx signupRxObj = SignupRx(
   empty: SignupResponseModel(),
@@ -47,8 +48,8 @@ ForgetPasswordOtpResendRx forgetPasswordOtpResendRxObj = ForgetPasswordOtpResend
   dataFetcher: BehaviorSubject<ForgetPasswordResendResponseModel>(),
 );
 LogoutRx logoutRxObj = LogoutRx(
-  empty: {},
-  dataFetcher: BehaviorSubject<Map>(),
+  empty: LogoutResponseModel(),
+  dataFetcher: BehaviorSubject<LogoutResponseModel>(),
 );
 AccountTypeRx accountTypeRxObj = AccountTypeRx(
   empty: AccountTypeResponseModel(),

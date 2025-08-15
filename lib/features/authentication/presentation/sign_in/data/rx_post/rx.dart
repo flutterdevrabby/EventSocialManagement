@@ -47,7 +47,7 @@ final class SignInRx extends RxResponseInt<SignInResponseModel> {
     appData.write(kKeyAccessToken, data.data!.token);
     appData.write(kKeyIsLoggedIn, true);
 
-    DioSingleton.instance.update(kKeyAccessToken);
+    DioSingleton.instance.update(appData.read(kKeyAccessToken));
     dataFetcher.sink.add(data);
     return true;
   }
@@ -84,41 +84,10 @@ final class SignInRx extends RxResponseInt<SignInResponseModel> {
           );
           break;
       }
-
       log(error.toString());
       dataFetcher.sink.addError(error);
       return false;
     }
-
-    // Optional: Handle non-Dio errors (if needed)
-    ToastUtil.showShortToast(
-      title: 'Error',
-      message: 'An unexpected error occurred.',
-    );
-    log('Non-Dio Error: $error');
     return false;
   }
-
-  /* 
-  @override
-  handleErrorWithReturn(dynamic error) {
-    if (error is DioException) {
-      if (error.response!.statusCode == 400) {
-        ToastUtil.showShortToast(
-          title: 'Warning',
-          message: error.response!.data["message"],
-        );
-      } else {
-        if (error.response!.statusCode == 401) {
-          ToastUtil.showShortToast(
-            title: 'UnAuthorised',
-            message: error.response!.data["message"],
-          );
-        }
-      }
-      log(error.toString());
-      dataFetcher.sink.addError(error);
-      return false;
-    }
-  } */
 }

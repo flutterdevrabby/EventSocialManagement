@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../constants/app_constants.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/di.dart';
 import '../../../provider/home_feed_provider.dart';
 import '../../../provider/theme_provider.dart';
 import '../widgets/followers_tab_widget.dart';
@@ -66,8 +68,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 ProfileCardWidget(
                   profileAvatar: Assets.images.avatar.path,
-                  name: 'Evaneo',
-                  email: 'info@evaneo.com',
+                  //   name: 'Evaneo',
+                  name:
+                      "${appData.read(kKeyFirstName)} ${appData.read(kKeyLastName)}",
+
+                  //  email: 'info@evaneo.com',
+                  email: "${appData.read(kKeyEmail)}",
                   location: 'United Kingdom',
                 ),
                 UIHelper.verticalSpace(24.h),

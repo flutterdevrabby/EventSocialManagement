@@ -37,7 +37,7 @@ final class SignupOtpRx extends RxResponseInt<SignupOtpResponseModel> {
     appData.write(kKeyIsOtpVerified, data.data?.isOtpVerified);
     appData.write(kKeyAccessToken, data.data!.token);
     appData.write(kKeyIsLoggedIn, true);
-    DioSingleton.instance.update(kKeyAccessToken);
+    DioSingleton.instance.update(appData.read(kKeyAccessToken));
     dataFetcher.sink.add(data);
     return true;
   }
