@@ -35,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         physics: BouncingScrollPhysics(),
-        child: SafeArea(
+        child: SafeArea( 
           child: Consumer<ThemeProvider>(
             builder: (context, provider, child) {
               bool isDarkMode = provider.isDarkMode;

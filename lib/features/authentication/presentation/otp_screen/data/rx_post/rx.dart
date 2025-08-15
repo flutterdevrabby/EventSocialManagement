@@ -39,7 +39,7 @@ final class ForgetPasswordOtpRx
   @override
   handleSuccessWithReturn(ForgetPasswordOtpResponseModel data) {
     appData.write(kKeyAccessToken, data.token!);
-    DioSingleton.instance.update(kKeyAccessToken);
+    DioSingleton.instance.update(appData.read(kKeyAccessToken));
     dataFetcher.sink.add(data);
     return true;
   }

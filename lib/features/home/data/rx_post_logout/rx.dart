@@ -4,18 +4,20 @@ import 'package:collegepark50_app/helpers/di.dart';
 import 'package:dio/dio.dart';
 import 'package:rxdart/streams.dart';
 import '../../../../helpers/toast.dart';
+import '../../../../networks/dio/dio.dart';
 import '../../../../networks/rx_base.dart';
+import '../model/logout_response_model.dart';
 import 'api.dart';
 
-final class LogoutRx extends RxResponseInt<Map> {
+final class LogoutRx extends RxResponseInt<LogoutResponseModel> {
   final api = LogoutApi.instance;
 
   LogoutRx({required super.empty, required super.dataFetcher});
-  ValueStream<Map> get postLogoutStream => dataFetcher.stream;
+  ValueStream<LogoutResponseModel> get logoutRxStream => dataFetcher.stream;
 
   Future<bool> logoutRx() async {
     try {
-      var data = await api.logoutApi();
+      LogoutResponseModel data = await api.logoutApi();
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
@@ -24,8 +26,9 @@ final class LogoutRx extends RxResponseInt<Map> {
   }
 
   @override
-  handleSuccessWithReturn(data) async {
+  handleSuccessWithReturn(LogoutResponseModel data) async {
     appData.write(kKeyIsLoggedIn, false);
+    DioSingleton.instance.update('');
     dataFetcher.sink.add(data);
     return true;
   }

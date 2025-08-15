@@ -155,7 +155,6 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                     setState(() {
                       hashtags = extractHashtags(text);
 
-                     
                       log(hashtags.length);
                     });
                   },
@@ -167,7 +166,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 CustomGradiantButton(
                   buttonName: "Post",
                   onPressed: () {
-                     hashtags.map((e) => Text(e)).toList();
+                    hashtags.map((e) => Text(e)).toList();
                     //  NavigationService.goBack;
                   },
                 ),
