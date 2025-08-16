@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
 import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
@@ -11,6 +9,7 @@ import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:photo_manager/photo_manager.dart';
 import 'package:provider/provider.dart';
 
 import '../../common_widgets/custom_cached_network_image.dart';
@@ -18,8 +17,9 @@ import '../../provider/theme_provider.dart';
 
 class CreatePostScreen extends StatefulWidget {
   final int bottomId;
+  final bool isTitle;
 
-  const CreatePostScreen({super.key, required this.bottomId});
+  const CreatePostScreen({super.key, required this.bottomId, required this.isTitle});
 
   @override
   State<CreatePostScreen> createState() => _CreatePostScreenState();
@@ -38,6 +38,9 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
         .toList();
   }
 
+  List<AssetEntity> _selectedImages = []; // store selected images
+  List<AssetEntity> _allImages = []; // all gallery images
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
@@ -53,7 +56,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       ? const Color(0xFFFFFFFF)
                       : const Color(0xFF161C24),
             ),
-            titleText: 'Create Post',
+            titleText: widget.isTitle ? 'Edit Post'  : 'Create Post',
           ),
 
           body: Container(
@@ -124,14 +127,19 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       mainAxisSize: MainAxisSize.min,
                       spacing: 10.w,
                       children: [
+                        // Camera Icon
                         InkWell(
-                          onTap: () {},
+                          onTap: () async {
+                            await loadGalleryImages();
+                          },
                           child: SvgPicture.asset(
                             Assets.icons.cameraIcon,
                             width: 20.w,
                             height: 20.h,
                           ),
                         ),
+
+                        // Video Icon
                         InkWell(
                           onTap: () {},
                           child: SvgPicture.asset(
@@ -155,7 +163,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                     setState(() {
                       hashtags = extractHashtags(text);
 
-                      log(hashtags.length);
+                      //   log(hashtags.length);
                     });
                   },
                   border: OutlineInputBorder(borderSide: BorderSide.none),
@@ -176,5 +184,55 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
         );
       },
     );
+  }
+
+  Future<void> loadGalleryImages() async {
+    final PermissionState ps = await PhotoManager.requestPermissionExtend();
+
+    if (!ps.isAuth) {
+      // Permission denied → show alert
+      showDialog(
+        context: context,
+        builder:
+            (_) => AlertDialog(
+              title: Text("Permission Required"),
+              content: Text(
+                "This app needs access to your photos. Please grant permission from settings.",
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text("Cancel"),
+                ),
+                TextButton(
+                  onPressed: () {
+                    PhotoManager.openSetting(); // Open app settings
+                    Navigator.pop(context);
+                  },
+                  child: Text("Open Settings"),
+                ),
+              ],
+            ),
+      );
+      return; // Stop further execution
+    }
+
+    // Permission granted → continue loading images
+    List<AssetPathEntity> albums = await PhotoManager.getAssetPathList(
+      type: RequestType.image,
+      onlyAll: true,
+    );
+
+    if (albums.isNotEmpty) {
+      List<AssetEntity> images = await albums[0].getAssetListPaged(
+        page: 0,
+        size: 1000,
+      );
+      setState(() {
+        _allImages = images;
+      });
+    }
   }
 }

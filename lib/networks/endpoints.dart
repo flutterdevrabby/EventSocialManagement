@@ -33,6 +33,12 @@ final class Endpoints {
   static String resetPassword() => "/reset-password";
   static String logout() => "/logout";
   static String updateRole() => "/update-role";
+
+
+  // Profile BottomBar  api
+
+  static String authUserPost() => "/post/index";
+
  
 
 }

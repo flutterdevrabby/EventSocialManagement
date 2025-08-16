@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:photo_manager/photo_manager.dart';
 import 'package:provider/provider.dart';
 
 import 'helpers/all_routes.dart';
@@ -25,6 +26,10 @@ void main() async {
   // initiInternetChecker();
 
   DioSingleton.instance.create();
+
+  // Clear cached image/video files when user logs out.
+  // This frees up memory/storage used by PhotoManager cache.
+  await PhotoManager.clearFileCache();
 
   runApp(const MyApp());
 }
@@ -75,7 +80,7 @@ class UtillScreenMobile extends StatelessWidget {
           },
           child: GetMaterialApp(
             theme: theme.isDarkMode ? dark : light,
-           
+
             debugShowCheckedModeBanner: false,
             builder: (context, widget) {
               return MediaQuery(data: MediaQuery.of(context), child: widget!);
@@ -84,7 +89,7 @@ class UtillScreenMobile extends StatelessWidget {
 
             onGenerateRoute: RouteGenerator.generateRoute,
 
-            home: Loading(),
+            home: Loading()
           ),
         );
       },

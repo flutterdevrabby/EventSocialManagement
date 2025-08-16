@@ -1,3 +1,4 @@
+import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
@@ -11,18 +12,19 @@ import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../provider/theme_provider.dart';
+import '../../../common_widgets/custom_read_more_widget.dart';
+import 'custom_pop_up_widget.dart';
 
 class PostTabWidget extends StatefulWidget {
   final String userPhoto;
   final String userName;
   final String time;
-  final String caption;
+  final String content;
   final List<String> tagList;
   final List<String> imageList;
-  final String totalLike;
-  final String totalComments;
-  final String totalShare;
-
+  final int totalLike;
+  final int totalComments;
+  final int totalShare;
   final int index;
   final VoidCallback onTapLike;
   final bool isLike;
@@ -32,7 +34,7 @@ class PostTabWidget extends StatefulWidget {
     required this.userPhoto,
     required this.userName,
     required this.time,
-    required this.caption,
+    required this.content,
     required this.tagList,
     required this.imageList,
     required this.totalLike,
@@ -86,8 +88,8 @@ class _PostTabWidgetState extends State<PostTabWidget> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(99.r),
-                    child: Image.asset(
-                      widget.userPhoto,
+                    child: CustomCachedNetworkImage(
+                      imageUrl: widget.userPhoto,
                       width: 40.w,
                       height: 40.h,
                       fit: BoxFit.cover,
@@ -124,22 +126,31 @@ class _PostTabWidgetState extends State<PostTabWidget> {
                       ],
                     ),
                   ),
+
+                  CustomPopUpWidget(
+                    isDarkMode: provider.isDarkMode,
+                    items: ["Edit", "Delete"],
+                    onSelected: (value) {
+                      if (value == "Edit") {
+                        NavigationService.navigateToWithArgs(
+                          Routes.createPostScreen,
+                          {"bottomId": 0, "isTitle": true},
+                        );
+                      } else {
+
+                      
+                      }
+                    },
+                  ),
                 ],
               ),
 
               UIHelper.verticalSpace(12.h),
 
-              // Caption
-              Text(
-                widget.caption,
-                style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
-                  color:
-                      provider.isDarkMode
-                          ? Color(0xFFA7B0B9)
-                          : Color(0xFF919EAB),
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w400,
-                ),
+              // Content
+              ReadMoreTextWidget(
+                isDarkMode: provider.isDarkMode,
+                text: widget.content,
               ),
 
               UIHelper.verticalSpace(8.h),
@@ -169,8 +180,8 @@ class _PostTabWidgetState extends State<PostTabWidget> {
               if (totalImages == 1)
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
-                  child: Image.asset(
-                    widget.imageList[0],
+                  child: CustomCachedNetworkImage(
+                    imageUrl: widget.imageList[0],
                     width: double.infinity,
                     height: 180.h,
                     fit: BoxFit.cover,
@@ -214,8 +225,8 @@ class _PostTabWidgetState extends State<PostTabWidget> {
                                   data,
                                 );
                               },
-                              child: Image.asset(
-                                widget.imageList[index],
+                              child: CustomCachedNetworkImage(
+                                imageUrl: widget.imageList[index],
                                 width: double.infinity,
                                 fit: BoxFit.cover,
                               ),

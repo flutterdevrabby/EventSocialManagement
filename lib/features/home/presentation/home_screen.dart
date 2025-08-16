@@ -35,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         physics: BouncingScrollPhysics(),
-        child: SafeArea( 
+        child: SafeArea(
           child: Consumer<ThemeProvider>(
             builder: (context, provider, child) {
               bool isDarkMode = provider.isDarkMode;
@@ -134,7 +134,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: () {
                       NavigationService.navigateToWithArgs(
                         Routes.createPostScreen,
-                        {"bottomId": 0},
+                        {
+                          
+                          "bottomId": 0,
+                          "isTitle": false,
+                        
+                        },
                       );
                     },
                     child: NewPostWidget(isDarkMode: isDarkMode),

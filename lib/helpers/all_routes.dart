@@ -217,11 +217,18 @@ final class RouteGenerator {
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: CreatePostScreen(bottomId: args["bottomId"]),
+              widget: CreatePostScreen(
+                isTitle: args["isTitle"],
+                bottomId: args["bottomId"],
+              ),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) => CreatePostScreen(bottomId: args["bottomId"]),
+              builder:
+                  (context) => CreatePostScreen(
+                    isTitle: args["isTitle"],
+                    bottomId: args["bottomId"],
+                  ),
             );
       case Routes.eventDetailsScreen:
         final args = settings.arguments as Map;

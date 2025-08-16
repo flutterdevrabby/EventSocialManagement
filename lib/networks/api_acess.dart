@@ -18,6 +18,8 @@ import '../features/authentication/presentation/signup_otp/data/model/signup_otp
 import '../features/authentication/presentation/signup_otp/data/rx_post/rx.dart';
 import '../features/home/data/model/logout_response_model.dart';
 import '../features/home/data/rx_post_logout/rx.dart';
+import '../features/profile/data/model/all_post_auth_user_response_model.dart';
+import '../features/profile/data/rx_auth_user_post/rx.dart';
 
 SignupRx signupRxObj = SignupRx(
   empty: SignupResponseModel(),
@@ -54,4 +56,10 @@ LogoutRx logoutRxObj = LogoutRx(
 AccountTypeRx accountTypeRxObj = AccountTypeRx(
   empty: AccountTypeResponseModel(),
   dataFetcher: BehaviorSubject<AccountTypeResponseModel>(),
+);
+
+/// Profile BottomBar Post Auth User
+AuthUserPostRx authUserPostRxObj = AuthUserPostRx(
+  empty: AllPostAuthUserResponseModel(),
+  dataFetcher: BehaviorSubject<AllPostAuthUserResponseModel>(),
 );

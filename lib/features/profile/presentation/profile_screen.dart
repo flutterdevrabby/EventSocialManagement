@@ -1,5 +1,6 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
+import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,8 +11,10 @@ import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/di.dart';
+import '../../../networks/api_acess.dart';
 import '../../../provider/home_feed_provider.dart';
 import '../../../provider/theme_provider.dart';
+import '../data/model/all_post_auth_user_response_model.dart';
 import '../widgets/followers_tab_widget.dart';
 import '../widgets/following_tab_widget.dart';
 import '../widgets/friends_tab_widget.dart';
@@ -46,6 +49,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   @override
+  void initState() {
+    authUserPostRxObj.authUserPostRx();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
@@ -71,7 +80,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   //   name: 'Evaneo',
                   name:
                       "${appData.read(kKeyFirstName)} ${appData.read(kKeyLastName)}",
-
                   //  email: 'info@evaneo.com',
                   email: "${appData.read(kKeyEmail)}",
                   location: 'United Kingdom',
@@ -120,44 +128,68 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 // Tab content
                 if (selectedTabIndex == 0)
                   Consumer<HomeFeedProvider>(
-                    builder: (context, provider, child) {
-                      return ListView.builder(
-                        itemCount: 10,
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        itemBuilder: (_, index) {
-                          return Padding(
-                            padding: EdgeInsets.symmetric(vertical: 10.h),
-                            child: PostTabWidget(
-                              userPhoto: Assets.images.avatar.path,
-                              userName: 'Dj Smith',
-                              time: '12 min ago',
-                              caption:
-                                  "This was one of the most epic journeys I've ever taken to attend a program",
-                              tagList: [
-                                '#enjoymoment',
-                                ' #party',
-                                ' #moment',
-                                '#nightout',
-                                '#enjoymoment',
-                                ' #party',
-                                ' #moment',
-                                '#nightout',
-                              ],
-                              imageList: [
-                                Assets.images.feed1.path,
-                                Assets.images.feed2.path,
-                                Assets.images.feed2.path,
-                                Assets.images.feed1.path,
-                              ],
-                              totalLike: '899',
-                              totalComments: '25',
-                              totalShare: '26',
-                              isLike: provider.likeList.contains(index),
-                              onTapLike: () => provider.toggleLikeUpdate(index),
-                              index: index,
-                            ),
-                          );
+                    builder: (context, fProvider, child) {
+                      return StreamBuilder<AllPostAuthUserResponseModel>(
+                        stream: authUserPostRxObj.authUserPostRxStream,
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return SizedBox(
+                              height: 0.3.sh,
+                              child: WaitingWidget(),
+                            );
+                          } else if (!snapshot.hasData ||
+                              snapshot.data!.data!.posts!.isEmpty) {
+                            return SizedBox(
+                              height: 0.3.sh,
+                              child: Center(
+                                child: Text(
+                                  "You haven't any post",
+                                  style: TextFontStyle
+                                      .textStyle16c212B36Poppinsw600
+                                      .copyWith(
+                                        color:
+                                            provider.isDarkMode
+                                                ? Color(0xFFA7B0B9)
+                                                : Color(0xFF919EAB),
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                ),
+                              ),
+                            );
+                          } else if (snapshot.hasData) {
+                            AllPostAuthUserResponseModel? postModel =
+                                snapshot.data;
+                            return ListView.builder(
+                              itemCount: postModel?.data?.posts?.length,
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              itemBuilder: (_, index) {
+                                final post = postModel?.data?.posts?[index];
+                                return Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 10.h),
+                                  child: PostTabWidget(
+                                    userPhoto: post?.user?.avatar ?? '',
+                                    userName: post?.user?.name ?? '',
+                                    time: post?.createdAt ?? '',
+                                    content: post?.content ?? '',
+                                    tagList: post?.hashtags ?? [],
+                                    imageList: post?.media ?? [],
+                                    totalLike: post?.likeCount ?? 0,
+                                    totalComments: post?.commentCount ?? 0,
+                                    totalShare: post?.shareCount ?? 0,
+                                    isLike: fProvider.likeList.contains(index),
+                                    onTapLike:
+                                        () => fProvider.toggleLikeUpdate(index),
+                                    index: index,
+                                  ),
+                                );
+                              },
+                            );
+                          } else {
+                            return SizedBox.shrink();
+                          }
                         },
                       );
                     },
