@@ -10,7 +10,7 @@ extension Loader on Future {
   Future<dynamic> waitingForFuture() async {
     showDialog(
       context: NavigationService.context,
-      barrierColor: AppColors.cF4F4F4,
+   //   barrierColor: AppColors.cF4F4F4,
       builder: (context) => loadingIndicatorCircle(),
     );
 

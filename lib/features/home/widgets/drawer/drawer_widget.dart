@@ -10,6 +10,7 @@ import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:collegepark50_app/provider/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:photo_manager/photo_manager.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../gen/assets.gen.dart';
@@ -59,8 +60,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                                 // height: 30.h,
                                 fit: BoxFit.cover,
                               ),
-
-                              
                             ),
                           ),
 
@@ -97,18 +96,21 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                             ),
                             child: CustomGradiantButton(
                               buttonName: 'Log out',
-                              onPressed: () {
+                              onPressed: () async {
                                 logoutRxObj.logoutRx().waitingForFuture().then((
                                   success,
                                 ) {
                                   if (success) {
                                     totalDataClean();
-                                     DioSingleton.instance.update('');
+                                    DioSingleton.instance.update('');
                                     NavigationService.navigateToReplacement(
                                       Routes.signinScreen,
                                     );
                                   }
                                 });
+                                // Clear cached image/video files when user logs out.
+                                // This frees up memory/storage used by PhotoManager cache.
+                                await PhotoManager.clearFileCache();
                               },
                             ),
                           ),

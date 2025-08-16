@@ -84,24 +84,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         : AppColors.cFFFFFF,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
               ),
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _buildTitle(currentPage, isDarkMode),
-                  UIHelper.verticalSpace(16.h), 
+                  UIHelper.verticalSpace(16.h),
                   _buildDescription(currentPage, isDarkMode),
-                  UIHelper.verticalSpace(48.h),
+                  UIHelper.verticalSpace(30.h),
 
-                  // ✅ Smooth Page Indicator with Gradient Dot
+                  // Smooth Page Indicator with Gradient Dot
                   ShaderMask(
                     shaderCallback: (Rect bounds) {
                       return const LinearGradient(
-                        colors: [
-                          Color(0xFF38B7FF), // blue
-                          Color(0xFFCD6AD2), // purple
-                          Color(0xFFF54550), // red
-                        ],
+                        colors: [Color(0xFFFFC233), Color(0xFF52C7DB)],
                         begin: Alignment.centerLeft,
                         end: Alignment.centerRight,
                         tileMode: TileMode.clamp,
@@ -116,17 +112,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         radius: 8.r,
                         dotWidth: 8.w,
                         dotHeight: 8.h,
-                        dotColor: Colors.grey, // green inactive dot
-                        activeDotColor:
-                            Colors
-                                .white, // active dot - gradient via ShaderMask
+                        dotColor: Colors.grey,
+                        activeDotColor: Colors.white,
                       ),
                     ),
                   ),
-
-                  UIHelper.verticalSpace(28.h),
+                  UIHelper.verticalSpace(30.h),
                   _buildButtons(),
-                    UIHelper.verticalSpace(30.h),
                 ],
               ),
             ),
@@ -148,7 +140,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   'Welcome to ',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                     fontSize: 24.sp,
-                    color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
+                    color: isDarkMode ? AppColors.cFFFFFF : AppColors.c0C0C26,
                   ),
                 ),
                 GradiantTextWidget(
@@ -164,7 +156,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               "Let's Get Started!",
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                 fontSize: 24.sp,
-                color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
+                color: isDarkMode ? AppColors.cFFFFFF : AppColors.c0C0C26,
               ),
             ),
           ],
@@ -176,7 +168,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               'Discover and Add',
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                 fontSize: 24.sp,
-                color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
+                color: isDarkMode ? AppColors.cFFFFFF : AppColors.c0C0C26,
               ),
             ),
             UIHelper.verticalSpace(4.h),
@@ -187,7 +179,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   'New ',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
                     fontSize: 24.sp,
-                    color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
+                    color: isDarkMode ? AppColors.cFFFFFF : AppColors.c0C0C26,
                   ),
                 ),
                 GradiantTextWidget(
@@ -210,7 +202,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Text(
                   'Your ',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                    fontSize: 24.sp,  color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
+                    fontSize: 24.sp,
+                    color: isDarkMode ? AppColors.cFFFFFF : AppColors.c0C0C26,
                   ),
                 ),
                 GradiantTextWidget(
@@ -222,7 +215,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Text(
                   'is',
                   style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                    fontSize: 24.sp,  color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
+                    fontSize: 24.sp,
+                    color: isDarkMode ? AppColors.cFFFFFF : AppColors.c0C0C26,
                   ),
                 ),
               ],
@@ -231,7 +225,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Text(
               'One Tap Away',
               style: TextFontStyle.textStyle22c0C0C26Poppins700.copyWith(
-                fontSize: 24.sp,  color: isDarkMode ? AppColors.cFFFFFF  : AppColors.c0C0C26,
+                fontSize: 24.sp,
+                color: isDarkMode ? AppColors.cFFFFFF : AppColors.c0C0C26,
               ),
             ),
           ],
@@ -246,7 +241,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _descriptions[page],
       textAlign: TextAlign.center,
       style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
-        color: isDarkMode ? Color(0xFFA7B0B9) :   const Color(0xFF637381),
+        color: isDarkMode ? Color(0xFFA7B0B9) : const Color(0xFF637381),
         fontSize: 16.sp,
       ),
     );

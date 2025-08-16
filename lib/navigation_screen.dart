@@ -23,18 +23,15 @@ class NavigationScreen extends StatefulWidget {
 }
 
 class _NavigationScreenState extends State<NavigationScreen> {
-
   int _index = 0;
 
   final List<Widget> _screenList = [
     HomeScreen(),
     EventScreen(),
-    CreatePostScreen(bottomId: 2,),
+    CreatePostScreen(bottomId: 2,  isTitle: false,),
     ChatScreen(),
     ProfileScreen(),
   ];
-
-  
 
   @override
   Widget build(BuildContext context) {

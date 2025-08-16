@@ -1,3 +1,4 @@
+import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
@@ -19,10 +20,23 @@ class FullScreenGallery extends StatefulWidget {
 class _FullScreenGalleryState extends State<FullScreenGallery> {
   late PageController _pageController;
 
+  bool isLoading = true;
+
+  List<String> images = [];
+
   @override
   void initState() {
     super.initState();
     _pageController = PageController(initialPage: widget.initialIndex);
+
+    fetchImages();
+  }
+
+  Future<void> fetchImages() async {
+    images = widget.imageList;
+    setState(() {
+      isLoading = false;
+    });
   }
 
   @override
@@ -40,19 +54,22 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
         iconTheme: const IconThemeData(color: Colors.white),
         elevation: 0,
       ),
-      body: PhotoViewGallery.builder(
-        pageController: _pageController,
-        itemCount: widget.imageList.length,
-        builder: (context, index) {
-          return PhotoViewGalleryPageOptions(
-            imageProvider: AssetImage(widget.imageList[index]),
-            minScale: PhotoViewComputedScale.contained,
-            maxScale: PhotoViewComputedScale.covered * 2,
-            heroAttributes: PhotoViewHeroAttributes(tag: index),
-          );
-        },
-        backgroundDecoration: const BoxDecoration(color: Colors.black),
-      ),
+      body:
+          isLoading
+              ? Center(child: WaitingWidget())
+              : PhotoViewGallery.builder(
+                pageController: _pageController,
+                itemCount: images.length,
+                builder: (context, index) {
+                  return PhotoViewGalleryPageOptions(
+                    imageProvider: NetworkImage(images[index]),
+                    minScale: PhotoViewComputedScale.contained,
+                    maxScale: PhotoViewComputedScale.covered * 2,
+                    heroAttributes: PhotoViewHeroAttributes(tag: index),
+                  );
+                },
+                backgroundDecoration: const BoxDecoration(color: Colors.black),
+              ),
     );
   }
 }

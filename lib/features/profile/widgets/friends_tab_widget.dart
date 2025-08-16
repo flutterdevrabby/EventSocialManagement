@@ -86,7 +86,7 @@ class _FriendsTabWidgetState extends State<FriendsTabWidget> {
                               .copyWith(
                                 color:
                                     provider.isDarkMode
-                                        ?  const Color(0xFFA7B0B9)
+                                        ? const Color(0xFFA7B0B9)
                                         : const Color(0xFF161C24),
                                 fontSize: 14.sp,
                               ),
