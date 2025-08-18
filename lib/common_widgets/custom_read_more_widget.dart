@@ -18,7 +18,7 @@ class ReadMoreTextWidget extends StatelessWidget {
     return ReadMoreText(
       text,
       style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
-        color: isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF919EAB),
+        color: isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF454F5B),
         fontSize: 14.sp,
         fontWeight: FontWeight.w400,
       ),

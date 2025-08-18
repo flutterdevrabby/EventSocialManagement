@@ -1,4 +1,5 @@
 import 'package:avatar_stack/animated_avatar_stack.dart';
+import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
@@ -6,6 +7,7 @@ import 'package:collegepark50_app/provider/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../constants/text_font_style.dart';
@@ -18,7 +20,7 @@ class AllEventsTabWidget extends StatelessWidget {
   final String image;
   final String musicTitle;
   final String location;
-  final String dateTime;
+  final DateTime dateTime;
 
   const AllEventsTabWidget({
     super.key,
@@ -59,8 +61,8 @@ class AllEventsTabWidget extends StatelessWidget {
               // Image
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  image,
+                child: CustomCachedNetworkImage(
+                  imageUrl: image,
                   fit: BoxFit.cover,
                   width: 1.sw,
                   height: 160.h,
@@ -89,7 +91,9 @@ class AllEventsTabWidget extends StatelessWidget {
 
               _buildContent(
                 icon: Assets.icons.timer,
-                text: dateTime,
+                text: dateTime != null
+                    ? DateFormat('MMM d yyyy h:mm a').format(dateTime)
+                    : 'N/A',
                 isFontSize: true,
                 isDarkMode: provider.isDarkMode,
               ),

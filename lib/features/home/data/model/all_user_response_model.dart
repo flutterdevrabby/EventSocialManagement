@@ -1,37 +1,37 @@
 import 'dart:convert';
 
-class AllPostAuthUserResponseModel {
+class AllUserResponseModel {
   bool? success;
   String? message;
   Data? data;
   int? code;
 
-  AllPostAuthUserResponseModel({
+  AllUserResponseModel({
     this.success,
     this.message,
     this.data,
     this.code,
   });
 
-  AllPostAuthUserResponseModel copyWith({
+  AllUserResponseModel copyWith({
     bool? success,
     String? message,
     Data? data,
     int? code,
-  }) => AllPostAuthUserResponseModel(
+  }) => AllUserResponseModel(
     success: success ?? this.success,
     message: message ?? this.message,
     data: data ?? this.data,
     code: code ?? this.code,
   );
 
-  factory AllPostAuthUserResponseModel.fromRawJson(String str) =>
-      AllPostAuthUserResponseModel.fromJson(json.decode(str));
+  factory AllUserResponseModel.fromRawJson(String str) =>
+      AllUserResponseModel.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
-  factory AllPostAuthUserResponseModel.fromJson(Map<String, dynamic> json) =>
-      AllPostAuthUserResponseModel(
+  factory AllUserResponseModel.fromJson(Map<String, dynamic> json) =>
+      AllUserResponseModel(
         success: json["success"],
         message: json["message"],
         data: json["data"] == null ? null : Data.fromJson(json["data"]),

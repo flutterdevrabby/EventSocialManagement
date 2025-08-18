@@ -6,20 +6,20 @@ import '../../../../../helpers/navigation_service.dart';
 import '../../../../../helpers/toast.dart';
 import '../../../../../networks/rx_base.dart';
 import '../../../../helpers/strean_cleaner.dart';
-import '../model/all_post_auth_user_response_model.dart';
+import '../model/post_delete_response_model.dart';
 import 'api.dart';
 
-final class AuthUserPostRx extends RxResponseInt<AllPostAuthUserResponseModel> {
-  final api = AuthUserPostApi.instance;
+final class DeletePostRx extends RxResponseInt<PostDeleteResponseModel> {
+  final api = DeletePostApi.instance;
 
-  AuthUserPostRx({required super.empty, required super.dataFetcher});
+  DeletePostRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<AllPostAuthUserResponseModel> get authUserPostRxStream =>
+  ValueStream<PostDeleteResponseModel> get deletePostRxStream =>
       dataFetcher.stream;
 
-  Future<bool> authUserPostRx() async {
+  Future<bool> deletePostRx({required int postId}) async {
     try {
-      AllPostAuthUserResponseModel data = await api.authUserPostApi();
+      PostDeleteResponseModel data = await api.deletePostApi(postId: postId);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
@@ -28,7 +28,7 @@ final class AuthUserPostRx extends RxResponseInt<AllPostAuthUserResponseModel> {
   }
 
   /*   @override
-  handleSuccessWithReturn(AllPostAuthUserResponseModel data) {
+  handleSuccessWithReturn(PostDeleteResponseModel data) {
     dataFetcher.sink.add(data);
     return true;
   } */

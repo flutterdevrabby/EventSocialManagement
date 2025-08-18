@@ -1,5 +1,6 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
+import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
@@ -13,7 +14,9 @@ import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_gradiant_button.dart';
 import '../../../helpers/all_routes.dart';
+import '../../../networks/api_acess.dart';
 import '../../../provider/theme_provider.dart';
+import '../data/models/all_event_response_model.dart';
 import '../widgets/all_events_tab_widget.dart';
 import '../widgets/my_event_empty_widget.dart';
 import '../widgets/past_event_tab_widget.dart';
@@ -37,6 +40,13 @@ class _EventScreenState extends State<EventScreen> {
       if (accountType != 'user')
         {'icon': Assets.icons.myEvent, 'text': "My Events"},
     ];
+  }
+
+  @override
+  void initState() {
+    // All event API call
+    allEventRxObj.allEventRx();
+    super.initState();
   }
 
   @override
@@ -157,20 +167,49 @@ class _EventScreenState extends State<EventScreen> {
   }
 
   Widget _buildAllEventsTab() {
-    return ListView.builder(
-      itemCount: 10,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemBuilder: (_, index) {
-        return Padding(
-          padding: EdgeInsets.symmetric(vertical: 5.h),
-          child: AllEventsTabWidget(
-            image: Assets.images.feed1.path,
-            musicTitle: 'Music Festival',
-            location: 'New School Tishman Auditorium 63 5th Ave, New York',
-            dateTime: 'Jan 6 2025 8:00pm',
-          ),
-        );
+    return StreamBuilder<AllEventResponseModel>(
+      stream: allEventRxObj.allEventRxStream,
+      builder: (context, snapshot) {
+        // Waiting state
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return SizedBox(height: 0.3.sh, child: WaitingWidget());
+        } else if (snapshot.data?.data?.events == null ||
+            (snapshot.data?.data?.events?.isEmpty ?? true)) {
+          return SizedBox(
+            height: 0.3.sh,
+            child: Center(
+              child: Text(
+                'No events found',
+                style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
+                  color: const Color(0xFF4E576A),
+                  fontSize: 16.sp,
+                ),
+              ),
+            ),
+          );
+        } else if (snapshot.hasData) {
+          AllEventResponseModel? allEventData = snapshot.data;
+          return ListView.builder(
+            itemCount: allEventData?.data?.events?.length,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (_, index) {
+              var eventData = allEventData?.data?.events?[index];
+
+              return Padding(
+                padding: EdgeInsets.symmetric(vertical: 5.h),
+                child: AllEventsTabWidget(
+                  image: eventData?.bannerUrl ?? '',
+                  musicTitle: eventData?.title ?? '',
+                  location: eventData?.venue?.location ?? '',
+                  dateTime: eventData?.createdAt ?? DateTime.now(),
+                ),
+              );
+            },
+          );
+        } else {
+          return SizedBox.shrink();
+        }
       },
     );
   }

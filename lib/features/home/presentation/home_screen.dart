@@ -11,6 +11,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
+import '../../../common_widgets/waiting_widget.dart';
+import '../../../networks/api_acess.dart';
+import '../data/model/all_user_response_model.dart';
 import '../widgets/discover_tab/discover_tab_widget.dart';
 import '../widgets/drawer/drawer_widget.dart';
 import '../widgets/feed_tab/feed_tab_widget.dart';
@@ -29,6 +32,12 @@ class _HomeScreenState extends State<HomeScreen> {
   int selectedTabIndex = 0;
 
   @override
+  void initState() {
+    userAllPostRxObj.userPostRx();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       endDrawer: DrawerWidget(),
@@ -37,8 +46,8 @@ class _HomeScreenState extends State<HomeScreen> {
         physics: BouncingScrollPhysics(),
         child: SafeArea(
           child: Consumer<ThemeProvider>(
-            builder: (context, provider, child) {
-              bool isDarkMode = provider.isDarkMode;
+            builder: (context, themeProvider, child) {
+              bool isDarkMode = themeProvider.isDarkMode;
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -134,12 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: () {
                       NavigationService.navigateToWithArgs(
                         Routes.createPostScreen,
-                        {
-                          
-                          "bottomId": 0,
-                          "isTitle": false,
-                        
-                        },
+                        {"bottomId": 0, "isTitle": false},
                       );
                     },
                     child: NewPostWidget(isDarkMode: isDarkMode),
@@ -220,55 +224,92 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   UIHelper.verticalSpace(5.h),
                   // Tab Content
-                  if (selectedTabIndex == 0)
-                    // Feed Tab
-                    Consumer<HomeFeedProvider>(
-                      builder: (context, provider, child) {
-                        return ListView.builder(
-                          itemCount: 10,
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemBuilder: (_, index) {
-                            return Padding(
-                              padding: EdgeInsets.symmetric(vertical: 5.h),
-                              child: FeedCardWidget(
-                                isLike: provider.likeList.contains(index),
-                                onTapLike:
-                                    () => provider.toggleLikeUpdate(index),
-                                index: index,
-                                userPhoto: Assets.images.avatar.path,
-                                userName: 'Dj Smith',
-                                time: '12 min ago',
-                                caption:
-                                    "This was one of the most epic journeys I've ever taken to attend a program",
-                                tagList: [
-                                  '#enjoymoment',
-                                  ' #party',
-                                  ' #moment',
-                                  '#nightout',
-                                  '#enjoymoment',
-                                  ' #party',
-                                  ' #moment',
-                                  '#nightout',
-                                ],
-                                imageList: [
-                                  Assets.images.feed1.path,
-                                  Assets.images.feed2.path,
-                                  Assets.images.feed2.path,
-                                  Assets.images.feed1.path,
-                                ],
-                                totalLike: '899',
-                                totalComments: '25',
-                                totalShare: '26',
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    )
-                  else if (selectedTabIndex == 1)
-                    // Discover Tab
-                    DiscoverTabWidget(),
+                  selectedTabIndex == 0
+                      ?
+                      // Feed Tab
+                      Consumer<HomeFeedProvider>(
+                        builder: (context, provider, child) {
+                          return StreamBuilder<Object>(
+                            stream: null,
+                            builder: (context, snapshot) {
+                              return StreamBuilder<AllUserResponseModel>(
+                                stream: userAllPostRxObj.userAllPostRxStream,
+                                builder: (context, snapshot) {
+                                  if (snapshot.connectionState ==
+                                      ConnectionState.waiting) {
+                                    return SizedBox(
+                                      height: 0.3.sh,
+                                      child: WaitingWidget(),
+                                    );
+                                  } else if (!snapshot.hasData ||
+                                      snapshot.data!.data!.posts!.isEmpty) {
+                                    return SizedBox(
+                                      height: 0.3.sh,
+                                      child: Center(
+                                        child: Text(
+                                          "You haven't any post",
+                                          style: TextFontStyle
+                                              .textStyle16c212B36Poppinsw600
+                                              .copyWith(
+                                                color:
+                                                    themeProvider.isDarkMode
+                                                        ? Color(0xFFA7B0B9)
+                                                        : Color(0xFF919EAB),
+                                                fontSize: 14.sp,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                        ),
+                                      ),
+                                    );
+                                  } else if (snapshot.hasData) {
+                                    AllUserResponseModel? postModel =
+                                        snapshot.data;
+                                    return ListView.builder(
+                                      itemCount: postModel?.data?.posts?.length,
+                                      shrinkWrap: true,
+                                      physics: NeverScrollableScrollPhysics(),
+                                      itemBuilder: (_, index) {
+                                        final post =
+                                            postModel?.data?.posts?[index];
+
+                                        return Padding(
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 5.h,
+                                          ),
+                                          child: FeedCardWidget(
+                                            id: post?.id ?? 0,
+                                            userPhoto: post?.user?.avatar ?? '',
+                                            userName: post?.user?.name ?? '',
+                                            time: post?.createdAt ?? '',
+                                            content: post?.content ?? '',
+                                            tagList: post?.hashtags ?? [],
+                                            imageList: post?.media ?? [],
+                                            totalLike: post?.likeCount ?? 0,
+                                            totalComments:
+                                                post?.commentCount ?? 0,
+                                            totalShare: post?.shareCount ?? 0,
+                                            isLike: provider.likeList.contains(
+                                              index,
+                                            ),
+                                            onTapLike:
+                                                () => provider.toggleLikeUpdate(
+                                                  index,
+                                                ),
+                                            index: index,
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  } else {
+                                    return SizedBox.shrink();
+                                  }
+                                },
+                              );
+                            },
+                          );
+                        },
+                      )
+                      : DiscoverTabWidget(),
                 ],
               );
             },

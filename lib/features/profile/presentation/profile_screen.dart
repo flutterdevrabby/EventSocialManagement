@@ -12,9 +12,9 @@ import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/di.dart';
 import '../../../networks/api_acess.dart';
-import '../../../provider/home_feed_provider.dart';
+import '../../../provider/profile_post_provider.dart';
 import '../../../provider/theme_provider.dart';
-import '../data/model/all_post_auth_user_response_model.dart';
+import '../data/model/user_response_model.dart';
 import '../widgets/followers_tab_widget.dart';
 import '../widgets/following_tab_widget.dart';
 import '../widgets/friends_tab_widget.dart';
@@ -50,7 +50,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   void initState() {
-    authUserPostRxObj.authUserPostRx();
+    authUserPostRxObj.userPostRx();
     super.initState();
   }
 
@@ -127,10 +127,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                 // Tab content
                 if (selectedTabIndex == 0)
-                  Consumer<HomeFeedProvider>(
-                    builder: (context, fProvider, child) {
-                      return StreamBuilder<AllPostAuthUserResponseModel>(
-                        stream: authUserPostRxObj.authUserPostRxStream,
+                  Consumer<ProfilePostProvider>(
+                    builder: (context, profilePostProvider, child) {
+                      return StreamBuilder<UserResponseModel>(
+                        stream: authUserPostRxObj.userPostRxStream,
                         builder: (context, snapshot) {
                           if (snapshot.connectionState ==
                               ConnectionState.waiting) {
@@ -159,7 +159,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             );
                           } else if (snapshot.hasData) {
-                            AllPostAuthUserResponseModel? postModel =
+                            UserResponseModel? postModel =
                                 snapshot.data;
                             return ListView.builder(
                               itemCount: postModel?.data?.posts?.length,
@@ -170,6 +170,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 return Padding(
                                   padding: EdgeInsets.symmetric(vertical: 10.h),
                                   child: PostTabWidget(
+                                    id: post?.id ?? 0,
                                     userPhoto: post?.user?.avatar ?? '',
                                     userName: post?.user?.name ?? '',
                                     time: post?.createdAt ?? '',
@@ -179,9 +180,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     totalLike: post?.likeCount ?? 0,
                                     totalComments: post?.commentCount ?? 0,
                                     totalShare: post?.shareCount ?? 0,
-                                    isLike: fProvider.likeList.contains(index),
+                                    isLike: profilePostProvider.likeList.contains(index),
                                     onTapLike:
-                                        () => fProvider.toggleLikeUpdate(index),
+                                        () => profilePostProvider.toggleLikeUpdate(index),
                                     index: index,
                                   ),
                                 );
