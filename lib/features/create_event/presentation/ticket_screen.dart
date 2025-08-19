@@ -365,7 +365,7 @@ class _TicketScreenState extends State<TicketScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
 
-                CustomDropdownWidget(
+               /*  CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: _shareCapacityList,
                   value: selectCapacity,
@@ -375,7 +375,7 @@ class _TicketScreenState extends State<TicketScreen> {
                       selectCapacity = val!;
                     });
                   },
-                ),
+                ), */
 
                 UIHelper.verticalSpace(8.h),
                 Text(
@@ -390,7 +390,7 @@ class _TicketScreenState extends State<TicketScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
 
-                CustomDropdownWidget(
+               /*  CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: _shareCapacityList,
                   value: selectCapacity,
@@ -400,7 +400,7 @@ class _TicketScreenState extends State<TicketScreen> {
                       selectCapacity = val!;
                     });
                   },
-                ),
+                ), */
                 UIHelper.verticalSpace(20.h),
                 CustomGradiantButton(
                   buttonName: "Save & Next",

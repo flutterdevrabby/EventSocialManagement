@@ -140,7 +140,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-                CustomDropdownWidget(
+              /*   CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: cityList,
                   value: selectedCity,
@@ -150,7 +150,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                       selectedCity = val!;
                     });
                   },
-                ),
+                ), */
 
                 UIHelper.verticalSpace(8.h),
                 Text(
@@ -164,7 +164,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(10.h),
-                CustomDropdownWidget(
+             /*    CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: stateList,
                   value: selectedState,
@@ -174,7 +174,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                       selectedState = val!;
                     });
                   },
-                ),
+                ), */
 
                 UIHelper.verticalSpace(8.h),
 

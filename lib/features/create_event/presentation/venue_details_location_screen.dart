@@ -52,7 +52,9 @@ class _VenueDetailsLocationScreenState
                 ),
 
                 UIHelper.verticalSpace(8.h),
-                CustomDropdownWidget(
+
+
+                /* CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: venueNameList,
                   value: selectedvenueName,
@@ -62,7 +64,7 @@ class _VenueDetailsLocationScreenState
                       selectedvenueName = val!;
                     });
                   },
-                ),
+                ), */
 
                 UIHelper.verticalSpace(16.h),
                 Text(

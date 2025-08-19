@@ -35,12 +35,14 @@ class CustomTextFormField extends StatelessWidget {
   final String obscuringCharacter;
   final ColorFilter? prefixIconColorFilter;
 
+
   // Border Customization
   final InputBorder? border;
   final InputBorder? enabledBorder;
   final InputBorder? focusedBorder;
   final InputBorder? errorBorder;
   final InputBorder? focusedErrorBorder;
+
 
 
   final bool isDarkMode;
@@ -80,6 +82,7 @@ class CustomTextFormField extends StatelessWidget {
     this.filled = false,
     this.obscuringCharacter = '*',
     this.prefixIconColorFilter,
+
    required this.isDarkMode,
   });
 

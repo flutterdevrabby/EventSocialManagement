@@ -134,6 +134,7 @@ class _PrivacySettingScreenState extends State<PrivacySettingScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(10.h),
+/* 
                 CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: languageList,
@@ -145,6 +146,8 @@ class _PrivacySettingScreenState extends State<PrivacySettingScreen> {
                     });
                   },
                 ),
+ */
+
                 UIHelper.verticalSpace(24.h),
                 CustomGradiantButton(
                   buttonName: "Save Details",

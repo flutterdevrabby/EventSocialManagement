@@ -229,82 +229,73 @@ class _HomeScreenState extends State<HomeScreen> {
                       // Feed Tab
                       Consumer<HomeFeedProvider>(
                         builder: (context, provider, child) {
-                          return StreamBuilder<Object>(
-                            stream: null,
+                          return StreamBuilder<AllUserResponseModel>(
+                            stream: userAllPostRxObj.userAllPostRxStream,
                             builder: (context, snapshot) {
-                              return StreamBuilder<AllUserResponseModel>(
-                                stream: userAllPostRxObj.userAllPostRxStream,
-                                builder: (context, snapshot) {
-                                  if (snapshot.connectionState ==
-                                      ConnectionState.waiting) {
-                                    return SizedBox(
-                                      height: 0.3.sh,
-                                      child: WaitingWidget(),
-                                    );
-                                  } else if (!snapshot.hasData ||
-                                      snapshot.data!.data!.posts!.isEmpty) {
-                                    return SizedBox(
-                                      height: 0.3.sh,
-                                      child: Center(
-                                        child: Text(
-                                          "You haven't any post",
-                                          style: TextFontStyle
-                                              .textStyle16c212B36Poppinsw600
-                                              .copyWith(
-                                                color:
-                                                    themeProvider.isDarkMode
-                                                        ? Color(0xFFA7B0B9)
-                                                        : Color(0xFF919EAB),
-                                                fontSize: 14.sp,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                        ),
-                                      ),
-                                    );
-                                  } else if (snapshot.hasData) {
-                                    AllUserResponseModel? postModel =
-                                        snapshot.data;
-                                    return ListView.builder(
-                                      itemCount: postModel?.data?.posts?.length,
-                                      shrinkWrap: true,
-                                      physics: NeverScrollableScrollPhysics(),
-                                      itemBuilder: (_, index) {
-                                        final post =
-                                            postModel?.data?.posts?[index];
-
-                                        return Padding(
-                                          padding: EdgeInsets.symmetric(
-                                            vertical: 5.h,
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return SizedBox(
+                                  height: 0.3.sh,
+                                  child: WaitingWidget(),
+                                );
+                              } else if (!snapshot.hasData ||
+                                  snapshot.data!.data!.posts!.isEmpty) {
+                                return SizedBox(
+                                  height: 0.3.sh,
+                                  child: Center(
+                                    child: Text(
+                                      "You haven't any post",
+                                      style: TextFontStyle
+                                          .textStyle16c212B36Poppinsw600
+                                          .copyWith(
+                                            color:
+                                                themeProvider.isDarkMode
+                                                    ? Color(0xFFA7B0B9)
+                                                    : Color(0xFF919EAB),
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w400,
                                           ),
-                                          child: FeedCardWidget(
-                                            id: post?.id ?? 0,
-                                            userPhoto: post?.user?.avatar ?? '',
-                                            userName: post?.user?.name ?? '',
-                                            time: post?.createdAt ?? '',
-                                            content: post?.content ?? '',
-                                            tagList: post?.hashtags ?? [],
-                                            imageList: post?.media ?? [],
-                                            totalLike: post?.likeCount ?? 0,
-                                            totalComments:
-                                                post?.commentCount ?? 0,
-                                            totalShare: post?.shareCount ?? 0,
-                                            isLike: provider.likeList.contains(
+                                    ),
+                                  ),
+                                );
+                              } else if (snapshot.hasData) {
+                                AllUserResponseModel? postModel = snapshot.data;
+                                return ListView.builder(
+                                  itemCount: postModel?.data?.posts?.length,
+                                  shrinkWrap: true,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  itemBuilder: (_, index) {
+                                    final post = postModel?.data?.posts?[index];
+                                    return Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 5.h,
+                                      ),
+                                      child: FeedCardWidget(
+                                        id: post?.id ?? 0,
+                                        userPhoto: post?.user?.avatar ?? '',
+                                        userName: post?.user?.name ?? '',
+                                        time: post?.createdAt ?? '',
+                                        content: post?.content ?? '',
+                                        tagList: post?.hashtags ?? [],
+                                        imageList: post?.media ?? [],
+                                        totalLike: post?.likeCount ?? 0,
+                                        totalComments: post?.commentCount ?? 0,
+                                        totalShare: post?.shareCount ?? 0,
+                                        isLike: provider.likeList.contains(
+                                          index,
+                                        ),
+                                        onTapLike:
+                                            () => provider.toggleLikeUpdate(
                                               index,
                                             ),
-                                            onTapLike:
-                                                () => provider.toggleLikeUpdate(
-                                                  index,
-                                                ),
-                                            index: index,
-                                          ),
-                                        );
-                                      },
+                                        index: index,
+                                      ),
                                     );
-                                  } else {
-                                    return SizedBox.shrink();
-                                  }
-                                },
-                              );
+                                  },
+                                );
+                              } else {
+                                return SizedBox.shrink();
+                              }
                             },
                           );
                         },
