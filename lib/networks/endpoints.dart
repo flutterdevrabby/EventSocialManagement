@@ -47,5 +47,8 @@ final class Endpoints {
 
   // Event Section
   static String allEvent() => "/event";
+  static String upcommingEvent() => "/event/upcoming";
+  static String pastEvent() => "/event/past";
+  static String myEvent() => "/event/my";
 
 }

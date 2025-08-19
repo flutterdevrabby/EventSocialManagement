@@ -17,7 +17,13 @@ import '../features/authentication/presentation/sign_up/data/rx_post/rx.dart';
 import '../features/authentication/presentation/signup_otp/data/model/signup_otp_response_model.dart';
 import '../features/authentication/presentation/signup_otp/data/rx_post/rx.dart';
 import '../features/event/data/models/all_event_response_model.dart';
+import '../features/event/data/models/my_event_reponse_model.dart';
+import '../features/event/data/models/past_event_response_model.dart';
+import '../features/event/data/models/upcomming_event_response_model.dart';
 import '../features/event/data/rx_get_all_event/rx.dart';
+import '../features/event/data/rx_get_my_event/rx.dart';
+import '../features/event/data/rx_get_past_event/rx.dart';
+import '../features/event/data/rx_get_upcomming_event/rx.dart';
 import '../features/home/data/model/all_user_response_model.dart';
 import '../features/home/data/model/logout_response_model.dart';
 import '../features/home/data/rx_get_all_user_post/rx.dart';
@@ -99,4 +105,16 @@ UserAllPostRx userAllPostRxObj = UserAllPostRx(
 AllEventRx allEventRxObj = AllEventRx(
   empty: AllEventResponseModel(),
   dataFetcher: BehaviorSubject<AllEventResponseModel>(),
+);
+UpcommingEventRx upcommingEventRxObj = UpcommingEventRx(
+  empty: UpcommingEventResponseModel(),
+  dataFetcher: BehaviorSubject<UpcommingEventResponseModel>(),
+);
+PastEventRx pastEventRxObj = PastEventRx(
+  empty: PastEventResponseModel(),
+  dataFetcher: BehaviorSubject<PastEventResponseModel>(),
+);
+MyEventRx myEventRxObj = MyEventRx(
+  empty: MyEventResponseModel(),
+  dataFetcher: BehaviorSubject<MyEventResponseModel>(),
 );

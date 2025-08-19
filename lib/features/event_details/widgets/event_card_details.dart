@@ -1,3 +1,4 @@
+import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/provider/theme_provider.dart';
@@ -57,8 +58,8 @@ class EventCardDetails extends StatelessWidget {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(99.r),
-                        child: SvgPicture.asset(
-                          organizerLogo,
+                        child: CustomCachedNetworkImage(
+                          imageUrl: organizerLogo,
                           width: 40.w,
                           height: 40.h,
                           fit: BoxFit.cover,
@@ -130,7 +131,7 @@ class EventCardDetails extends StatelessWidget {
                     ),
                     icons: Assets.icons.contact,
                   ),
-                ], 
+                ],
               ),
             ),
           ],

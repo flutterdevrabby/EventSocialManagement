@@ -7,9 +7,7 @@ import 'package:collegepark50_app/provider/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../constants/text_font_style.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
@@ -20,7 +18,28 @@ class AllEventsTabWidget extends StatelessWidget {
   final String image;
   final String musicTitle;
   final String location;
-  final DateTime dateTime;
+  final String dateTime;
+
+  // Event Details
+  final String bannerUrl;
+  final List<String> tags;
+  final int likeCount;
+  final int commentCount;
+  final int shareCount;
+
+  // User Details
+  final String avatar;
+  final String name;
+  final String createdAt;
+  final String title;
+  final String description;
+
+  // Venue Details
+  final String startDate;
+  final String startTime;
+  final String endDate;
+  final String endTime;
+  final String phoneNumber;
 
   const AllEventsTabWidget({
     super.key,
@@ -28,6 +47,27 @@ class AllEventsTabWidget extends StatelessWidget {
     required this.musicTitle,
     required this.location,
     required this.dateTime,
+
+    // Event Details
+    required this.bannerUrl,
+    required this.tags,
+    required this.likeCount,
+    required this.commentCount,
+
+    // User Details
+    required this.shareCount,
+    required this.avatar,
+    required this.name,
+    required this.createdAt,
+    required this.title,
+    required this.description,
+
+    // Venue Details
+    required this.startDate,
+    required this.startTime,
+    required this.endDate,
+    required this.endTime,
+    required this.phoneNumber,
   });
 
   @override
@@ -37,7 +77,6 @@ class AllEventsTabWidget extends StatelessWidget {
         return Container(
           width: double.infinity,
           padding: EdgeInsets.all(20.sp),
-
           decoration: ShapeDecoration(
             color:
                 provider.isDarkMode
@@ -91,9 +130,7 @@ class AllEventsTabWidget extends StatelessWidget {
 
               _buildContent(
                 icon: Assets.icons.timer,
-                text: dateTime != null
-                    ? DateFormat('MMM d yyyy h:mm a').format(dateTime)
-                    : 'N/A',
+                text: dateTime,
                 isFontSize: true,
                 isDarkMode: provider.isDarkMode,
               ),
@@ -120,27 +157,22 @@ class AllEventsTabWidget extends StatelessWidget {
                       onPressed: () {
                         Map<String, dynamic> data = {
                           "eventTitle": "Event Details",
-                          "image": Assets.images.feed1.path,
-                          "tagList": [
-                            "#Musicfestival",
-                            "#Party",
-                            "#dj",
-                            "#Party",
-                          ],
-                          "totalLikes": "899",
-                          "totalComments": "25",
-                          "totalShare": "26",
-                          "profileImage": Assets.images.avatar.path,
-                          "userName": "Dj Smith",
-                          "time": "12 min ago",
-                          "musicTitle": "Music Festival on Ground",
-                          "musicDescription":
-                              "This was one of the most epic journeys I've ever taken to attend a program",
-                          "dateTime": "Jan 6 2025 8:00pm",
-                          "location": "New School Tishman Auditorium",
-                          "organizerLogo": Assets.icons.organizerLogo,
-                          "organizerName": "New School Tishman Auditorium",
-                          "contactNumber": "8758425125",
+
+                          "image": bannerUrl,
+                          "tagList": tags,
+                          "totalLikes": likeCount,
+                          "totalComments": commentCount,
+                          "totalShare": shareCount,
+                          "profileImage": avatar,
+                          "userName": name,
+                          "time": createdAt,
+                          "musicTitle": title,
+                          "musicDescription": description,
+                          "dateTime": dateTime,
+                          "location": location,
+                          "organizerLogo": bannerUrl,
+                          "organizerName": name,
+                          "contactNumber": phoneNumber,
                         };
                         NavigationService.navigateToWithArgs(
                           Routes.eventDetailsScreen,
