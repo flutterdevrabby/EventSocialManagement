@@ -16,7 +16,7 @@ import '../features/create_event/presentation/create_event_screen.dart';
 import '../features/create_event/presentation/others_screen.dart';
 import '../features/create_event/presentation/ticket_screen.dart';
 import '../features/create_event/presentation/venue_details_location_screen.dart';
-import '../features/create_post/create_post_screen.dart';
+import '../features/create_post/presentation/create_post_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/event_details/presentation/event_details_screen.dart';
 import '../features/home/widgets/all_event/all_event_screen.dart';
@@ -120,21 +120,155 @@ final class RouteGenerator {
                   ),
             );
       case Routes.othersScreen:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: OthersScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => OthersScreen());
-      case Routes.ticketScreen:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: TicketScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => TicketScreen());
-      case Routes.venueDetailsLocationScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: VenueDetailsLocationScreen(),
+              widget: OthersScreen(
+                // From this data add new event screen
+                eventTitle: args["eventTitle"],
+                eventDescription: args["eventDescription"],
+                startDate: args["startDate"],
+                startTime: args["startTime"],
+                endDate: args["endDate"],
+                endTime: args["endTime"],
+                timeZone: args["timeZone"],
+                isAllDay: args["isAllDay"],
+                bannerImage: args["bannerImage"],
+                eventStatus: args["eventStatus"],
+                tag: args["tag"],
+
+                // From Venue Location Screen
+                selectedVenueId: args["selectedVenueId"],
+
+                // From Ticket Screen
+                ticketType: args["ticketType"],
+                ticketDescription: args["ticketDescription"],
+                isShowDescription: args["isShowDescription"],
+                startTicketDate: args["startTicketDate"],
+                startTicketTime: args["startTicketTime"],
+                endTicketDate: args["endTicketDate"],
+                endTicketTime: args["endTicketTime"],
+                ticketPrice: args["ticketPrice"],
+                isShared: args["isShared"],
+                shareCapacityControler: args["shareCapacityControler"],
+                independentCapacityCOntroller:
+                    args["independentCapacityCOntroller"],
+              ),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) => VenueDetailsLocationScreen(),
+              builder:
+                  (context) => OthersScreen(
+                    // From this data add new event screen
+                    eventTitle: args["eventTitle"],
+                    eventDescription: args["eventDescription"],
+                    startDate: args["startDate"],
+                    startTime: args["startTime"],
+                    endDate: args["endDate"],
+                    endTime: args["endTime"],
+                    timeZone: args["timeZone"],
+                    isAllDay: args["isAllDay"],
+                    bannerImage: args["bannerImage"],
+                    eventStatus: args["eventStatus"],
+                    tag: args["tag"],
+
+                    // From Venue Location Screen
+                    selectedVenueId: args["selectedVenueId"],
+
+                    // From Ticket Screen
+                    ticketType: args["ticketType"],
+                    ticketDescription: args["ticketDescription"],
+                    isShowDescription: args["isShowDescription"],
+                    startTicketDate: args["startTicketDate"],
+                    startTicketTime: args["startTicketTime"],
+                    endTicketDate: args["endTicketDate"],
+                    endTicketTime: args["endTicketTime"],
+                    ticketPrice: args["ticketPrice"],
+                    isShared: args["isShared"],
+                    shareCapacityControler: args["shareCapacityControler"],
+                    independentCapacityCOntroller:
+                        args["independentCapacityCOntroller"],
+                  ),
+            );
+      case Routes.ticketScreen:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: TicketScreen(
+                // From this data add new event screen
+                eventTitle: args["eventTitle"],
+                eventDescription: args["eventDescription"],
+                startDate: args["startDate"],
+                startTime: args["startTime"],
+                endDate: args["endDate"],
+                endTime: args["endTime"],
+                timeZone: args["timeZone"],
+                isAllDay: args["isAllDay"],
+                bannerImage: args["bannerImage"],
+                eventStatus: args["eventStatus"],
+                tag: args["tag"],
+
+                // From Venue Location Screen
+                selectedVenueId: args["selectedVenueId"],
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => TicketScreen(
+                    // From this data add new event screen
+                    eventTitle: args["eventTitle"],
+                    eventDescription: args["eventDescription"],
+                    startDate: args["startDate"],
+                    startTime: args["startTime"],
+                    endDate: args["endDate"],
+                    endTime: args["endTime"],
+                    timeZone: args["timeZone"],
+                    isAllDay: args["isAllDay"],
+                    bannerImage: args["bannerImage"],
+                    eventStatus: args["eventStatus"],
+                    tag: args["tag"],
+
+                    // From Venue Location Screen
+                    selectedVenueId: args["selectedVenueId"],
+                  ),
+            );
+      case Routes.venueDetailsLocationScreen:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: VenueDetailsLocationScreen(
+                // From this data add new event screen
+                eventTitle: args["eventTitle"],
+                eventDescription: args["eventDescription"],
+                startDate: args["startDate"],
+                startTime: args["startTime"],
+                endDate: args["endDate"],
+                endTime: args["endTime"],
+                timeZone: args["timeZone"],
+                isAllDay: args["isAllDay"],
+                bannerImage: args["bannerImage"],
+                eventStatus: args["eventStatus"],
+                tag: args["tag"],
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => VenueDetailsLocationScreen(
+                    // From this data add new event screen
+                    eventTitle: args["eventTitle"],
+                    eventDescription: args["eventDescription"],
+                    startDate: args["startDate"],
+                    startTime: args["startTime"],
+                    endDate: args["endDate"],
+                    endTime: args["endTime"],
+                    timeZone: args["timeZone"],
+                    isAllDay: args["isAllDay"],
+                    bannerImage: args["bannerImage"],
+                    eventStatus: args["eventStatus"],
+                    tag: args["tag"],
+                  ),
             );
       case Routes.createEventScreen:
         return Platform.isAndroid

@@ -16,6 +16,10 @@ import '../features/authentication/presentation/sign_up/data/model/signup_respon
 import '../features/authentication/presentation/sign_up/data/rx_post/rx.dart';
 import '../features/authentication/presentation/signup_otp/data/model/signup_otp_response_model.dart';
 import '../features/authentication/presentation/signup_otp/data/rx_post/rx.dart';
+import '../features/create_event/data/models/create_event_response_model.dart';
+import '../features/create_event/data/models/venue_list_response_model.dart';
+import '../features/create_event/data/rx_get_venue_list/rx.dart';
+import '../features/create_event/data/rx_post_create/rx.dart';
 import '../features/event/data/models/all_event_response_model.dart';
 import '../features/event/data/models/my_event_reponse_model.dart';
 import '../features/event/data/models/past_event_response_model.dart';
@@ -117,4 +121,12 @@ PastEventRx pastEventRxObj = PastEventRx(
 MyEventRx myEventRxObj = MyEventRx(
   empty: MyEventResponseModel(),
   dataFetcher: BehaviorSubject<MyEventResponseModel>(),
+);
+VenueListRx venueListRxObj = VenueListRx(
+  empty: VenueListResponseModel(),
+  dataFetcher: BehaviorSubject<VenueListResponseModel>(),
+);
+CreateEventRx createEventRxObj = CreateEventRx(
+  empty: CreateEventResponseModel(),
+  dataFetcher: BehaviorSubject<CreateEventResponseModel>(),
 );

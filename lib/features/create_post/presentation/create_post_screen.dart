@@ -12,8 +12,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:provider/provider.dart';
 
-import '../../common_widgets/custom_cached_network_image.dart';
-import '../../provider/theme_provider.dart';
+import '../../../common_widgets/custom_cached_network_image.dart';
+import '../../../provider/theme_provider.dart';
 
 class CreatePostScreen extends StatefulWidget {
   final int bottomId;

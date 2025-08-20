@@ -1,10 +1,13 @@
-import 'dart:developer';
+import 'dart:io';
 
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/custom_date_picker_widget.dart';
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_drop_down_button.dart';
@@ -25,10 +28,21 @@ class CreateEventScreen extends StatefulWidget {
 }
 
 class _CreateEventScreenState extends State<CreateEventScreen> {
-  List<String> timeZoneList = ["GMT(+1)", "GMT(+2)", "GMT(+3)"];
+  List<String> timeZoneList = [
+    "GMT(-5)",
+    "GMT(-6)",
+    "GMT(-7)",
+    "GMT(-8)",
+    "GMT(-10)",
+  ];
   String? selectedtimeZone;
 
   final _formKey = GlobalKey<FormState>();
+
+  final TextEditingController _eventTitleControler = TextEditingController();
+  final TextEditingController _eventDescriptionControler =
+      TextEditingController();
+  final TextEditingController _hashTagControler = TextEditingController();
 
   final TextEditingController _startDateControler = TextEditingController();
   final TextEditingController _endDateControler = TextEditingController();
@@ -39,11 +53,25 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
   bool isAllDay = false;
   int allDayIndex = 0;
 
-  // Example API response
+  // Example
   List<String> statusList = ["Going Live", "Pending", "Canceled", "Completed"];
-
   // Selected value
   String? selectedStatus;
+
+  File? selectedImage;
+
+  @override
+  void dispose() {
+    super.dispose();
+    _eventTitleControler.dispose();
+    _eventDescriptionControler.dispose();
+    _startDateControler.dispose();
+    _endDateControler.dispose();
+    _startTimeControler.dispose();
+    _endTimeControler.dispose();
+    _hashTagControler.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
@@ -80,7 +108,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     isDarkMode: provider.isDarkMode,
                     filled: true,
                     hintText: "Enter event title here",
-                    //controller: _emailControler,
+                    controller: _eventTitleControler,
                     border: OutlineInputBorder(
                       borderSide: BorderSide(
                         width: 1.5.w,
@@ -88,6 +116,13 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                       ),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
+
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter event title';
+                      }
+                      return null;
+                    },
                   ),
 
                   UIHelper.verticalSpace(8.h),
@@ -110,7 +145,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     filled: true,
                     maxLines: 5,
                     hintText: "Type here",
-                    //controller: _emailControler,
+                    controller: _eventDescriptionControler,
                     border: OutlineInputBorder(
                       borderSide: BorderSide(
                         width: 1.5.w,
@@ -118,6 +153,12 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                       ),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter event description';
+                      }
+                      return null;
+                    },
                   ),
 
                   UIHelper.verticalSpace(16.h),
@@ -281,26 +322,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         },
                       ),
 
-                      /* Expanded(
-                        flex: 2,
-                       /*  child: CustomDropdownWidget(
-                          isDarkMode: provider.isDarkMode,
-                          items: timeZoneList,
-                          value: selectedtimeZone,
-                          hintText: 'Select your Time Zone',
-                          onChanged: (val) {
-                            setState(() {
-                              selectedtimeZone = val!;
-                            });
-                          },
-                        ), */
-                      ), */
                       Flexible(
                         child: Container(
-                          /*  padding: EdgeInsets.symmetric(
-                            horizontal: 10.w,
-                            vertical: 5.h,
-                          ), */
                           decoration: BoxDecoration(
                             color:
                                 provider.isDarkMode
@@ -315,6 +338,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                           child: Row(
                             children: [
                               Checkbox(
+                                activeColor: Colors.black,
+                                focusColor: Colors.amber,
                                 value: isAllDay,
                                 onChanged: (value) {
                                   setState(() {
@@ -363,7 +388,21 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                   Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
                   UIHelper.verticalSpace(16.h),
 
-                  ChooseImageBorderWidget(onTap: () {}),
+                  ChooseImageBorderWidget(
+                    onTap: () async {
+                      // Implement image selection logic here
+                      // For example, using image_picker package
+                      final pickedFile = await ImagePicker().pickImage(
+                        source: ImageSource.gallery,
+                      );
+                      if (pickedFile != null) {
+                        setState(() {
+                          selectedImage = File(pickedFile.path);
+                        });
+                      }
+                    },
+                    image: selectedImage,
+                  ),
 
                   UIHelper.verticalSpace(16.h),
 
@@ -397,7 +436,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     isDarkMode: provider.isDarkMode,
                     filled: true,
                     hintText: "Type here to find tags",
-                    //controller: _emailControler,
+                    controller: _hashTagControler,
                     border: OutlineInputBorder(
                       borderSide: BorderSide(
                         width: 1.5.w,
@@ -421,105 +460,130 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                   Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
                   UIHelper.verticalSpace(16.h),
 
-                  SizedBox(
-                    height: 40.h,
-                    child: ListView.builder(
-                      padding: EdgeInsets.all(16),
-                      itemCount: statusList.length,
-                      itemBuilder: (context, index) {
-                        String status = statusList[index];
-                        bool isSelected = status == selectedStatus;
-
-                        return GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              selectedStatus = status;
-                            });
-                          },
-                          child: Container(
-                            margin: EdgeInsets.only(bottom: 12),
-                            padding: EdgeInsets.symmetric(
-                              vertical: 16,
-                              horizontal: 20,
-                            ),
-                            decoration: BoxDecoration(
-                              color:
-                                  isSelected
-                                      ? Colors.green.withOpacity(0.2)
-                                      : Colors.white,
-                              border: Border.all(
-                                color: isSelected ? Colors.green : Colors.grey,
-                                width: 1.5,
-                              ),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  isSelected
-                                      ? Icons.radio_button_checked
-                                      : Icons.radio_button_unchecked,
-                                  color:
-                                      isSelected ? Colors.green : Colors.grey,
-                                ),
-                                SizedBox(width: 12),
-                                Text(
-                                  status,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight:
-                                        isSelected
-                                            ? FontWeight.bold
-                                            : FontWeight.normal,
-                                    color:
-                                        isSelected
-                                            ? Colors.green[800]
-                                            : Colors.black,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 10.w,
+                      crossAxisSpacing: 10.w,
+                      childAspectRatio: 2.5,
                     ),
+                    itemCount: statusList.length,
+                    itemBuilder: (context, index) {
+                      String status = statusList[index];
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            selectedStatus = status;
+                          });
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 8),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color:
+                                  selectedStatus == status
+                                      ? Colors.blue
+                                      : Colors.grey.shade400,
+                            ),
+                            borderRadius: BorderRadius.circular(12),
+                            color:
+                                selectedStatus == status
+                                    ? Colors.blue.withValues(alpha: 0.1)
+                                    : Colors.white,
+                          ),
+                          child: Row(
+                            children: [
+                              Radio<String>(
+                                value: status,
+                                groupValue: selectedStatus,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedStatus = value;
+                                  });
+                                },
+                              ),
+                              Expanded(
+                                child: Text(
+                                  status,
+                                  style: TextFontStyle
+                                      .textStyle16c0C0C26Poppins600
+                                      .copyWith(
+                                        color:
+                                            selectedStatus == status
+                                                ? Colors.blue
+                                                : Colors.black,
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
                   ),
+
+                  UIHelper.verticalSpace(24.h),
 
                   CustomGradiantButton(
                     buttonName: "Save & Next",
                     onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        // Handle form submission
-                        log("Form is valid, proceed to next step");
-                      } else {
-                        log("Form is invalid, please check the fields");
+                      if (!_formKey.currentState!.validate()) {
+                        return;
                       }
-                      /*  NavigationService.navigateTo(
+
+                      // Extra validation
+                      if (selectedtimeZone == null ||
+                          selectedtimeZone!.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Please select Time Zone"),
+                          ),
+                        );
+                        return;
+                      }
+
+                      if (selectedImage == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Please upload Banner Image"),
+                          ),
+                        );
+                        return;
+                      }
+
+                      if (selectedStatus == null || selectedStatus!.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Please select Event Status"),
+                          ),
+                        );
+                        return;
+                      }
+
+                      var data = {
+                        "eventTitle": _eventTitleControler.text.toString(),
+                        "eventDescription":
+                            _eventDescriptionControler.text.toString(),
+                        "startDate": _startDateControler.text.toString(),
+                        "startTime": _startTimeControler.text.toString(),
+                        "endDate": _endDateControler.text.toString(),
+                        "endTime": _endTimeControler.text.toString(),
+                        "timeZone": selectedtimeZone,
+                        "isAllDay": allDayIndex,
+                        "bannerImage": selectedImage,
+                        "tag": _hashTagControler.text.toString(),
+                        "eventStatus": selectedStatus,
+                      };
+
+                      NavigationService.navigateToWithArgs(
                         Routes.venueDetailsLocationScreen,
-                      ); */
+                        data,
+                      );
                     },
                   ),
-                  /*   Row(
-                    spacing: 10.w,
-                    children: [
-                      Expanded(
-                        child: CustomOutlinedButton(
-                          text: "Cancel",
-                          onPressed: () {},
-                        ),
-                      ),
-                      Expanded(
-                        child: CustomGradiantButton(
-                          buttonName: "Save & Next",
-                          onPressed: () {
-                            NavigationService.navigateTo(
-                              Routes.venueDetailsLocationScreen,
-                            );
-                          },
-                        ),
-                      ),
-                    ],
-                  ), */
+
                   UIHelper.verticalSpaceSemiLarge,
                 ],
               ),

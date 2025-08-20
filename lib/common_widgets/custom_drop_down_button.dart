@@ -43,13 +43,7 @@ class CustomDropDownButtonWidget extends StatelessWidget {
           items
               .map(
                 (item) =>
-                    DropdownMenuItem<String>(
-                      value: item, child: Text(
-                        item
-                        
-                        
-                        
-                        )),
+                    DropdownMenuItem<String>(value: item, child: Text(item)),
               )
               .toList(),
     );
