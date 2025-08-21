@@ -35,12 +35,14 @@ class CustomTextFormField extends StatelessWidget {
   final String obscuringCharacter;
   final ColorFilter? prefixIconColorFilter;
 
+
   // Border Customization
   final InputBorder? border;
   final InputBorder? enabledBorder;
   final InputBorder? focusedBorder;
   final InputBorder? errorBorder;
   final InputBorder? focusedErrorBorder;
+
 
 
   final bool isDarkMode;
@@ -80,12 +82,17 @@ class CustomTextFormField extends StatelessWidget {
     this.filled = false,
     this.obscuringCharacter = '*',
     this.prefixIconColorFilter,
+
    required this.isDarkMode,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+
+      
+    
+      
       cursorColor: AppColors.c000000,
 
       style:
@@ -111,6 +118,7 @@ class CustomTextFormField extends StatelessWidget {
       inputFormatters: inputFormatters,
       onTap: onTap,
       decoration: InputDecoration(
+      
         hintStyle:
             hintStyle ??
             TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(

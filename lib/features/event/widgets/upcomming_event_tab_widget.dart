@@ -1,4 +1,5 @@
 import 'package:avatar_stack/animated_avatar_stack.dart';
+import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
@@ -20,12 +21,54 @@ class UpCommingEventWidget extends StatelessWidget {
   final String location;
   final String dateTime;
 
+  // Event Details
+  final String bannerUrl;
+  final List<String> tags;
+  final int likeCount;
+  final int commentCount;
+  final int shareCount;
+
+  // User Details
+  final String avatar;
+  final String name;
+  final String createdAt;
+  final String title;
+  final String description;
+
+  // Venue Details
+  final String startDate;
+  final String startTime;
+  final String endDate;
+  final String endTime;
+  final String phoneNumber;
+
   const UpCommingEventWidget({
     super.key,
     required this.image,
     required this.musicTitle,
     required this.location,
     required this.dateTime,
+
+    // Event Details
+    required this.bannerUrl,
+    required this.tags,
+    required this.likeCount,
+    required this.commentCount,
+
+    // User Details
+    required this.shareCount,
+    required this.avatar,
+    required this.name,
+    required this.createdAt,
+    required this.title,
+    required this.description,
+
+    // Venue Details
+    required this.startDate,
+    required this.startTime,
+    required this.endDate,
+    required this.endTime,
+    required this.phoneNumber,
   });
 
   @override
@@ -59,8 +102,8 @@ class UpCommingEventWidget extends StatelessWidget {
               // Image
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  image,
+                child: CustomCachedNetworkImage(
+                  imageUrl: image,
                   fit: BoxFit.cover,
                   width: 1.sw,
                   height: 160.h,
@@ -116,27 +159,22 @@ class UpCommingEventWidget extends StatelessWidget {
                       onPressed: () {
                         Map<String, dynamic> data = {
                           "eventTitle": "Event Details",
-                          "image": Assets.images.feed1.path,
-                          "tagList": [
-                            "#Musicfestival",
-                            "#Party",
-                            "#dj",
-                            "#Party",
-                          ],
-                          "totalLikes": "899",
-                          "totalComments": "25",
-                          "totalShare": "26",
-                          "profileImage": Assets.images.avatar.path,
-                          "userName": "Dj Smith",
-                          "time": "12 min ago",
-                          "musicTitle": "Music Festival on Ground",
-                          "musicDescription":
-                              "This was one of the most epic journeys I've ever taken to attend a program",
-                          "dateTime": "Jan 6 2025 8:00pm",
-                          "location": "New School Tishman Auditorium",
-                          "organizerLogo": Assets.icons.organizerLogo,
-                          "organizerName": "New School Tishman Auditorium",
-                          "contactNumber": "8758425125",
+
+                          "image": bannerUrl,
+                          "tagList": tags,
+                          "totalLikes": likeCount,
+                          "totalComments": commentCount,
+                          "totalShare": shareCount,
+                          "profileImage": avatar,
+                          "userName": name,
+                          "time": createdAt,
+                          "musicTitle": title,
+                          "musicDescription": description,
+                          "dateTime": dateTime,
+                          "location": location,
+                          "organizerLogo": bannerUrl,
+                          "organizerName": name,
+                          "contactNumber": phoneNumber,
                         };
                         NavigationService.navigateToWithArgs(
                           Routes.eventDetailsScreen,
@@ -149,7 +187,9 @@ class UpCommingEventWidget extends StatelessWidget {
                   Expanded(
                     child: CustomGradiantButton(
                       buttonName: 'Register Now',
-                      onPressed: () { NavigationService.navigateTo(Routes.registerScreen);},
+                      onPressed: () {
+                        NavigationService.navigateTo(Routes.registerScreen);
+                      },
                     ),
                   ),
                 ],

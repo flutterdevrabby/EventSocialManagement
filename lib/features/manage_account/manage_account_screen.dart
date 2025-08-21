@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-import '../../common_widgets/custom_drop_down_button.dart';
 import '../../provider/theme_provider.dart';
 
 class ManageAccountScreen extends StatefulWidget {
@@ -203,7 +202,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
 
-                CustomDropdownWidget(
+             /*    CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: genderList,
                   value: selectedGender,
@@ -213,7 +212,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                       selectedGender = val!;
                     });
                   },
-                ),
+                ), */
 
                 // Country Controller
                 UIHelper.verticalSpace(8.h),
@@ -228,7 +227,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-                CustomDropdownWidget(
+                /* CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: countryList,
                   value: selectedCountry,
@@ -238,7 +237,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                       selectedCountry = val!;
                     });
                   },
-                ),
+                ), */
 
                 // Country Controller
                 UIHelper.verticalSpace(8.h),
@@ -253,7 +252,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-                CustomDropdownWidget(
+                /* CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: ageList,
                   value: selectedAge,
@@ -263,7 +262,7 @@ class _ManageAccountScreenState extends State<ManageAccountScreen> {
                       selectedAge = val!;
                     });
                   },
-                ),
+                ), */
 
                 UIHelper.verticalSpace(8.h),
                 // Address Controller

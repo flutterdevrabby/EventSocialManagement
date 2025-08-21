@@ -12,14 +12,18 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:provider/provider.dart';
 
-import '../../common_widgets/custom_cached_network_image.dart';
-import '../../provider/theme_provider.dart';
+import '../../../common_widgets/custom_cached_network_image.dart';
+import '../../../provider/theme_provider.dart';
 
 class CreatePostScreen extends StatefulWidget {
   final int bottomId;
   final bool isTitle;
 
-  const CreatePostScreen({super.key, required this.bottomId, required this.isTitle});
+  const CreatePostScreen({
+    super.key,
+    required this.bottomId,
+    required this.isTitle,
+  });
 
   @override
   State<CreatePostScreen> createState() => _CreatePostScreenState();
@@ -38,7 +42,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
         .toList();
   }
 
-  List<AssetEntity> _selectedImages = []; // store selected images
+  final List<AssetEntity> _selectedImages = []; // store selected images
   List<AssetEntity> _allImages = []; // all gallery images
 
   @override
@@ -56,7 +60,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       ? const Color(0xFFFFFFFF)
                       : const Color(0xFF161C24),
             ),
-            titleText: widget.isTitle ? 'Edit Post'  : 'Create Post',
+            titleText: widget.isTitle ? 'Edit Post' : 'Create Post',
           ),
 
           body: Container(

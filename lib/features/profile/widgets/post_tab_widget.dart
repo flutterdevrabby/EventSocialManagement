@@ -2,6 +2,7 @@ import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dar
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,7 +13,10 @@ import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../provider/theme_provider.dart';
+import '../../../common_widgets/custom_alert_box.dart';
 import '../../../common_widgets/custom_read_more_widget.dart';
+import '../../../helpers/toast.dart';
+import '../../../networks/api_acess.dart';
 import 'custom_pop_up_widget.dart';
 
 class PostTabWidget extends StatefulWidget {
@@ -28,6 +32,7 @@ class PostTabWidget extends StatefulWidget {
   final int index;
   final VoidCallback onTapLike;
   final bool isLike;
+  final int id;
 
   const PostTabWidget({
     super.key,
@@ -43,6 +48,7 @@ class PostTabWidget extends StatefulWidget {
     required this.index,
     required this.onTapLike,
     required this.isLike,
+    required this.id,
   });
 
   @override
@@ -137,8 +143,32 @@ class _PostTabWidgetState extends State<PostTabWidget> {
                           {"bottomId": 0, "isTitle": true},
                         );
                       } else {
-
-                      
+                        showCustomAlertBox(
+                          context: context,
+                          title: "Delete Post",
+                          message: "Are you sure you want to delete this post?",
+                          buttonText: "Delete",
+                          onPressed: () {
+                            deletePostRxObj
+                                .deletePostRx(postId: widget.id)
+                                .waitingForFuture()
+                                .then((success) {
+                                  if (success) {
+                                    authUserPostRxObj.userPostRx();
+                                    ToastUtil.showShortToast(
+                                      title: "Success",
+                                      message: "Post deleted successfully",
+                                    );
+                                    NavigationService.goBack;
+                                  } else {
+                                    ToastUtil.showShortToast(
+                                      title: "Error",
+                                      message: "Failed to delete post",
+                                    );
+                                  }
+                                });
+                          },
+                        );
                       }
                     },
                   ),

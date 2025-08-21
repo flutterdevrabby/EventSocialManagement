@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-import '../../common_widgets/custom_drop_down_button.dart';
 import '../../common_widgets/custom_gradiant_button.dart';
 import '../../common_widgets/custom_text_form_field.dart';
 import '../../provider/theme_provider.dart';
@@ -140,7 +139,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-                CustomDropdownWidget(
+              /*   CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: cityList,
                   value: selectedCity,
@@ -150,7 +149,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                       selectedCity = val!;
                     });
                   },
-                ),
+                ), */
 
                 UIHelper.verticalSpace(8.h),
                 Text(
@@ -164,7 +163,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(10.h),
-                CustomDropdownWidget(
+             /*    CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: stateList,
                   value: selectedState,
@@ -174,7 +173,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                       selectedState = val!;
                     });
                   },
-                ),
+                ), */
 
                 UIHelper.verticalSpace(8.h),
 

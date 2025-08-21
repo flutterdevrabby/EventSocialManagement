@@ -37,8 +37,23 @@ final class Endpoints {
 
   // Profile BottomBar  api
 
-  static String authUserPost() => "/post/index";
+  static String userPost() => "/post/index";
+  static String deletePost({required int postId}) => "/post/delete/$postId";
+  static String likeUnlikePost({required int postId}) => "/post/delete/$postId";
+  static String friends() => "/friends";
+  static String followers() => "/followers";
+  static String followings() => "/followings";
 
- 
+ // Home 
+  static String allUserPost() => "/post/all";
+
+
+  // Event Section
+  static String allEvent() => "/event";
+  static String upcommingEvent() => "/event/upcoming";
+  static String pastEvent() => "/event/past";
+  static String myEvent() => "/event/my";
+  static String venueList() => "/venue/list";
+  static String createEvent() => "/event/store";
 
 }

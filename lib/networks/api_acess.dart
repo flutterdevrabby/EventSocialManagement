@@ -16,10 +16,34 @@ import '../features/authentication/presentation/sign_up/data/model/signup_respon
 import '../features/authentication/presentation/sign_up/data/rx_post/rx.dart';
 import '../features/authentication/presentation/signup_otp/data/model/signup_otp_response_model.dart';
 import '../features/authentication/presentation/signup_otp/data/rx_post/rx.dart';
+import '../features/create_event/data/models/create_event_response_model.dart';
+import '../features/create_event/data/models/venue_list_response_model.dart';
+import '../features/create_event/data/rx_get_venue_list/rx.dart';
+import '../features/create_event/data/rx_post_create/rx.dart';
+import '../features/event/data/models/all_event_response_model.dart';
+import '../features/event/data/models/my_event_reponse_model.dart';
+import '../features/event/data/models/past_event_response_model.dart';
+import '../features/event/data/models/upcomming_event_response_model.dart';
+import '../features/event/data/rx_get_all_event/rx.dart';
+import '../features/event/data/rx_get_my_event/rx.dart';
+import '../features/event/data/rx_get_past_event/rx.dart';
+import '../features/event/data/rx_get_upcomming_event/rx.dart';
+import '../features/home/data/model/all_user_response_model.dart';
 import '../features/home/data/model/logout_response_model.dart';
+import '../features/home/data/rx_get_all_user_post/rx.dart';
 import '../features/home/data/rx_post_logout/rx.dart';
-import '../features/profile/data/model/all_post_auth_user_response_model.dart';
-import '../features/profile/data/rx_auth_user_post/rx.dart';
+import '../features/profile/data/model/followers_response_model.dart';
+import '../features/profile/data/model/following_response_model.dart';
+import '../features/profile/data/model/friends_response_model.dart';
+import '../features/profile/data/model/like_unlike_response_model.dart';
+import '../features/profile/data/model/post_delete_response_model.dart';
+import '../features/profile/data/model/user_response_model.dart';
+import '../features/profile/data/rx_delete_post.dart/rx.dart';
+import '../features/profile/data/rx_get_followers/rx.dart';
+import '../features/profile/data/rx_get_following/rx.dart';
+import '../features/profile/data/rx_get_friends/rx.dart';
+import '../features/profile/data/rx_get_user_post/rx.dart';
+import '../features/profile/data/rx_post_like_unlike/rx.dart';
 
 SignupRx signupRxObj = SignupRx(
   empty: SignupResponseModel(),
@@ -45,10 +69,11 @@ ResetPasswordRx resetPasswordRxObj = ResetPasswordRx(
   empty: ResetPasswordResponseModel(),
   dataFetcher: BehaviorSubject<ResetPasswordResponseModel>(),
 );
-ForgetPasswordOtpResendRx forgetPasswordOtpResendRxObj = ForgetPasswordOtpResendRx(
-  empty: ForgetPasswordResendResponseModel(),
-  dataFetcher: BehaviorSubject<ForgetPasswordResendResponseModel>(),
-);
+ForgetPasswordOtpResendRx forgetPasswordOtpResendRxObj =
+    ForgetPasswordOtpResendRx(
+      empty: ForgetPasswordResendResponseModel(),
+      dataFetcher: BehaviorSubject<ForgetPasswordResendResponseModel>(),
+    );
 LogoutRx logoutRxObj = LogoutRx(
   empty: LogoutResponseModel(),
   dataFetcher: BehaviorSubject<LogoutResponseModel>(),
@@ -59,7 +84,67 @@ AccountTypeRx accountTypeRxObj = AccountTypeRx(
 );
 
 /// Profile BottomBar Post Auth User
-AuthUserPostRx authUserPostRxObj = AuthUserPostRx(
-  empty: AllPostAuthUserResponseModel(),
-  dataFetcher: BehaviorSubject<AllPostAuthUserResponseModel>(),
+UserPostRx authUserPostRxObj = UserPostRx(
+  empty: UserResponseModel(),
+  dataFetcher: BehaviorSubject<UserResponseModel>(),
+);
+
+DeletePostRx deletePostRxObj = DeletePostRx(
+  empty: PostDeleteResponseModel(),
+  dataFetcher: BehaviorSubject<PostDeleteResponseModel>(),
+);
+LikeUnlikeRx likeUnlikeRxObj = LikeUnlikeRx(
+  empty: LikeUnlikeResponseModel(),
+  dataFetcher: BehaviorSubject<LikeUnlikeResponseModel>(),
+);
+FriendsRx friendsRxObj = FriendsRx(
+  empty: FriendsResponseModel(),
+  dataFetcher: BehaviorSubject<FriendsResponseModel>(),
+);
+FollowersRx followersRxObj = FollowersRx(
+  empty: FollowersResponseModel(),
+  dataFetcher: BehaviorSubject<FollowersResponseModel>(),
+);
+FollowingRx followingRxObj = FollowingRx(
+  empty: FollowingResponseModel(),
+  dataFetcher: BehaviorSubject<FollowingResponseModel>(),
+);
+
+
+
+
+
+// Home BottomBar
+UserAllPostRx userAllPostRxObj = UserAllPostRx(
+  empty: AllUserResponseModel(),
+  dataFetcher: BehaviorSubject<AllUserResponseModel>(),
+);
+
+
+
+// Event Screen
+
+AllEventRx allEventRxObj = AllEventRx(
+  empty: AllEventResponseModel(),
+  dataFetcher: BehaviorSubject<AllEventResponseModel>(),
+);
+UpcommingEventRx upcommingEventRxObj = UpcommingEventRx(
+  empty: UpcommingEventResponseModel(),
+  dataFetcher: BehaviorSubject<UpcommingEventResponseModel>(),
+);
+PastEventRx pastEventRxObj = PastEventRx(
+  empty: PastEventResponseModel(),
+  dataFetcher: BehaviorSubject<PastEventResponseModel>(),
+);
+MyEventRx myEventRxObj = MyEventRx(
+  empty: MyEventResponseModel(),
+  dataFetcher: BehaviorSubject<MyEventResponseModel>(),
+);
+VenueListRx venueListRxObj = VenueListRx(
+  empty: VenueListResponseModel(),
+  dataFetcher: BehaviorSubject<VenueListResponseModel>(),
+);
+CreateEventRx createEventRxObj = CreateEventRx(
+  empty: CreateEventResponseModel(),
+  dataFetcher: BehaviorSubject<CreateEventResponseModel>(),
 );

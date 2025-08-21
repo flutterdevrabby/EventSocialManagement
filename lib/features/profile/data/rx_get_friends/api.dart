@@ -1,21 +1,23 @@
 import 'dart:convert';
+
 import 'package:dio/dio.dart';
+
 import '../../../../../networks/dio/dio.dart';
 import '../../../../../networks/endpoints.dart';
 import '../../../../../networks/exception_handler/data_source.dart';
-import '../model/all_post_auth_user_response_model.dart';
+import '../model/friends_response_model.dart';
 
-final class AuthUserPostApi {
-  static final AuthUserPostApi _singleton = AuthUserPostApi._internal();
-  AuthUserPostApi._internal();
-  static AuthUserPostApi get instance => _singleton;
+final class FriendsApi {
+  static final FriendsApi _singleton = FriendsApi._internal();
+  FriendsApi._internal();
+  static FriendsApi get instance => _singleton;
 
-  Future<AllPostAuthUserResponseModel> authUserPostApi() async {
+  Future<FriendsResponseModel> friendsApi() async {
     try {
-      Response response = await getHttp(Endpoints.authUserPost());
+      Response response = await getHttp(Endpoints.friends());
       if (response.statusCode == 200 || response.statusCode == 201) {
-        AllPostAuthUserResponseModel data =
-            AllPostAuthUserResponseModel.fromRawJson(
+        FriendsResponseModel data =
+            FriendsResponseModel.fromRawJson(
               json.encode(response.data),
             );
         return data;

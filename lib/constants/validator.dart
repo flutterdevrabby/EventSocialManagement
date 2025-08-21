@@ -66,41 +66,8 @@ String? firstNameValidator(String? value) {
   return null;
 }
 
-//validation Name
-String? messageValidator(String? value) {
-  if (value == null || value.isEmpty) {
-    return 'Enter your Message';
-  }
-  return null;
-}
 
-String? validateDate(String? value) {
-  if (value == null || value.isEmpty) {
-    return 'Date of birth is required';
-  }
 
-  RegExp dateRegex = RegExp(r'^\d{2}/\d{2}/\d{4}$');
-  if (!dateRegex.hasMatch(value)) {
-    return 'Invalid date format (MM/DD/YYYY)';
-  }
 
-  try {
-    List<String> parts = value.split('/');
-    int month = int.parse(parts[0]);
-    int day = int.parse(parts[1]);
-    int year = int.parse(parts[2]);
 
-    if (month < 1 || month > 12) return 'Invalid month (01-12)';
-    if (day < 1 || day > 31) return 'Invalid day (01-31)';
-    if (year < 1900 || year > DateTime.now().year) return 'Invalid year';
 
-    DateTime enteredDate = DateTime(year, month, day);
-    if (enteredDate.isAfter(DateTime.now())) {
-      return 'Date cannot be in the future';
-    }
-
-    return null;
-  } catch (e) {
-    return 'Invalid date';
-  }
-}

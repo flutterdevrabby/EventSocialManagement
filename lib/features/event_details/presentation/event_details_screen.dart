@@ -1,5 +1,6 @@
 import 'package:avatar_stack/animated_avatar_stack.dart';
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
+import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
@@ -22,9 +23,9 @@ class EventDetailsScreen extends StatefulWidget {
   final String eventTitle;
   final String image;
   final List<String> tagList;
-  final String totalLikes;
-  final String totalComments;
-  final String totalShare;
+  final int totalLikes;
+  final int totalComments;
+  final int totalShare;
   final String profileImage;
   final String userName;
   final String time;
@@ -69,6 +70,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
   ];
 
   int selectedTabIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
@@ -90,8 +92,8 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                 // Image
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12.r),
-                  child: Image.asset(
-                    widget.image,
+                  child: CustomCachedNetworkImage(
+                    imageUrl: widget.image,
                     height: 200.h,
                     width: 1.sw,
                     fit: BoxFit.cover,
@@ -185,8 +187,8 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                     // Profile Image
                     ClipRRect(
                       borderRadius: BorderRadius.circular(99.r),
-                      child: Image.asset(
-                        widget.profileImage,
+                      child: CustomCachedNetworkImage(
+                        imageUrl: widget.profileImage,
                         width: 40.w,
                         height: 40.h,
                         fit: BoxFit.cover,
@@ -197,7 +199,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // userr name
+                          // user name
                           Text(
                             widget.userName,
                             style: TextFontStyle.textStyle16c212B36Poppinsw600
@@ -208,7 +210,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                                           : AppColors.c212B36,
                                 ),
                           ),
-                          // TIme
+                          // Time
                           Text(
                             widget.time,
                             style: TextFontStyle.textStyle16c212B36Poppinsw600
@@ -229,8 +231,8 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                 ),
                 UIHelper.verticalSpace(12.h),
 
-                // Music Title || Description  || Location || TIme
-                // Music Title || Description  || Location || TIme
+                // Music Title || Description  || Location || Time
+                // Music Title || Description  || Location || Time
                 Text(
                   widget.musicTitle,
                   style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
@@ -281,7 +283,6 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                 ),
                 UIHelper.verticalSpace(10.h),
 
-                // Event Card Widget
                 // Event Card Widget
                 EventCardDetails(
                   dateTime: widget.dateTime,
@@ -341,7 +342,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                     toalFollower: "1000",
                     totalFollowing: "1000",
                     name: 'DJ Evaneo',
-                    profileImage: widget.profileImage,
+                    profileImage: Assets.images.avatar.path,
                     lyricsName: "Best DJ in Rock song, Trendy Music and Others",
                     location: 'Los Angels, United States',
                   )
@@ -350,7 +351,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                     toalFollower: "1000",
                     totalFollowing: "1000",
                     name: 'DJ Evaneo',
-                    profileImage: widget.profileImage,
+                    profileImage: Assets.images.avatar.path,
                     lyricsName: "Best DJ in Rock song, Trendy Music and Others",
                     location: 'Los Angels, United States',
                     isDarkMode: provider.isDarkMode,

@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-import '../../common_widgets/custom_drop_down_button.dart';
 import '../../common_widgets/custom_gradiant_button.dart';
 import '../../provider/theme_provider.dart';
 
@@ -134,6 +133,7 @@ class _PrivacySettingScreenState extends State<PrivacySettingScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(10.h),
+/* 
                 CustomDropdownWidget(
                   isDarkMode: provider.isDarkMode,
                   items: languageList,
@@ -145,6 +145,8 @@ class _PrivacySettingScreenState extends State<PrivacySettingScreen> {
                     });
                   },
                 ),
+ */
+
                 UIHelper.verticalSpace(24.h),
                 CustomGradiantButton(
                   buttonName: "Save Details",

@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 
 import 'common_widgets/gradiant_text_widget.dart';
 import 'features/chat/presentation/chat_screen.dart';
-import 'features/create_post/create_post_screen.dart';
+import 'features/create_post/presentation/create_post_screen.dart';
 import 'features/event/presentation/event_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 import 'features/profile/presentation/profile_screen.dart';
