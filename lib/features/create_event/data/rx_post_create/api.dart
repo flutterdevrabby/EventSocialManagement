@@ -32,17 +32,17 @@ final class CreateEventApi {
     required int selectedVenueId,
 
     // Ticket Screen
-    required ticketType,
-    required ticketDescription,
+    required String ticketType,
+    required String ticketDescription,
     int? isshowDescription,
-    required startTicketDate,
-    required startTicketTime,
-    required endTicketDate,
-    required endTicketTime,
-    required ticketPrice,
-    int? isShared,
-    String? shareCapacity,
-    String? independentCapacity,
+    required String startTicketDate,
+    required String startTicketTime,
+    required String endTicketDate,
+    required String endTicketTime,
+    required String ticketPrice,
+    String? capacityType,
+    int? shareCapacity,
+    int? independentCapacity,
 
     // Other Screen
     required String websiteLink,
@@ -76,7 +76,7 @@ final class CreateEventApi {
         "ticket[end_date]": endTicketDate,
         "ticket[end_time]": endTicketTime,
         "ticket[price]": ticketPrice,
-        "ticket[capacity_type]": isShared,
+        "ticket[capacity_type]": capacityType,
         "ticket[shared_capacity]": shareCapacity,
         "ticket[independent_capacity]": independentCapacity,
 

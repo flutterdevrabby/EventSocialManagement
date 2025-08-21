@@ -1,10 +1,9 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/custom_date_picker_widget.dart';
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
-import 'package:collegepark50_app/helpers/all_routes.dart';
-import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
@@ -14,6 +13,8 @@ import '../../../common_widgets/custom_drop_down_button.dart';
 import '../../../common_widgets/custom_text_form_field.dart';
 import '../../../common_widgets/custom_time_picker_widget.dart';
 import '../../../constants/text_font_style.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../provider/theme_provider.dart';
 import '../widgets/choose_image_border_widget.dart';
@@ -60,6 +61,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
 
   File? selectedImage;
 
+  List<String> hashtags = [];
+
   @override
   void dispose() {
     super.dispose();
@@ -70,6 +73,35 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
     _startTimeControler.dispose();
     _endTimeControler.dispose();
     _hashTagControler.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    _hashTagControler.addListener(() {
+      String text = _hashTagControler.text;
+      int cursorPos = _hashTagControler.selection.baseOffset;
+
+      if (text.isNotEmpty && cursorPos > 0) {
+        // jodi latest typed char ho "#"
+        if (text[cursorPos - 1] == "#") {
+          // ager character check
+          if (cursorPos > 1 && text[cursorPos - 2] != " ") {
+            // auto space insert
+            text =
+                text.substring(0, cursorPos - 1) +
+                " #" +
+                text.substring(cursorPos);
+
+            _hashTagControler.value = TextEditingValue(
+              text: text,
+              selection: TextSelection.collapsed(offset: cursorPos + 1),
+            );
+          }
+        }
+      }
+    });
   }
 
   @override
@@ -433,6 +465,18 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                   ),
 
                   CustomTextFormField(
+                    onFieldSubmitted: (value) {
+                      final tag = value.trim();
+
+                      if (tag.isNotEmpty && !hashtags.contains(tag)) {
+                        setState(() {
+                          hashtags.add(tag);
+                        });
+                      }
+
+                      _hashTagControler.clear(); // clear input after adding
+                    },
+                    textInputAction: TextInputAction.done,
                     isDarkMode: provider.isDarkMode,
                     filled: true,
                     hintText: "Type here to find tags",
@@ -529,6 +573,9 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                   CustomGradiantButton(
                     buttonName: "Save & Next",
                     onPressed: () {
+                      log(
+                        "HashTag::::::::::::::::::===>>>>> ${hashtags.toString()}",
+                      );
                       if (!_formKey.currentState!.validate()) {
                         return;
                       }
@@ -573,7 +620,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         "timeZone": selectedtimeZone,
                         "isAllDay": allDayIndex,
                         "bannerImage": selectedImage,
-                        "tag": _hashTagControler.text.toString(),
+                        "tag": hashtags,
                         "eventStatus": selectedStatus,
                       };
 

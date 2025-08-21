@@ -149,7 +149,7 @@ final class RouteGenerator {
                 endTicketDate: args["endTicketDate"],
                 endTicketTime: args["endTicketTime"],
                 ticketPrice: args["ticketPrice"],
-                isShared: args["isShared"],
+                capacityType: args["capacityType"],
                 shareCapacityControler: args["shareCapacityControler"],
                 independentCapacityCOntroller:
                     args["independentCapacityCOntroller"],
@@ -184,7 +184,7 @@ final class RouteGenerator {
                     endTicketDate: args["endTicketDate"],
                     endTicketTime: args["endTicketTime"],
                     ticketPrice: args["ticketPrice"],
-                    isShared: args["isShared"],
+                    capacityType: args["capacityType"],
                     shareCapacityControler: args["shareCapacityControler"],
                     independentCapacityCOntroller:
                         args["independentCapacityCOntroller"],
@@ -207,7 +207,6 @@ final class RouteGenerator {
                 bannerImage: args["bannerImage"],
                 eventStatus: args["eventStatus"],
                 tag: args["tag"],
-
                 // From Venue Location Screen
                 selectedVenueId: args["selectedVenueId"],
               ),

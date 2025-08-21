@@ -89,6 +89,10 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+
+      
+    
+      
       cursorColor: AppColors.c000000,
 
       style:
@@ -114,6 +118,7 @@ class CustomTextFormField extends StatelessWidget {
       inputFormatters: inputFormatters,
       onTap: onTap,
       decoration: InputDecoration(
+      
         hintStyle:
             hintStyle ??
             TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(

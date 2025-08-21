@@ -28,7 +28,7 @@ class VenueDetailsLocationScreen extends StatefulWidget {
   final String timeZone;
   final int isAllDay;
   final File bannerImage;
-  final String tag;
+  final List<String> tag;
   final String eventStatus;
   const VenueDetailsLocationScreen({
     super.key,

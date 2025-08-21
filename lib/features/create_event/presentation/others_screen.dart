@@ -29,7 +29,7 @@ class OthersScreen extends StatefulWidget {
   final String timeZone;
   final int isAllDay;
   final File bannerImage;
-  final String tag;
+  final List<String> tag;
   final String eventStatus;
 
   // Venue Location Id
@@ -43,8 +43,8 @@ class OthersScreen extends StatefulWidget {
   final String startTicketTime;
   final String endTicketDate;
   final String endTicketTime;
-  final int ticketPrice;
-  final int isShared;
+  final String ticketPrice;
+  final String capacityType;
   final String shareCapacityControler;
   final String independentCapacityCOntroller;
 
@@ -74,7 +74,7 @@ class OthersScreen extends StatefulWidget {
     required this.endTicketDate,
     required this.endTicketTime,
     required this.ticketPrice,
-    required this.isShared,
+    required this.capacityType,
     required this.shareCapacityControler,
     required this.independentCapacityCOntroller,
   });
@@ -86,8 +86,8 @@ class OthersScreen extends StatefulWidget {
 class _OthersScreenState extends State<OthersScreen> {
   String? selectedOption;
 
-  TextEditingController _websiteControler = TextEditingController();
-  TextEditingController _skuControler = TextEditingController();
+  final TextEditingController _websiteControler = TextEditingController();
+  final TextEditingController _skuControler = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
@@ -359,13 +359,13 @@ class _OthersScreenState extends State<OthersScreen> {
                           endTicketDate: widget.endTicketDate,
                           endTicketTime: widget.endTicketTime,
                           ticketPrice: widget.ticketPrice,
-                          // int data
-                          isShared: widget.isShared,
-                          shareCapacity: widget.shareCapacityControler,
-                          independentCapacity:
-                              widget.independentCapacityCOntroller,
+                        
+                          capacityType: widget.capacityType,
+                          shareCapacity: int.parse(widget.shareCapacityControler),
+                          independentCapacity: int.parse(widget.independentCapacityCOntroller) ,
+                             
 
-                          // Other Screen
+                          // Other Screen ALL dATA WILL sTRING
                           websiteLink: _websiteControler.text.toString(),
                           sku: _skuControler.text.toString(),
                           attendeeCollection: selectedOption ?? '',

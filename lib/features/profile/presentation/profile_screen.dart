@@ -14,6 +14,9 @@ import '../../../helpers/di.dart';
 import '../../../networks/api_acess.dart';
 import '../../../provider/profile_post_provider.dart';
 import '../../../provider/theme_provider.dart';
+import '../data/model/followers_response_model.dart';
+import '../data/model/following_response_model.dart';
+import '../data/model/friends_response_model.dart';
 import '../data/model/user_response_model.dart';
 import '../widgets/followers_tab_widget.dart';
 import '../widgets/following_tab_widget.dart';
@@ -40,18 +43,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   int selectedTabIndex = 0;
 
-  List<bool> isFollowingList = List.generate(10, (index) => false);
-
-  void _handleToggleFollow(int index) {
-    setState(() {
-      isFollowingList[index] = !isFollowingList[index];
-    });
-  }
-
   @override
   void initState() {
-    authUserPostRxObj.userPostRx();
     super.initState();
+    authUserPostRxObj.userPostRx();
+
+    // Friends APi Call
+    friendsRxObj.friendsRx();
+
+    // Followers  APi Call
+    followersRxObj.followersRx();
+
+    // Following  APi Call
+    followingRxObj.followingRx();
   }
 
   @override
@@ -159,8 +163,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             );
                           } else if (snapshot.hasData) {
-                            UserResponseModel? postModel =
-                                snapshot.data;
+                            UserResponseModel? postModel = snapshot.data;
                             return ListView.builder(
                               itemCount: postModel?.data?.posts?.length,
                               shrinkWrap: true,
@@ -180,9 +183,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     totalLike: post?.likeCount ?? 0,
                                     totalComments: post?.commentCount ?? 0,
                                     totalShare: post?.shareCount ?? 0,
-                                    isLike: profilePostProvider.likeList.contains(index),
+                                    isLike: profilePostProvider.likeList
+                                        .contains(index),
                                     onTapLike:
-                                        () => profilePostProvider.toggleLikeUpdate(index),
+                                        () => profilePostProvider
+                                            .toggleLikeUpdate(index),
                                     index: index,
                                   ),
                                 );
@@ -195,162 +200,279 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       );
                     },
                   )
+                // Friends Tab
                 else if (selectedTabIndex == 1)
-                  Container(
-                    width: 1.sw,
-                    padding: EdgeInsets.all(16.sp),
-                    decoration: ShapeDecoration(
-                      color:
-                          provider.isDarkMode
-                              ? AppColors.scaffoldDarkBackgroundColor
-                              : Colors.white,
-                      shape: RoundedRectangleBorder(
-                        side: BorderSide(
-                          width: 1.w,
-                          color:
-                              provider.isDarkMode
-                                  ? Color(0xFF474E57)
-                                  : const Color(0xFFDFE3E8),
-                        ),
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                    ),
-
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '512 Friends',
-                          style: TextFontStyle.textStyle11c0C0C26Poppins500
-                              .copyWith(
+                  StreamBuilder<FriendsResponseModel>(
+                    stream: friendsRxObj.friendsRxStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return SizedBox(height: 0.3.sh, child: WaitingWidget());
+                      } else if (!snapshot.hasData ||
+                          snapshot.data!.data!.friends!.isEmpty) {
+                        return SizedBox(
+                          height: 0.3.sh,
+                          child: Center(
+                            child: Text(
+                              "You haven't no Friends",
+                              style: TextFontStyle.textStyle16c212B36Poppinsw600
+                                  .copyWith(
+                                    color:
+                                        provider.isDarkMode
+                                            ? Color(0xFFA7B0B9)
+                                            : Color(0xFF919EAB),
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                            ),
+                          ),
+                        );
+                      } else if (snapshot.hasData) {
+                        FriendsResponseModel? friendsModel = snapshot.data;
+                        return Container(
+                          width: 1.sw,
+                          padding: EdgeInsets.all(16.sp),
+                          decoration: ShapeDecoration(
+                            color:
+                                provider.isDarkMode
+                                    ? AppColors.scaffoldDarkBackgroundColor
+                                    : Colors.white,
+                            shape: RoundedRectangleBorder(
+                              side: BorderSide(
+                                width: 1.w,
                                 color:
                                     provider.isDarkMode
-                                        ? Colors.white
-                                        : const Color(0xFF161C24),
-                                fontSize: 16.sp,
+                                        ? Color(0xFF474E57)
+                                        : const Color(0xFFDFE3E8),
                               ),
-                        ),
-                        ListView.builder(
-                          itemCount: 10,
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemBuilder: (_, index) {
-                            return Padding(
-                              padding: EdgeInsets.symmetric(vertical: 10.h),
-                              child: FriendsTabWidget(
-                                name: 'Ralph Edwards',
-                                desination: 'DJ artist',
+                              borderRadius: BorderRadius.circular(16.r),
+                            ),
+                          ),
+
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                friendsModel?.data?.count == 1
+                                    ? '${friendsModel?.data?.count} Friend'
+                                    : '${friendsModel?.data?.count} Friends',
+                                style: TextFontStyle
+                                    .textStyle11c0C0C26Poppins500
+                                    .copyWith(
+                                      color:
+                                          provider.isDarkMode
+                                              ? Colors.white
+                                              : const Color(0xFF161C24),
+                                      fontSize: 16.sp,
+                                    ),
                               ),
-                            );
-                          },
-                        ),
-                      ],
-                    ),
+                              ListView.builder(
+                                itemCount: friendsModel?.data?.friends?.length,
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                itemBuilder: (_, index) {
+                                  var data =
+                                      friendsModel?.data?.friends?[index];
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 10.h,
+                                    ),
+                                    child: FriendsTabWidget(
+                                      name: data?.name ?? "",
+                                      avatar: data?.avatar ?? "",
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    },
                   )
                 else if (selectedTabIndex == 2)
-                  Container(
-                    width: 1.sw,
-                    padding: EdgeInsets.all(16.sp),
-                    decoration: ShapeDecoration(
-                      color:
-                          provider.isDarkMode
-                              ? AppColors.scaffoldDarkBackgroundColor
-                              : Colors.white,
-                      shape: RoundedRectangleBorder(
-                        side: BorderSide(
-                          width: 1.w,
-                          color:
-                              provider.isDarkMode
-                                  ? Color(0xFF474E57)
-                                  : const Color(0xFFDFE3E8),
-                        ),
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '512 Followers',
-                          style: TextFontStyle.textStyle11c0C0C26Poppins500
-                              .copyWith(
+                  StreamBuilder<FollowersResponseModel>(
+                    stream: followersRxObj.followersRxStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return SizedBox(height: 0.3.sh, child: WaitingWidget());
+                      } else if (!snapshot.hasData ||
+                          snapshot.data!.data!.followers!.isEmpty) {
+                        return SizedBox(
+                          height: 0.3.sh,
+                          child: Center(
+                            child: Text(
+                              "You haven't no Followers",
+                              style: TextFontStyle.textStyle16c212B36Poppinsw600
+                                  .copyWith(
+                                    color:
+                                        provider.isDarkMode
+                                            ? Color(0xFFA7B0B9)
+                                            : Color(0xFF919EAB),
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                            ),
+                          ),
+                        );
+                      } else if (snapshot.hasData) {
+                        FollowersResponseModel? followersModel = snapshot.data;
+
+                        return Container(
+                          width: 1.sw,
+                          padding: EdgeInsets.all(16.sp),
+                          decoration: ShapeDecoration(
+                            color:
+                                provider.isDarkMode
+                                    ? AppColors.scaffoldDarkBackgroundColor
+                                    : Colors.white,
+                            shape: RoundedRectangleBorder(
+                              side: BorderSide(
+                                width: 1.w,
                                 color:
                                     provider.isDarkMode
-                                        ? Colors.white
-                                        : const Color(0xFF161C24),
-                                fontSize: 16.sp,
+                                        ? Color(0xFF474E57)
+                                        : const Color(0xFFDFE3E8),
                               ),
-                        ),
-                        ListView.builder(
-                          itemCount: 10,
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemBuilder: (_, index) {
-                            return Padding(
-                              padding: EdgeInsets.symmetric(vertical: 10.h),
-                              child: FollowersTabWidget(
-                                name: 'Ralph Edwards',
-                                desination: 'DJ artist',
+                              borderRadius: BorderRadius.circular(16.r),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                followersModel?.data?.count == 1
+                                    ? '${followersModel?.data?.count} Follower'
+                                    : '${followersModel?.data?.count} Followers',
+                                style: TextFontStyle
+                                    .textStyle11c0C0C26Poppins500
+                                    .copyWith(
+                                      color:
+                                          provider.isDarkMode
+                                              ? Colors.white
+                                              : const Color(0xFF161C24),
+                                      fontSize: 16.sp,
+                                    ),
                               ),
-                            );
-                          },
-                        ),
-                      ],
-                    ),
+                              ListView.builder(
+                                itemCount:
+                                    followersModel?.data?.followers?.length,
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                itemBuilder: (_, index) {
+                                  var data =
+                                      followersModel?.data?.followers?[index];
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 10.h,
+                                    ),
+                                    child: FollowersTabWidget(
+                                      name: data?.name ?? "",
+                                      avatar: data?.avatar ?? "",
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    },
                   )
                 else if (selectedTabIndex == 3)
-                  Container(
-                    width: 1.sw,
-                    padding: EdgeInsets.all(16.sp),
-                    decoration: ShapeDecoration(
-                      color:
-                          provider.isDarkMode
-                              ? AppColors.scaffoldDarkBackgroundColor
-                              : Colors.white,
-                      shape: RoundedRectangleBorder(
-                        side: BorderSide(
-                          width: 1.w,
-                          color:
-                              provider.isDarkMode
-                                  ? Color(0xFF474E57)
-                                  : const Color(0xFFDFE3E8),
-                        ),
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '512 Following',
-                          style: TextFontStyle.textStyle11c0C0C26Poppins500
-                              .copyWith(
+                  StreamBuilder<FollowingResponseModel>(
+                    stream: followingRxObj.followingRxStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return SizedBox(height: 0.3.sh, child: WaitingWidget());
+                      } else if (!snapshot.hasData ||
+                          snapshot.data!.data!.followings!.isEmpty) {
+                        return SizedBox(
+                          height: 0.3.sh,
+                          child: Center(
+                            child: Text(
+                              "You haven't no Following",
+                              style: TextFontStyle.textStyle16c212B36Poppinsw600
+                                  .copyWith(
+                                    color:
+                                        provider.isDarkMode
+                                            ? Color(0xFFA7B0B9)
+                                            : Color(0xFF919EAB),
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                            ),
+                          ),
+                        );
+                      } else if (snapshot.hasData) {
+                        FollowingResponseModel? followingModel = snapshot.data;
+
+                        return Container(
+                          width: 1.sw,
+                          padding: EdgeInsets.all(16.sp),
+                          decoration: ShapeDecoration(
+                            color:
+                                provider.isDarkMode
+                                    ? AppColors.scaffoldDarkBackgroundColor
+                                    : Colors.white,
+                            shape: RoundedRectangleBorder(
+                              side: BorderSide(
+                                width: 1.w,
                                 color:
                                     provider.isDarkMode
-                                        ? Colors.white
-                                        : const Color(0xFF161C24),
-                                fontSize: 16.sp,
+                                        ? Color(0xFF474E57)
+                                        : const Color(0xFFDFE3E8),
                               ),
-                        ),
-                        ListView.builder(
-                          itemCount: 10,
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemBuilder: (_, index) {
-                            return Padding(
-                              padding: EdgeInsets.symmetric(vertical: 10.h),
-                              child: FollowingTabWidget(
-                                isFollowing: isFollowingList[index],
-                                onToggleFollow: _handleToggleFollow,
-                                index: index,
-                                name: 'Ralph Edwards',
-                                desination: 'DJ artist',
+                              borderRadius: BorderRadius.circular(16.r),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                followingModel?.data?.count == 1
+                                    ? '${followingModel?.data?.count} Following'
+                                    : '${followingModel?.data?.count} Followings',
+
+                                style: TextFontStyle
+                                    .textStyle11c0C0C26Poppins500
+                                    .copyWith(
+                                      color:
+                                          provider.isDarkMode
+                                              ? Colors.white
+                                              : const Color(0xFF161C24),
+                                      fontSize: 16.sp,
+                                    ),
                               ),
-                            );
-                          },
-                        ),
-                      ],
-                    ),
+                              ListView.builder(
+                                itemCount:
+                                    followingModel?.data?.followings?.length,
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                itemBuilder: (_, index) {
+                                  var data =
+                                      followingModel?.data?.followings?[index];
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 10.h,
+                                    ),
+                                    child: FollowingTabWidget(
+                                      name: data?.name ?? "",
+                                      avatar: data?.avatar ?? "",
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    },
                   )
                 else
                   GalleryTabWidget(),

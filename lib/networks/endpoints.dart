@@ -40,6 +40,9 @@ final class Endpoints {
   static String userPost() => "/post/index";
   static String deletePost({required int postId}) => "/post/delete/$postId";
   static String likeUnlikePost({required int postId}) => "/post/delete/$postId";
+  static String friends() => "/friends";
+  static String followers() => "/followers";
+  static String followings() => "/followings";
 
  // Home 
   static String allUserPost() => "/post/all";

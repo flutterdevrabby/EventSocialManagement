@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
-import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,7 +12,6 @@ import '../../../common_widgets/custom_date_picker_widget.dart';
 import '../../../common_widgets/custom_text_form_field.dart';
 import '../../../common_widgets/custom_time_picker_widget.dart';
 import '../../../constants/text_font_style.dart';
-import '../../../helpers/all_routes.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../provider/theme_provider.dart';
 import '../widgets/date_picker_widget.dart';
@@ -29,7 +27,7 @@ class TicketScreen extends StatefulWidget {
   final String timeZone;
   final int isAllDay;
   final File bannerImage;
-  final String tag;
+  final List<String> tag;
   final String eventStatus;
   final int selectedVenueId;
   const TicketScreen({
@@ -53,6 +51,10 @@ class TicketScreen extends StatefulWidget {
 }
 
 class _TicketScreenState extends State<TicketScreen> {
+  final TextEditingController _ticketTypeController = TextEditingController();
+  final TextEditingController _ticketDescriptionController =
+      TextEditingController();
+
   final TextEditingController _startDateTicketControler =
       TextEditingController();
   final TextEditingController _endDateTicketControler = TextEditingController();
@@ -60,6 +62,7 @@ class _TicketScreenState extends State<TicketScreen> {
   final TextEditingController _startTimeTicketControler =
       TextEditingController();
   final TextEditingController _endTimeTicketControler = TextEditingController();
+  final TextEditingController _ticketPriceControler = TextEditingController();
 
   final TextEditingController _shareCapacityControler = TextEditingController();
   final TextEditingController _independentCapacityControler =
@@ -70,6 +73,21 @@ class _TicketScreenState extends State<TicketScreen> {
 
   bool isSharedCapacity = false;
   String isSharedCapacitytext = '';
+
+  @override
+  void dispose() {
+    _ticketTypeController.dispose();
+    _ticketDescriptionController.dispose();
+    _startDateTicketControler.dispose();
+    _endDateTicketControler.dispose();
+    _startTimeTicketControler.dispose();
+    _endTimeTicketControler.dispose();
+    _endTimeTicketControler.dispose();
+    _independentCapacityControler.dispose();
+    _shareCapacityControler.dispose();
+    _ticketPriceControler.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,10 +118,9 @@ class _TicketScreenState extends State<TicketScreen> {
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
                   isDarkMode: provider.isDarkMode,
-
                   filled: true,
                   hintText: "Enter Ticket Type here",
-                  //controller: _emailControler,
+                  controller: _ticketTypeController,
                   border: OutlineInputBorder(
                     borderSide: BorderSide(
                       width: 1.5.w,
@@ -131,7 +148,7 @@ class _TicketScreenState extends State<TicketScreen> {
                   filled: true,
                   maxLines: 5,
                   hintText: "Type here",
-                  //controller: _emailControler,
+                  controller: _ticketDescriptionController,
                   border: OutlineInputBorder(
                     borderSide: BorderSide(
                       width: 1.5.w,
@@ -306,7 +323,7 @@ class _TicketScreenState extends State<TicketScreen> {
                   isDarkMode: provider.isDarkMode,
                   filled: true,
                   hintText: "\$ Enter Tiker Price, Leave blank if free ticket",
-                  // controller: _firstNameControler,
+                  controller: _ticketPriceControler,
                   border: OutlineInputBorder(
                     borderSide: BorderSide(
                       width: 1.5.w,
@@ -330,9 +347,6 @@ class _TicketScreenState extends State<TicketScreen> {
                           isSharedCapacity
                               ? isSharedCapacitytext = "shared"
                               : isSharedCapacitytext = '';
-                          log(
-                            "isSharedCapacity : ${isSharedCapacitytext.toString()}",
-                          );
                         });
                       },
                     ),
@@ -404,6 +418,14 @@ class _TicketScreenState extends State<TicketScreen> {
                       keyboardType: TextInputType.number,
                       isDarkMode: provider.isDarkMode,
                       filled: true,
+                      onChanged: (value) {
+                        if (isSharedCapacity) {
+                          _independentCapacityControler.text = value;
+                        }
+                        else {
+                          _independentCapacityControler.text = '';
+                        }
+                      },
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       hintText: "Enter Capacity",
                       controller: _independentCapacityControler,
@@ -419,7 +441,76 @@ class _TicketScreenState extends State<TicketScreen> {
                 CustomGradiantButton(
                   buttonName: "Save & Next",
                   onPressed: () {
-                    NavigationService.navigateTo(Routes.othersScreen);
+                    var data = {
+                      // Event New Screeeen
+                      "eventTitle": widget.eventTitle,
+                      "eventDescription": widget.eventDescription,
+                      "startDate": widget.startDate,
+                      "startTime": widget.startTime,
+                      "endDate": widget.endDate,
+                      "endTime": widget.endTime,
+                      "timeZone": widget.timeZone,
+                      "isAllDay": widget.isAllDay,
+                      "bannerImage": widget.bannerImage,
+                      "tag": widget.tag,
+                      "eventStatus": widget.eventStatus,
+
+                      //  Venue Location Screen
+                      "selectedVenueId": widget.selectedVenueId,
+
+                      // Ticket Screen
+                      "ticketType": _ticketTypeController.text.toString(),
+                      "ticketDescription":
+                          _ticketDescriptionController.text.toString(),
+                      "isShowDescription": isShowDescriptionId,
+                      "startTicketDate":
+                          _startDateTicketControler.text.toString(),
+                      "startTicketTime":
+                          _startTimeTicketControler.text.toString(),
+                      "endTicketDate": _endDateTicketControler.text.toString(),
+                      "endTicketTime": _endTimeTicketControler.text.toString(),
+                      "ticketPrice": _ticketPriceControler.text.toString(),
+                      "isShared": isSharedCapacitytext,
+                      "shareCapacityControler":
+                          _shareCapacityControler.text.toString(),
+                      "independentCapacityCOntroller":
+                          _independentCapacityControler.text.toString(),
+                    };
+
+                    log("titcket : ${_ticketTypeController.text.toString()}");
+                    log(
+                      "_ticketDescriptionController : ${_ticketDescriptionController.text.toString()}",
+                    );
+                    log("isShowDescription : ${isShowDescription.toString()}");
+                    log(
+                      "_startDateTicketControler : ${_startDateTicketControler.text.toString()}",
+                    );
+                    log(
+                      "_startTimeTicketControler : ${_startTimeTicketControler.text.toString()}",
+                    );
+                    log(
+                      "_endDateTicketControler : ${_endDateTicketControler.text.toString()}",
+                    );
+                    log(
+                      "_endTimeTicketControler : ${_endTimeTicketControler.text.toString()}",
+                    );
+                    log(
+                      "_ticketPriceControler : ${_ticketPriceControler.text.toString()}",
+                    );
+                    log(
+                      "isSharedCapacitytext : ${isSharedCapacitytext.toString()}",
+                    );
+                    log(
+                      "_shareCapacityControler : ${_shareCapacityControler.text.toString()}",
+                    );
+                    log(
+                      "_independentCapacityControler : ${_independentCapacityControler.text.toString()}",
+                    );
+
+                    /*   NavigationService.navigateToWithArgs(
+                      Routes.othersScreen,
+                      data,
+                    ); */
                   },
                 ),
 
