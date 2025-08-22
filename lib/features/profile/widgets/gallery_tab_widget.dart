@@ -1,22 +1,21 @@
-import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/helpers/all_routes.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class GalleryTabWidget extends StatefulWidget {
-  const GalleryTabWidget({super.key});
+import '../data/model/gallery_response_model.dart';
 
-  @override
-  State<GalleryTabWidget> createState() => _GalleryTabWidgetState();
-}
+class GalleryTabWidget extends StatelessWidget {
+  final bool isDarkMode;
+  final List<Images>? images;
 
-class _GalleryTabWidgetState extends State<GalleryTabWidget> {
-  final List<String> imagePaths = List.generate(
-    10,
-    (_) => Assets.images.feed1.path,
-  );
+  const GalleryTabWidget({
+    super.key,
+    required this.isDarkMode,
+    required this.images,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +24,7 @@ class _GalleryTabWidgetState extends State<GalleryTabWidget> {
       children: [
         // Grid Photo
         GridView.builder(
-          itemCount: imagePaths.length,
+          itemCount: images?.length,
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -34,6 +33,11 @@ class _GalleryTabWidgetState extends State<GalleryTabWidget> {
             crossAxisSpacing: 8.h,
           ),
           itemBuilder: (_, index) {
+            var data = images?[index];
+
+            List<String> imagePaths =
+                images?.map((img) => img.imagePath ?? "").toList() ?? [];
+
             return GestureDetector(
               onTap: () {
                 Map<String, dynamic> data = {
@@ -47,7 +51,9 @@ class _GalleryTabWidgetState extends State<GalleryTabWidget> {
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(4.r),
-                child: Image.asset(imagePaths[index], fit: BoxFit.cover),
+                child: CustomCachedNetworkImage(
+                  imageUrl: data?.imagePath ?? '',
+                ),
               ),
             );
           },

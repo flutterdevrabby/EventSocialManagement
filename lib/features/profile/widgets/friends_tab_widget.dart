@@ -7,16 +7,11 @@ import 'package:provider/provider.dart';
 
 import '../../../gen/colors.gen.dart';
 
-class FriendsTabWidget extends StatefulWidget {
+class FriendsTabWidget extends StatelessWidget {
   final String name;
   final String avatar;
   const FriendsTabWidget({super.key, required this.name, required this.avatar});
 
-  @override
-  State<FriendsTabWidget> createState() => _FriendsTabWidgetState();
-}
-
-class _FriendsTabWidgetState extends State<FriendsTabWidget> {
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
@@ -49,7 +44,7 @@ class _FriendsTabWidgetState extends State<FriendsTabWidget> {
               // Avatar
               ClipOval(
                 child: CustomCachedNetworkImage(
-                  imageUrl: widget.avatar,
+                  imageUrl: avatar,
                   width: 40.w,
                   height: 40.h,
                 ),
@@ -57,7 +52,7 @@ class _FriendsTabWidgetState extends State<FriendsTabWidget> {
 
               // Name
               Text(
-                widget.name,
+                name,
                 style: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
                   color:
                       provider.isDarkMode

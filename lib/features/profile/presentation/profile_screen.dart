@@ -17,6 +17,7 @@ import '../../../provider/theme_provider.dart';
 import '../data/model/followers_response_model.dart';
 import '../data/model/following_response_model.dart';
 import '../data/model/friends_response_model.dart';
+import '../data/model/gallery_response_model.dart';
 import '../data/model/user_response_model.dart';
 import '../widgets/followers_tab_widget.dart';
 import '../widgets/following_tab_widget.dart';
@@ -46,9 +47,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
+
+    // Post Api Call
     authUserPostRxObj.userPostRx();
 
-    // Friends APi Call
+    /*   // Friends APi Call
     friendsRxObj.friendsRx();
 
     // Followers  APi Call
@@ -56,6 +59,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     // Following  APi Call
     followingRxObj.followingRx();
+
+    // Gallery APi Call
+    galleryRxObj.galleryRx(); */
   }
 
   @override
@@ -105,6 +111,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             setState(() {
                               selectedTabIndex = index;
                             });
+
+                          
+                            selectedTabIndex == 0
+                             // Post Api Call
+                                ? authUserPostRxObj.userPostRx()
+                                : selectedTabIndex == 1
+                                ?
+                                // Friends APi Call
+                                friendsRxObj.friendsRx()
+                                : selectedTabIndex == 2
+                                ?
+                                // Followers  APi Call
+                                followersRxObj.followersRx()
+                                : selectedTabIndex == 3
+                                ?
+                                // Following  APi Call
+                                followingRxObj.followingRx()
+                                :
+                                // Gallery APi Call
+                               galleryRxObj.galleryRx();
+
+                               
                           },
                           child:
                               isSelected
@@ -475,7 +503,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     },
                   )
                 else
-                  GalleryTabWidget(),
+                  StreamBuilder<GalleryResponseModel>(
+                    stream: galleryRxObj.galleryRxStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return SizedBox(height: 0.3.sh, child: WaitingWidget());
+                      } else if (!snapshot.hasData ||
+                          snapshot.data!.data!.images!.isEmpty) {
+                        return SizedBox(
+                          height: 0.3.sh,
+                          child: Center(
+                            child: Text(
+                              "You haven't no Photos",
+                              style: TextFontStyle.textStyle16c212B36Poppinsw600
+                                  .copyWith(
+                                    color:
+                                        provider.isDarkMode
+                                            ? Color(0xFFA7B0B9)
+                                            : Color(0xFF919EAB),
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                            ),
+                          ),
+                        );
+                      } else if (snapshot.hasData) {
+                        GalleryResponseModel? galleryModel = snapshot.data;
+                        return GalleryTabWidget(
+                          images: galleryModel?.data?.images,
+                          isDarkMode: provider.isDarkMode,
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    },
+                  ),
               ],
             ),
           ),

@@ -573,9 +573,6 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                   CustomGradiantButton(
                     buttonName: "Save & Next",
                     onPressed: () {
-                      log(
-                        "HashTag::::::::::::::::::===>>>>> ${hashtags.toString()}",
-                      );
                       if (!_formKey.currentState!.validate()) {
                         return;
                       }
