@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
@@ -10,6 +11,7 @@ import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_text_form_field.dart';
@@ -29,7 +31,7 @@ class OthersScreen extends StatefulWidget {
   final String timeZone;
   final int isAllDay;
   final File bannerImage;
-  final List<String> tag;
+  final List<String>? tag;
   final String eventStatus;
 
   // Venue Location Id
@@ -38,17 +40,17 @@ class OthersScreen extends StatefulWidget {
   // Ticket Screen
   final String ticketType;
   final String ticketDescription;
-  final int isShowDescription;
+  final int isShowDescriptionId;
   final String startTicketDate;
   final String startTicketTime;
   final String endTicketDate;
   final String endTicketTime;
   final String ticketPrice;
   final String capacityType;
-  final String shareCapacityControler;
-  final String independentCapacityCOntroller;
+  String? shareCapacityControler;
+  String? independentCapacityController;
 
-  const OthersScreen({
+  OthersScreen({
     super.key,
     required this.eventTitle,
     required this.eventDescription,
@@ -68,15 +70,15 @@ class OthersScreen extends StatefulWidget {
     // Ticket Screen
     required this.ticketType,
     required this.ticketDescription,
-    required this.isShowDescription,
+    required this.isShowDescriptionId,
     required this.startTicketDate,
     required this.startTicketTime,
     required this.endTicketDate,
     required this.endTicketTime,
     required this.ticketPrice,
     required this.capacityType,
-    required this.shareCapacityControler,
-    required this.independentCapacityCOntroller,
+    this.shareCapacityControler,
+    this.independentCapacityController,
   });
 
   @override
@@ -85,9 +87,18 @@ class OthersScreen extends StatefulWidget {
 
 class _OthersScreenState extends State<OthersScreen> {
   String? selectedOption;
-
   final TextEditingController _websiteControler = TextEditingController();
   final TextEditingController _skuControler = TextEditingController();
+
+  @override
+  void dispose() {
+    super.dispose();
+    _websiteControler.dispose();
+    _skuControler.dispose();
+  }
+
+  final _formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
@@ -103,166 +114,120 @@ class _OthersScreenState extends State<OthersScreen> {
           body: SingleChildScrollView(
             physics: BouncingScrollPhysics(),
             padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Event Website Link',
-                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontWeight: FontWeight.w900,
-                    fontSize: 20.sp,
-                  ),
-                ),
-                Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
-                Text(
-                  'Website link',
-                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-
-                UIHelper.verticalSpace(8.h),
-                CustomTextFormField(
-                  isDarkMode: provider.isDarkMode,
-                  filled: true,
-                  hintText: "Enter URL",
-                  controller: _websiteControler,
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                      width: 1.5.w,
-                      color: const Color(0xFFC4CDD5),
+            child: Form(
+              key: _formKey,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Event Website Link',
+                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                      color:
+                          provider.isDarkMode
+                              ? Colors.white
+                              : const Color(0xFF161C24),
+                      fontWeight: FontWeight.w900,
+                      fontSize: 20.sp,
                     ),
-                    borderRadius: BorderRadius.circular(8.r),
                   ),
-                ),
-
-                UIHelper.verticalSpace(16.h),
-                Text(
-                  'Advance',
-                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontWeight: FontWeight.w900,
-                    fontSize: 20.sp,
-                  ),
-                ),
-                UIHelper.verticalSpace(8.h),
-                Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
-                UIHelper.verticalSpace(8.h),
-                Text(
-                  'SKU',
-                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                CustomTextFormField(
-                  isDarkMode: provider.isDarkMode,
-                  filled: true,
-                  hintText: "Enter here your SKU",
-                  // controller: _emailControler,
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                      width: 1.5.w,
-                      color: const Color(0xFFC4CDD5),
+                  Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
+                  Text(
+                    'Website link',
+                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                      color:
+                          provider.isDarkMode
+                              ? Colors.white
+                              : const Color(0xFF161C24),
+                      fontWeight: FontWeight.w900,
                     ),
-                    borderRadius: BorderRadius.circular(8.r),
                   ),
-                ),
-                UIHelper.verticalSpace(10.h),
-                Row(
-                  spacing: 10.w,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SvgPicture.asset(Assets.icons.about),
-                    Expanded(
-                      child: Text(
-                        "A unique identifying code for each ticket type you’re selling",
 
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF454F5B),
-                              fontSize: 14.sp,
-                            ),
+                  UIHelper.verticalSpace(8.h),
+                  CustomTextFormField(
+                    isDarkMode: provider.isDarkMode,
+                    filled: true,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter a URL';
+                      }
+                      // Regular expression for URL validation
+                      final RegExp urlRegex = RegExp(
+                        r'^(https?:\/\/)?([\w-]+(\.[\w-]+)+)(\/[\w- ./?%&=]*)?$',
+                        caseSensitive: false,
+                      );
+                      if (!urlRegex.hasMatch(value)) {
+                        return 'Please enter a valid URL';
+                      }
+                      return null;
+                    },
+                    hintText: "Enter URL",
+                    controller: _websiteControler,
+                    border: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        width: 1.5.w,
+                        color: const Color(0xFFC4CDD5),
                       ),
+                      borderRadius: BorderRadius.circular(8.r),
                     ),
-                  ],
-                ),
-
-                UIHelper.verticalSpace(20.h),
-
-                Text(
-                  'Attendee Collection',
-                  style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
-                    color:
-                        provider.isDarkMode
-                            ? Colors.white
-                            : const Color(0xFF161C24),
-                    fontWeight: FontWeight.w900,
-                    fontSize: 20.sp,
                   ),
-                ),
-                UIHelper.verticalSpace(8.h),
-                Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
-                UIHelper.verticalSpace(8.h),
-                Row(
-                  spacing: 10.w,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SvgPicture.asset(Assets.icons.about),
-                    Expanded(
-                      child: Text(
-                        "Select the default way to sell tickets. Enabling individual attendee collection will allow purchasers to enter a name and email dor each ticket",
 
-                        style: TextFontStyle.textStyle11c94969Poppins400
-                            .copyWith(
-                              color:
-                                  provider.isDarkMode
-                                      ? Colors.white
-                                      : const Color(0xFF454F5B),
-                              fontSize: 14.sp,
-                            ),
+                  UIHelper.verticalSpace(16.h),
+                  Text(
+                    'Advance',
+                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                      color:
+                          provider.isDarkMode
+                              ? Colors.white
+                              : const Color(0xFF161C24),
+                      fontWeight: FontWeight.w900,
+                      fontSize: 20.sp,
+                    ),
+                  ),
+                  UIHelper.verticalSpace(8.h),
+                  Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
+                  UIHelper.verticalSpace(8.h),
+                  Text(
+                    'SKU',
+                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                      color:
+                          provider.isDarkMode
+                              ? Colors.white
+                              : const Color(0xFF161C24),
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  CustomTextFormField(
+                    isDarkMode: provider.isDarkMode,
+                    filled: true,
+                    hintText: "Enter here your SKU",
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter SKU';
+                      }
+                      return null;
+                    },
+
+                    controller: _skuControler,
+                    border: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        width: 1.5.w,
+                        color: const Color(0xFFC4CDD5),
                       ),
+                      borderRadius: BorderRadius.circular(8.r),
                     ),
-                  ],
-                ),
-                UIHelper.verticalSpace(8.h),
+                  ),
+                  UIHelper.verticalSpace(10.h),
+                  Row(
+                    spacing: 10.w,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SvgPicture.asset(Assets.icons.about),
+                      Expanded(
+                        child: Text(
+                          "A unique identifying code for each ticket type you’re selling",
 
-                Column(
-                  children: [
-                    Row(
-                      spacing: 5.w,
-                      children: [
-                        Radio<String>(
-                          value: "option1",
-                          groupValue: selectedOption,
-                          onChanged: (value) {
-                            setState(() {
-                              selectedOption = value;
-                            });
-                          },
-                        ),
-
-                        Text(
-                          "No Individual Attendee Collection",
                           style: TextFontStyle.textStyle11c94969Poppins400
                               .copyWith(
                                 color:
@@ -272,24 +237,36 @@ class _OthersScreenState extends State<OthersScreen> {
                                 fontSize: 14.sp,
                               ),
                         ),
-                      ],
+                      ),
+                    ],
+                  ),
+
+                  UIHelper.verticalSpace(20.h),
+
+                  Text(
+                    'Attendee Collection',
+                    style: TextFontStyle.textStyle14c000000Poppins500.copyWith(
+                      color:
+                          provider.isDarkMode
+                              ? Colors.white
+                              : const Color(0xFF161C24),
+                      fontWeight: FontWeight.w900,
+                      fontSize: 20.sp,
                     ),
+                  ),
+                  UIHelper.verticalSpace(8.h),
+                  Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
+                  UIHelper.verticalSpace(8.h),
+                  Row(
+                    spacing: 10.w,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SvgPicture.asset(Assets.icons.about),
+                      Expanded(
+                        child: Text(
+                          "Select the default way to sell tickets. Enabling individual attendee collection will allow purchasers to enter a name and email dor each ticket",
 
-                    Row(
-                      spacing: 5.w,
-                      children: [
-                        Radio<String>(
-                          value: "option2",
-                          groupValue: selectedOption,
-                          onChanged: (value) {
-                            setState(() {
-                              selectedOption = value;
-                            });
-                          },
-                        ),
-
-                        Text(
-                          "Allow Individual Attendee Collection",
                           style: TextFontStyle.textStyle11c94969Poppins400
                               .copyWith(
                                 color:
@@ -299,89 +276,206 @@ class _OthersScreenState extends State<OthersScreen> {
                                 fontSize: 14.sp,
                               ),
                         ),
-                      ],
-                    ),
-                    Row(
-                      spacing: 5.w,
-                      children: [
-                        Radio<String>(
-                          value: "option3",
-                          groupValue: selectedOption,
-                          onChanged: (value) {
-                            setState(() {
-                              selectedOption = value;
-                            });
-                          },
-                        ),
+                      ),
+                    ],
+                  ),
+                  UIHelper.verticalSpace(8.h),
 
-                        Text(
-                          "Reuire Individual Attendee Collection",
-                          style: TextFontStyle.textStyle11c94969Poppins400
-                              .copyWith(
-                                color:
-                                    provider.isDarkMode
-                                        ? Colors.white
-                                        : const Color(0xFF454F5B),
-                                fontSize: 14.sp,
-                              ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                  Column(
+                    children: [
+                      Row(
+                        spacing: 5.w,
+                        children: [
+                          Radio<String>(
+                            value: "none",
+                            groupValue: selectedOption,
+                            onChanged: (value) {
+                              setState(() {
+                                selectedOption = value;
+                              });
+                            },
+                          ),
 
-                CustomGradiantButton(
-                  buttonName: 'Create new Event',
-                  onPressed: () {
-                    createEventRxObj
-                        .createEventRx(
-                          eventTitle: widget.eventTitle,
-                          eventDescription: widget.eventDescription,
-                          startDate: widget.startDate,
-                          startTime: widget.startTime,
-                          endDate: widget.endDate,
-                          endTime: widget.endTime,
-                          timeZone: widget.timeZone,
-                          isDay: widget.isAllDay,
-                          bannerImage: widget.bannerImage,
-                          tagList: [],
-                          eventStatus: widget.eventStatus,
+                          Text(
+                            "No Individual Attendee Collection",
+                            style: TextFontStyle.textStyle11c94969Poppins400
+                                .copyWith(
+                                  color:
+                                      provider.isDarkMode
+                                          ? Colors.white
+                                          : const Color(0xFF454F5B),
+                                  fontSize: 14.sp,
+                                ),
+                          ),
+                        ],
+                      ),
 
-                          //Venue Location Screen data
-                          selectedVenueId: widget.selectedVenueId,
+                      Row(
+                        spacing: 5.w,
+                        children: [
+                          Radio<String>(
+                            value: "optional",
+                            groupValue: selectedOption,
+                            onChanged: (value) {
+                              setState(() {
+                                selectedOption = value;
+                              });
+                            },
+                          ),
 
-                          // Tickets
-                          ticketType: widget.ticketType,
-                          ticketDescription: widget.ticketDescription,
-                          isshowDescription: widget.isShowDescription,
-                          startTicketDate: widget.startTicketDate,
-                          startTicketTime: widget.startTicketTime,
-                          endTicketDate: widget.endTicketDate,
-                          endTicketTime: widget.endTicketTime,
-                          ticketPrice: widget.ticketPrice,
-                        
-                          capacityType: widget.capacityType,
-                          shareCapacity: int.parse(widget.shareCapacityControler),
-                          independentCapacity: int.parse(widget.independentCapacityCOntroller) ,
-                             
+                          Text(
+                            "Allow Individual Attendee Collection",
+                            style: TextFontStyle.textStyle11c94969Poppins400
+                                .copyWith(
+                                  color:
+                                      provider.isDarkMode
+                                          ? Colors.white
+                                          : const Color(0xFF454F5B),
+                                  fontSize: 14.sp,
+                                ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        spacing: 5.w,
+                        children: [
+                          Radio<String>(
+                            value: "required",
+                            groupValue: selectedOption,
+                            onChanged: (value) {
+                              setState(() {
+                                selectedOption = value;
+                              });
+                            },
+                          ),
 
-                          // Other Screen ALL dATA WILL sTRING
-                          websiteLink: _websiteControler.text.toString(),
-                          sku: _skuControler.text.toString(),
-                          attendeeCollection: selectedOption ?? '',
-                        )
-                        .waitingForFuture()
-                        .then((success) {
-                          if (success) {
-                            _showSuccessAlertDialog(
-                              context: context,
-                              isDarkMode: provider.isDarkMode,
-                            );
-                          }
-                        });
-                  },
-                ),
-              ],
+                          Text(
+                            "Reuire Individual Attendee Collection",
+                            style: TextFontStyle.textStyle11c94969Poppins400
+                                .copyWith(
+                                  color:
+                                      provider.isDarkMode
+                                          ? Colors.white
+                                          : const Color(0xFF454F5B),
+                                  fontSize: 14.sp,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+
+                  CustomGradiantButton(
+                    buttonName: 'Create new Event',
+                    onPressed: () {
+                      log("eventTitle : ${widget.eventTitle}}");
+                      log("eventDescription : ${widget.eventDescription}");
+                      log("startDate : ${widget.startDate}");
+                      log("startTime : ${widget.startTime}");
+                      log("endDate : ${widget.endDate}");
+                      log("endTime : ${widget.endTime}");
+
+                      log("Timezone : ${widget.timeZone}");
+
+                      log("allDayIndex : ${widget.isAllDay}");
+                      log("bannerImage : ${widget.bannerImage}");
+                      log("hashtags : ${widget.tag}");
+
+                      ///
+                      log("selectedVenueId : ${widget.selectedVenueId}");
+
+                      // Ticket Screen
+                      log("ticketType : ${widget.ticketType}");
+                      log("ticketDescription : ${widget.ticketDescription}}");
+                      log(
+                        "isShowDescriptionId : ${widget.isShowDescriptionId}",
+                      );
+                      log("startTicketDate : ${widget.startTicketDate}");
+                      log("startTicketTime : ${widget.startTicketTime}");
+                      log("endTicketDate : ${widget.endTicketDate}");
+                      log("endTicketTime : ${widget.endTicketTime}");
+
+                      // int
+                      log("capacityType : ${widget.capacityType}");
+                      log(
+                        "shareCapacityControler : ${widget.shareCapacityControler}",
+                      );
+                      log(
+                        "independentCapacityController : ${widget.independentCapacityController}",
+                      );
+
+                      final startDate = DateFormat("yyyy-MM-dd").format(
+                        DateFormat("dd-MM-yyyy").parse(widget.startDate),
+                      );
+
+                      final endDate = DateFormat(
+                        "yyyy-MM-dd",
+                      ).format(DateFormat("dd-MM-yyyy").parse(widget.endDate));
+
+                      // ticket
+                      final startTicketDate = DateFormat("yyyy-MM-dd").format(
+                        DateFormat("dd-MM-yyyy").parse(widget.startTicketDate),
+                      );
+
+                      final endTicketDate = DateFormat("yyyy-MM-dd").format(
+                        DateFormat("dd-MM-yyyy").parse(widget.endTicketDate),
+                      );
+
+                      if (_formKey.currentState!.validate()) {}
+
+                      createEventRxObj
+                          .createEventRx(
+                            eventTitle: widget.eventTitle,
+                            eventDescription: widget.eventDescription,
+                            startDate: startDate,
+                            startTime: widget.startTime,
+                            endDate: endDate,
+                            endTime: widget.endTime,
+                            timeZone: widget.timeZone,
+                            isDay: widget.isAllDay,
+                            bannerImage: widget.bannerImage,
+                            tagList: [],
+                            eventStatus: widget.eventStatus,
+
+                            //Venue Location Screen data
+                            selectedVenueId: widget.selectedVenueId,
+
+                            // Tickets
+                            ticketType: widget.ticketType,
+                            ticketDescription: widget.ticketDescription,
+                            isshowDescription: widget.isShowDescriptionId,
+                            startTicketDate: startTicketDate,
+                            startTicketTime: widget.startTicketTime,
+                            endTicketDate: endTicketDate,
+                            endTicketTime: widget.endTicketTime,
+                            ticketPrice: widget.ticketPrice,
+
+                            capacityType: widget.capacityType,
+                            shareCapacity: int.tryParse(
+                              widget.shareCapacityControler ?? "0",
+                            ),
+                            independentCapacity: int.tryParse(
+                              widget.independentCapacityController ?? "0",
+                            ),
+
+                            // Other Screen ALL dATA WILL sTRING
+                            websiteLink: _websiteControler.text.toString(),
+                            sku: _skuControler.text.toString(),
+                            attendeeCollection: selectedOption ?? '',
+                          )
+                          .waitingForFuture()
+                          .then((success) {
+                            if (success) {
+                              _showSuccessAlertDialog(
+                                context: context,
+                                isDarkMode: provider.isDarkMode,
+                              );
+                            }
+                          });
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         );

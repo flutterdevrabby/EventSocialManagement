@@ -143,16 +143,17 @@ final class RouteGenerator {
                 // From Ticket Screen
                 ticketType: args["ticketType"],
                 ticketDescription: args["ticketDescription"],
-                isShowDescription: args["isShowDescription"],
+                isShowDescriptionId: args["isShowDescriptionId"],
                 startTicketDate: args["startTicketDate"],
                 startTicketTime: args["startTicketTime"],
                 endTicketDate: args["endTicketDate"],
                 endTicketTime: args["endTicketTime"],
                 ticketPrice: args["ticketPrice"],
+
                 capacityType: args["capacityType"],
                 shareCapacityControler: args["shareCapacityControler"],
-                independentCapacityCOntroller:
-                    args["independentCapacityCOntroller"],
+                independentCapacityController:
+                    args["independentCapacityController"],
               ),
               settings: settings,
             )
@@ -178,7 +179,7 @@ final class RouteGenerator {
                     // From Ticket Screen
                     ticketType: args["ticketType"],
                     ticketDescription: args["ticketDescription"],
-                    isShowDescription: args["isShowDescription"],
+                    isShowDescriptionId: args["isShowDescriptionId"],
                     startTicketDate: args["startTicketDate"],
                     startTicketTime: args["startTicketTime"],
                     endTicketDate: args["endTicketDate"],
@@ -186,8 +187,8 @@ final class RouteGenerator {
                     ticketPrice: args["ticketPrice"],
                     capacityType: args["capacityType"],
                     shareCapacityControler: args["shareCapacityControler"],
-                    independentCapacityCOntroller:
-                        args["independentCapacityCOntroller"],
+                    independentCapacityController:
+                        args["independentCapacityController"],
                   ),
             );
       case Routes.ticketScreen:

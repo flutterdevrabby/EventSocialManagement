@@ -28,8 +28,9 @@ class VenueDetailsLocationScreen extends StatefulWidget {
   final String timeZone;
   final int isAllDay;
   final File bannerImage;
-  final List<String> tag;
+  final List<String>? tag;
   final String eventStatus;
+
   const VenueDetailsLocationScreen({
     super.key,
     required this.eventTitle,
@@ -103,6 +104,21 @@ class _VenueDetailsLocationScreenState
   @override
   Widget build(BuildContext context) {
     log("default latitude: $latitude, longitude: $longitude");
+
+    log("eventTitle : ${widget.eventTitle}}");
+    log("eventDescription : ${widget.eventDescription}");
+    log("startDate : ${widget.startDate}");
+    log("startTime : ${widget.startTime}");
+    log("endDate : ${widget.endDate}");
+    log("endTime : ${widget.endTime}");
+
+    log("Timezone : ${widget.timeZone}");
+    
+    // int
+    log("allDayIndex : ${widget.isAllDay}");
+    log("bannerImage : ${widget.bannerImage}");
+    log("hashtags : ${widget.tag}");
+    log("eventStatus : ${widget.eventStatus}");
 
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
@@ -274,7 +290,7 @@ class _VenueDetailsLocationScreenState
                               "timeZone": widget.timeZone,
                               "isAllDay": widget.isAllDay,
                               "bannerImage": widget.bannerImage,
-                              "tag": widget.tag,
+                              "tag": widget.tag ?? [],
                               "eventStatus": widget.eventStatus,
                               "selectedVenueId": selectedVenueId,
                             };

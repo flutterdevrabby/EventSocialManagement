@@ -30,11 +30,7 @@ class CreateEventScreen extends StatefulWidget {
 
 class _CreateEventScreenState extends State<CreateEventScreen> {
   List<String> timeZoneList = [
-    "GMT(-5)",
-    "GMT(-6)",
-    "GMT(-7)",
-    "GMT(-8)",
-    "GMT(-10)",
+   "UTC",
   ];
   String? selectedtimeZone;
 
@@ -504,7 +500,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                   Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
                   UIHelper.verticalSpace(16.h),
 
-                  GridView.builder(
+                 /*  GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -566,13 +562,93 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         ),
                       );
                     },
-                  ),
+                  ), */
+
+                  GridView.builder(
+  shrinkWrap: true,
+  physics: const NeverScrollableScrollPhysics(),
+  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2,
+    mainAxisSpacing: 10.w,
+    crossAxisSpacing: 10.w,
+    childAspectRatio: 2.5,
+  ),
+  itemCount: statusList.length,
+  itemBuilder: (context, index) {
+    String status = statusList[index];
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          selectedStatus = _formatStatus(status);
+        });
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 8),
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: selectedStatus == _formatStatus(status)
+                ? Colors.blue
+                : Colors.grey.shade400,
+          ),
+          borderRadius: BorderRadius.circular(12),
+          color: selectedStatus == _formatStatus(status)
+              ? Colors.blue.withValues(alpha: 0.1)
+              : Colors.white,
+        ),
+        child: Row(
+          children: [
+            Radio<String>(
+              value: _formatStatus(status),
+              groupValue: selectedStatus,
+              onChanged: (value) {
+                setState(() {
+                  selectedStatus = value!;
+                });
+              },
+            ),
+            Expanded(
+              child: Text(
+                status, // এখানে Human-readable ফর্ম দেখাবে
+                style: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
+                  color: selectedStatus == _formatStatus(status)
+                      ? Colors.blue
+                      : Colors.black,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  },
+),
+
+
 
                   UIHelper.verticalSpace(24.h),
 
                   CustomGradiantButton(
                     buttonName: "Save & Next",
                     onPressed: () {
+                      
+
+                      log(
+                        "eventTitle : ${_eventTitleControler.text.toString()}",
+                      );
+                      log(
+                        "eventDescription : ${_eventDescriptionControler.text.toString()}",
+                      );
+                      log("startDate : ${_startDateControler.text.toString()}");
+                      log("startTime : ${_startTimeControler.text.toString()}");
+                      log("endDate : ${_endDateControler.text.toString()}");
+                      log("endTime : ${_endTimeControler.text.toString()}");
+                      log("TimeZone : $selectedtimeZone");
+                      // int
+                      log("allDayIndex : ${allDayIndex.runtimeType}");
+                      log("selectedImage : $selectedImage");
+                      log("hashtags : $hashtags");
+                      log("selectedStatus : $selectedStatus");
+
                       if (!_formKey.currentState!.validate()) {
                         return;
                       }
@@ -617,14 +693,14 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         "timeZone": selectedtimeZone,
                         "isAllDay": allDayIndex,
                         "bannerImage": selectedImage,
-                        "tag": hashtags,
+                        "tag[]": ["#tag1", "#tag2"] ?? [],
                         "eventStatus": selectedStatus,
                       };
 
                       NavigationService.navigateToWithArgs(
                         Routes.venueDetailsLocationScreen,
                         data,
-                      );
+                      ); 
                     },
                   ),
 
@@ -637,4 +713,9 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       },
     );
   }
+
+  // Helper function to convert "Going Live" -> "going_live"
+String _formatStatus(String input) {
+  return input.toLowerCase().replaceAll(" ", "_");
+}
 }
