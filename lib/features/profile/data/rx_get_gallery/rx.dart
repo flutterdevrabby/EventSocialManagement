@@ -6,20 +6,20 @@ import '../../../../../helpers/navigation_service.dart';
 import '../../../../../helpers/toast.dart';
 import '../../../../../networks/rx_base.dart';
 import '../../../../helpers/strean_cleaner.dart';
-import '../model/followers_response_model.dart';
+import '../model/gallery_response_model.dart';
 import 'api.dart';
 
-final class GalleryRx extends RxResponseInt<FollowersResponseModel> {
+final class GalleryRx extends RxResponseInt<GalleryResponseModel> {
   final api = GalleryApi.instance;
 
   GalleryRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<FollowersResponseModel> get followersRxStream =>
+  ValueStream<GalleryResponseModel> get galleryRxStream =>
       dataFetcher.stream;
 
-  Future<bool> followersRx() async {
+  Future<bool> galleryRx() async {
     try {
-      FollowersResponseModel data = await api.followersApi();
+      GalleryResponseModel data = await api.galleryApi();
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
@@ -28,7 +28,7 @@ final class GalleryRx extends RxResponseInt<FollowersResponseModel> {
   }
 
   @override
-  handleSuccessWithReturn(FollowersResponseModel data) {
+  handleSuccessWithReturn(GalleryResponseModel data) {
     dataFetcher.sink.add(data);
     return true;
   }

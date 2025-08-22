@@ -35,6 +35,7 @@ import '../features/home/data/rx_post_logout/rx.dart';
 import '../features/profile/data/model/followers_response_model.dart';
 import '../features/profile/data/model/following_response_model.dart';
 import '../features/profile/data/model/friends_response_model.dart';
+import '../features/profile/data/model/gallery_response_model.dart';
 import '../features/profile/data/model/like_unlike_response_model.dart';
 import '../features/profile/data/model/post_delete_response_model.dart';
 import '../features/profile/data/model/user_response_model.dart';
@@ -42,6 +43,7 @@ import '../features/profile/data/rx_delete_post.dart/rx.dart';
 import '../features/profile/data/rx_get_followers/rx.dart';
 import '../features/profile/data/rx_get_following/rx.dart';
 import '../features/profile/data/rx_get_friends/rx.dart';
+import '../features/profile/data/rx_get_gallery/rx.dart';
 import '../features/profile/data/rx_get_user_post/rx.dart';
 import '../features/profile/data/rx_post_like_unlike/rx.dart';
 
@@ -108,6 +110,10 @@ FollowersRx followersRxObj = FollowersRx(
 FollowingRx followingRxObj = FollowingRx(
   empty: FollowingResponseModel(),
   dataFetcher: BehaviorSubject<FollowingResponseModel>(),
+);
+GalleryRx galleryRxObj = GalleryRx(
+  empty: GalleryResponseModel(),
+  dataFetcher: BehaviorSubject<GalleryResponseModel>(),
 );
 
 

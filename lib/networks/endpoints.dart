@@ -43,6 +43,7 @@ final class Endpoints {
   static String friends() => "/friends";
   static String followers() => "/followers";
   static String followings() => "/followings";
+  static String gallery() => "/gallery";
 
  // Home 
   static String allUserPost() => "/post/all";

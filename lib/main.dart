@@ -29,7 +29,7 @@ void main() async {
 
   // Clear cached image/video files when user logs out.
   // This frees up memory/storage used by PhotoManager cache.
-  await PhotoManager.clearFileCache();
+ //await PhotoManager.clearFileCache();
 
   runApp(const MyApp());
 }
