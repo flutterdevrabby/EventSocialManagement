@@ -32,6 +32,8 @@ import '../features/home/data/model/all_user_response_model.dart';
 import '../features/home/data/model/logout_response_model.dart';
 import '../features/home/data/rx_get_all_user_post/rx.dart';
 import '../features/home/data/rx_post_logout/rx.dart';
+import '../features/manage_account/data/model/profile_response_model.dart';
+import '../features/manage_account/data/rx_get_profile/rx.dart';
 import '../features/profile/data/model/followers_response_model.dart';
 import '../features/profile/data/model/following_response_model.dart';
 import '../features/profile/data/model/friends_response_model.dart';
@@ -168,4 +170,8 @@ VenueRx venueRxObj = VenueRx(
 VenueRatingRx venueRatingRxObj = VenueRatingRx(
   empty: VenueRatingResponseModel(),
   dataFetcher: BehaviorSubject<VenueRatingResponseModel>(),
+);
+ProfileRx profileRxObj = ProfileRx(
+  empty: ProfileResponseModel(),
+  dataFetcher: BehaviorSubject<ProfileResponseModel>(),
 );

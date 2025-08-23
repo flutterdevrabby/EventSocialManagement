@@ -63,4 +63,7 @@ final class Endpoints {
   static String venueRating({required int id}) => "/venue/reviews/$id";
   
 
+// Manage Profile
+  static String profile() => "/profile";
+
 }
