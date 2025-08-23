@@ -33,9 +33,9 @@ class CustomGradiantOuterButton extends StatelessWidget {
         padding: EdgeInsets.all(1.5.sp),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-             begin: Alignment(1.00, 1.22),
+            begin: Alignment(1.00, 1.22),
             end: Alignment(-1.50, -0.24),
-            colors: [Color(0xFFF54550), Color(0xFFCD6AD2), Color(0xFF38B7FF)],
+            colors: [Color(0xFFFFC233), Color(0xFF52C7DB)],
           ),
           borderRadius: BorderRadius.circular(borderRadius ?? 99.r),
         ),
@@ -55,7 +55,7 @@ class CustomGradiantOuterButton extends StatelessWidget {
                     color: Colors.black,
                   ),
             ),
-            colors: [Color(0xFFF54550), Color(0xFFCD6AD2), Color(0xFF38B7FF)],
+            colors: [Color(0xFFFFC233), Color(0xFF52C7DB)],
             gradientType: GradientType.linear,
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,

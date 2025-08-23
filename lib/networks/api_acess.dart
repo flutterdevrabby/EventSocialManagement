@@ -46,6 +46,10 @@ import '../features/profile/data/rx_get_friends/rx.dart';
 import '../features/profile/data/rx_get_gallery/rx.dart';
 import '../features/profile/data/rx_get_user_post/rx.dart';
 import '../features/profile/data/rx_post_like_unlike/rx.dart';
+import '../features/venue/data/model/venue_response_model.dart';
+import '../features/venue/data/rx_get_venue/rx.dart';
+import '../features/venue_details/data/model/venue_rating_reponse_model.dart';
+import '../features/venue_details/data/rx_post_venue/rx.dart';
 
 SignupRx signupRxObj = SignupRx(
   empty: SignupResponseModel(),
@@ -153,4 +157,15 @@ VenueListRx venueListRxObj = VenueListRx(
 CreateEventRx createEventRxObj = CreateEventRx(
   empty: CreateEventResponseModel(),
   dataFetcher: BehaviorSubject<CreateEventResponseModel>(),
+);
+
+
+// Venue
+VenueRx venueRxObj = VenueRx(
+  empty: VenueResponseModel(),
+  dataFetcher: BehaviorSubject<VenueResponseModel>(),
+);
+VenueRatingRx venueRatingRxObj = VenueRatingRx(
+  empty: VenueRatingResponseModel(),
+  dataFetcher: BehaviorSubject<VenueRatingResponseModel>(),
 );

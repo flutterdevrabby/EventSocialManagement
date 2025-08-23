@@ -1,18 +1,24 @@
 import 'package:collegepark50_app/constants/text_font_style.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
+import 'package:collegepark50_app/helpers/toast.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
 
 import '../../../common_widgets/custom_gradiant_button.dart';
 import '../../../common_widgets/custom_gradiant_outerbutton .dart';
 import '../../../common_widgets/custom_text_form_field.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../networks/api_acess.dart';
+import '../../venue/data/model/venue_response_model.dart';
 
 class VenueFeedbackTabWidget extends StatefulWidget {
-  const VenueFeedbackTabWidget({super.key});
+  final Venue? data;
+  const VenueFeedbackTabWidget({super.key, required this.data});
 
   @override
   State<VenueFeedbackTabWidget> createState() => _VenueFeedbackTabWidgetState();
@@ -27,7 +33,6 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
   Widget build(BuildContext context) {
     return Container(
       width: 1.sw,
-
       padding: EdgeInsets.all(16.sp),
       decoration: ShapeDecoration(
         color: Colors.white,
@@ -50,6 +55,7 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
                 ),
               ),
 
+              // user Rationg
               RatingBar.builder(
                 itemSize: 20.sp,
                 initialRating: 0,
@@ -85,11 +91,12 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
 
           Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
 
+          // User Rating
           CustomTextFormField(
             isDarkMode: true,
             fillColor: AppColors.cFFFFFF,
             filled: true,
-            maxLines: 3,  
+            maxLines: 3,
             hintText: "Enter Review Here",
             controller: _userRatingController,
             border: OutlineInputBorder(
@@ -112,14 +119,36 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
               Expanded(
                 child: CustomGradiantOuterButton(
                   buttonName: 'Cancel',
-                  onPressed: () {},
+                  onPressed: () {
+                    setState(() {
+                      userRating == 0.0;
+                      _userRatingController.text == "";
+                    });
+                  },
                 ),
               ),
               UIHelper.verticalSpace(8.h),
               Expanded(
                 child: CustomGradiantButton(
                   buttonName: 'Post Feedback',
-                  onPressed: () {},
+                  onPressed: () {
+                    venueRatingRxObj
+                        .venueRatingRx(
+                          comment: _userRatingController.text.toString(),
+                          rating: userRating.toString(),
+                          id: widget.data!.id!,
+                        )
+                        .waitingForFuture()
+                        .then((sucess) {
+                          venueRxObj.venueRx();
+                          ToastUtil.showShortToast(
+                            title: "Success",
+                            message: "Review submitted successfully",
+                          );
+                          userRating == 0.0;
+                          _userRatingController.text == "";
+                        });
+                  },
                 ),
               ),
             ],
@@ -147,7 +176,7 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
                     height: 20.h,
                   ),
                   Text(
-                    "4.8",
+                    (widget.data?.averageRating ?? 0.0).toString(),
                     style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
                       color: const Color(0xFF1B1F3B),
                       fontSize: 14.sp,
@@ -172,10 +201,11 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
           Divider(color: const Color(0xFFDFE3E8), thickness: 1.w),
 
           ListView.builder(
-            itemCount: 10,
+            itemCount: widget.data?.reviews?.length,
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
             itemBuilder: (_, index) {
+              var data = widget.data?.reviews?[index];
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -184,7 +214,7 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Text(
-                        "Jessica Williams",
+                        data?.user?.name ?? '',
                         style: TextFontStyle.textStyle16c212B36Poppinsw600
                             .copyWith(
                               color: const Color(0xFF1B1F3B),
@@ -194,7 +224,7 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
                       ),
 
                       RatingBarIndicator(
-                        rating: 3.5,
+                        rating: double.tryParse(data?.rating ?? "") ?? 0.0,
                         itemBuilder:
                             (context, index) =>
                                 const Icon(Icons.star, color: Colors.amber),
@@ -208,7 +238,7 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
                   UIHelper.verticalSpace(5.h),
 
                   Text(
-                    "14 Nov 2025",
+                    DateFormat('dd MMM yyyy, hh:mm a').format(data!.createdAt!),
                     style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
                       color: const Color(0xFF637381),
                       fontSize: 12.sp,
@@ -217,7 +247,7 @@ class _VenueFeedbackTabWidgetState extends State<VenueFeedbackTabWidget> {
                   ),
                   UIHelper.verticalSpace(8.h),
                   Text(
-                    "Beautiful venue with great amenities. The only reason I'm not giving 5 stars is because parking got a bit crowded with our large event",
+                    data.comment ?? "",
                     style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
                       color: const Color(0xFF637381),
                       fontSize: 12.sp,

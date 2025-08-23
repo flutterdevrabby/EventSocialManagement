@@ -100,24 +100,11 @@ final class RouteGenerator {
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: VenueDetailsScreen(
-                image: args["image"],
-                venueTitle: args["venueTitle"],
-                location: args["location"],
-                venueDescription: args["venueDescription"],
-                venueRating: args["venueRating"],
-              ),
+              widget: VenueDetailsScreen(data: args["data"]),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder:
-                  (context) => VenueDetailsScreen(
-                    image: args["image"],
-                    venueTitle: args["venueTitle"],
-                    location: args["location"],
-                    venueDescription: args["venueDescription"],
-                    venueRating: args["venueRating"],
-                  ),
+              builder: (context) => VenueDetailsScreen(data: args["data"]),
             );
       case Routes.othersScreen:
         final args = settings.arguments as Map;

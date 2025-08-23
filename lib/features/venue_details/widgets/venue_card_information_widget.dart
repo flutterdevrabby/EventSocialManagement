@@ -3,22 +3,15 @@ import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
 import 'package:text_gradiate/text_gradiate.dart';
 
 import '../../../gen/assets.gen.dart';
+import '../../venue/data/model/venue_response_model.dart';
 
 class VenueCardInformationWidget extends StatelessWidget {
-  final String organizerName;
-  final String organizerLogo;
-  final String dateTime;
-  final String location;
-  const VenueCardInformationWidget({
-    super.key,
-    required this.organizerName,
-    required this.organizerLogo,
-    required this.dateTime,
-    required this.location,
-  });
+  final Venue? data;
+  const VenueCardInformationWidget({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +52,7 @@ class VenueCardInformationWidget extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Text(
-                  "Accommodates up to 500 guests",
+                  "${(data?.capacity ?? 0).toString() ?? ""} Seats",
                   style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
                     color: const Color(0xFF637381),
                   ),
@@ -77,17 +70,25 @@ class VenueCardInformationWidget extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Text(
-                  "9AM - 12 AM EST",
+                  data?.serviceStartTime != null
+                      ? DateFormat(
+                        'dd MMM yyyy, hh:mm a',
+                      ).format(data!.serviceStartTime!.toLocal())
+                      : "N/A",
                   style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
                     color: const Color(0xFF637381),
                   ),
                 ),
               ),
-              UIHelper.verticalSpace(10.h),
+              UIHelper.verticalSpace(5.h),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Text(
-                  "Available 7 days a week",
+                  data?.serviceEndTime != null
+                      ? DateFormat(
+                        'dd MMM yyyy, hh:mm a',
+                      ).format(data!.serviceEndTime!.toLocal())
+                      : "N/A",
                   style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
                     color: const Color(0xFF637381),
                   ),
@@ -111,7 +112,7 @@ class VenueCardInformationWidget extends StatelessWidget {
                       height: 20.h,
                     ),
                     Text(
-                      "+88 01000 00 00",
+                      data?.phone ?? '',
                       style: TextFontStyle.textStyle14c0C0C26Poppins400
                           .copyWith(color: const Color(0xFF637381)),
                     ),
@@ -132,7 +133,7 @@ class VenueCardInformationWidget extends StatelessWidget {
                       height: 20.h,
                     ),
                     Text(
-                      "info@gmail.com",
+                      data?.email ?? '',
                       style: TextFontStyle.textStyle14c0C0C26Poppins400
                           .copyWith(color: const Color(0xFF637381)),
                     ),
@@ -149,18 +150,14 @@ class VenueCardInformationWidget extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: TextGradiate(
                   text: Text(
-                    'Starting from \$5000',
+                    "\$${(data?.ticketPrice ?? 0.0).toStringAsFixed(2)}",
                     style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w700,
                       color: const Color(0xFFF54550),
                     ),
                   ),
-                  colors: [
-                    const Color(0xFF38B7FF),
-                    const Color(0xFFCD6AD2),
-                    const Color(0xFFF54550),
-                  ],
+                  colors: [const Color(0xFFFFC233), const Color(0xFF52C7DB)],
                   gradientType: GradientType.linear,
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
@@ -169,15 +166,6 @@ class VenueCardInformationWidget extends StatelessWidget {
               ),
 
               UIHelper.verticalSpace(10.h),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Text(
-                  "Pricing varies based on event type and selected date",
-                  style: TextFontStyle.textStyle14c0C0C26Poppins400.copyWith(
-                    color: const Color(0xFF637381),
-                  ),
-                ),
-              ),
             ],
           ),
         ),

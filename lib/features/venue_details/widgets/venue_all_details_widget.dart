@@ -3,6 +3,7 @@ import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:readmore/readmore.dart';
 
 import '../../../../constants/text_font_style.dart';
 
@@ -11,7 +12,8 @@ class VenueAllDetailWidget extends StatelessWidget {
   final String venueTitle;
   final String location;
   final String venueDescription;
-  final String venueRating;
+  final double venueRating;
+  final bool isDarkMode;
 
   const VenueAllDetailWidget({
     super.key,
@@ -20,6 +22,7 @@ class VenueAllDetailWidget extends StatelessWidget {
     required this.location,
     required this.venueDescription,
     required this.venueRating,
+    required this.isDarkMode,
   });
 
   @override
@@ -62,7 +65,7 @@ class VenueAllDetailWidget extends StatelessWidget {
                   height: 14.h,
                 ),
                 Text(
-                  venueRating,
+                  venueRating.toString(),
                   style: TextFontStyle.textStyle12c000000Poppins400.copyWith(
                     color: const Color(0xFF161C24),
                   ),
@@ -82,10 +85,24 @@ class VenueAllDetailWidget extends StatelessWidget {
 
         UIHelper.verticalSpace(10.h),
 
-        Text(
+        ReadMoreText(
           venueDescription,
+
           style: TextFontStyle.textStyle13SFProText400.copyWith(
-            color: const Color(0xFF454F5B),
+            color: isDarkMode ? Color(0xFFA7B0B9) : Color(0xFF919EAB),
+            fontSize: 12.sp,
+          ),
+          trimMode: TrimMode.Line,
+
+          lessStyle: TextFontStyle.textStyle13SFProText400.copyWith(
+            fontWeight: FontWeight.bold,
+            color: isDarkMode ? Color(0xFFFFFFFF) : Color(0xFF000000),
+            fontSize: 12.sp,
+          ),
+
+          moreStyle: TextFontStyle.textStyle13SFProText400.copyWith(
+            fontWeight: FontWeight.bold,
+            color: isDarkMode ? Color(0xFFFFFFFF) : Color(0xFF000000),
             fontSize: 12.sp,
           ),
         ),
@@ -116,7 +133,7 @@ Widget _buildContent({
               isFontSize
                   ? TextFontStyle.textStyle13SFProText400.copyWith(
                     color: const Color(0xFF454F5B),
-                    fontSize: 12.sp,
+                    fontSize: 14.sp,
                   )
                   : TextFontStyle.textStyle13SFProText400.copyWith(
                     color: const Color(0xFF454F5B),

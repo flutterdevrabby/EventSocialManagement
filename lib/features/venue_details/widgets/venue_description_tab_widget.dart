@@ -5,9 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../common_widgets/custom_gradiant_button.dart';
 import '../../../common_widgets/custom_gradiant_outerbutton .dart';
+import '../../venue/data/model/venue_response_model.dart';
 
 class VenueDescriptionTabWidget extends StatelessWidget {
-  const VenueDescriptionTabWidget({super.key});
+  // Venue Response Model
+  final Venue? data;
+  const VenueDescriptionTabWidget({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -28,44 +31,7 @@ class VenueDescriptionTabWidget extends StatelessWidget {
             children: [
               //
               Text(
-                'The rapidly expanding start-up scene in Bangladesh is exciting and an indication of the potential in our youth. ',
-                style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
-                  color: const Color(0xFF4E576A),
-                  fontSize: 14.sp,
-                ),
-              ),
-
-              UIHelper.verticalSpace(16.h),
-
-              Text(
-                'Partnership',
-                style: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
-                  color: const Color(0xFF161C24),
-                  fontSize: 14.sp,
-                ),
-              ),
-              UIHelper.verticalSpace(8.h),
-
-              Text(
-                'The rapidly expanding start-up scene in Bangladesh is exciting and an indication of the potential in our youth. ',
-                style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
-                  color: const Color(0xFF4E576A),
-                  fontSize: 14.sp,
-                ),
-              ),
-              UIHelper.verticalSpace(16.h),
-              Text(
-                'Private Limited Company',
-                style: TextFontStyle.textStyle16c0C0C26Poppins600.copyWith(
-                  color: const Color(0xFF161C24),
-                  fontSize: 14.sp,
-                ),
-              ),
-
-              UIHelper.verticalSpace(8.h),
-
-              Text(
-                'This is the ultimate and most preferred legal form. Shareholders have limited liability .',
+                data?.detail?.description ?? "",
                 style: TextFontStyle.textStyle13cA7A7A7Poppins400.copyWith(
                   color: const Color(0xFF4E576A),
                   fontSize: 14.sp,

@@ -1,12 +1,16 @@
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
+import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../helpers/ui_helpers.dart';
+import '../../../networks/api_acess.dart';
 import '../../../provider/theme_provider.dart';
+import '../data/model/venue_response_model.dart';
 import '../widgets/venue_card_widget.dart';
 
 class VenueScreen extends StatefulWidget {
@@ -17,6 +21,13 @@ class VenueScreen extends StatefulWidget {
 }
 
 class _VenueScreenState extends State<VenueScreen> {
+  @override
+  void initState() {
+    super.initState();
+
+    venueRxObj.venueRx();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
@@ -35,7 +46,8 @@ class _VenueScreenState extends State<VenueScreen> {
           ),
 
           body: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            physics: BouncingScrollPhysics(),
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 24.h,
@@ -50,23 +62,59 @@ class _VenueScreenState extends State<VenueScreen> {
                   ),
                 ),
 
-                ListView.builder(
-                  itemCount: 10,
-                  shrinkWrap: true,
-                  padding: EdgeInsets.zero,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemBuilder: (_, index) {
-                    return VenueCardWidget(
-                      isDarkMode: provider.isDarkMode,
-                      venueRating: "4.8",
-                      image: Assets.images.feed1.path,
-                      venueTitle: 'Grand Horizon Ballroom',
-                      location: 'Downtown',
-                      venueDescription:
-                          'An elegant venue perfect for weddings, corporate events, and special occasions.',
-                    );
+                StreamBuilder<VenueResponseModel>(
+                  stream: venueRxObj.venueRxStream,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return SizedBox(height: 0.3.sh, child: WaitingWidget());
+                    } else if (!snapshot.hasData ||
+                        snapshot.data!.data!.venues!.isEmpty) {
+                      return SizedBox(
+                        height: 0.3.sh,
+                        child: Center(
+                          child: Text(
+                            "You haven't no Venue",
+                            style: TextFontStyle.textStyle16c212B36Poppinsw600
+                                .copyWith(
+                                  color:
+                                      provider.isDarkMode
+                                          ? Color(0xFFA7B0B9)
+                                          : Color(0xFF919EAB),
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                          ),
+                        ),
+                      );
+                    } else if (snapshot.hasData) {
+                      VenueResponseModel? venueModel = snapshot.data;
+                      return ListView.builder(
+                        itemCount: venueModel?.data?.venues?.length,
+                        shrinkWrap: true,
+                        padding: EdgeInsets.zero,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemBuilder: (_, index) {
+        
+                          var data = venueModel?.data?.venues?[index];
+                          return VenueCardWidget(
+                            isDarkMode: provider.isDarkMode,
+                            venueRating: data?.averageRating ?? 0.0,
+                            image: Assets.images.feed1.path,
+                            venueTitle: data?.title ?? "",
+                            location: data?.location ?? "",
+                            venueDescription: data?.detail?.description ?? "",
+
+                            data: data,
+                          );
+                        },
+                      );
+                    } else {
+                      return SizedBox.shrink();
+                    }
                   },
                 ),
+
+                UIHelper.verticalSpaceMediumLarge,
               ],
             ),
           ),

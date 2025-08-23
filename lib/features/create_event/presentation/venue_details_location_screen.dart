@@ -77,6 +77,9 @@ class _VenueDetailsLocationScreenState
       target: LatLng(latitude, longitude),
       zoom: 14.4746,
     );
+
+
+    
     venueListRxObj
         .venueListRx()
         .then((VenueListResponseModel response) {

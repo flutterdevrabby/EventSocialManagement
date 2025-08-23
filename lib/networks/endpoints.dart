@@ -57,4 +57,10 @@ final class Endpoints {
   static String venueList() => "/venue/list";
   static String createEvent() => "/event/store";
 
+
+  // Venue
+  static String venue() => "/venue";
+  static String venueRating({required int id}) => "/venue/reviews/$id";
+  
+
 }

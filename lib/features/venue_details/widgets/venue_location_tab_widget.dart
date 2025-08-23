@@ -1,18 +1,77 @@
+import 'dart:async';
+import 'dart:developer';
+
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../../../common_widgets/custom_gradiant_button.dart';
 import '../../../common_widgets/custom_gradiant_outerbutton .dart';
+import '../../venue/data/model/venue_response_model.dart';
 
-class VenueLocationTabWidget extends StatelessWidget {
-  const VenueLocationTabWidget({super.key});
+class VenueLocationTabWidget extends StatefulWidget {
+  // Venue Response Model
+  final Venue? data;
+  const VenueLocationTabWidget({super.key, required this.data});
+
+  @override
+  State<VenueLocationTabWidget> createState() => _VenueLocationTabWidgetState();
+}
+
+class _VenueLocationTabWidgetState extends State<VenueLocationTabWidget> {
+  double latitude = 23.8103;
+  double longitude = 90.4125;
+
+  Set<Marker> _markers = {};
+
+  final Completer<GoogleMapController> _controller =
+      Completer<GoogleMapController>();
+  late CameraPosition _kGooglePlex;
+
+  @override
+  void initState() {
+    super.initState();
+    _kGooglePlex = CameraPosition(
+      target: LatLng(latitude, longitude),
+      zoom: 14.4746,
+    );
+
+    latitude = widget.data?.latitude ?? 23.8103;
+    longitude = widget.data?.longitude ?? 90.4125;
+
+    getLocation();
+  }
+
+  Future<void> getLocation() async {
+    //  Google Map camera move
+    final GoogleMapController controller = await _controller.future;
+    setState(() {
+      _markers = {
+        Marker(
+          markerId: MarkerId(widget.data?.id.toString() ?? ''),
+          position: LatLng(latitude, longitude),
+          infoWindow: InfoWindow(
+            title: widget.data?.location ?? 'Selected Location',
+          ),
+        ),
+      };
+
+      controller.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(target: LatLng(latitude, longitude), zoom: 14.4746),
+        ),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    log("default lat : ${latitude.toString()}");
+    log("default long : ${longitude.toString()}");
     return Container(
       width: 1.sw,
       padding: EdgeInsets.all(16.sp),
@@ -35,6 +94,7 @@ class VenueLocationTabWidget extends StatelessWidget {
           ),
           UIHelper.verticalSpace(10.h),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 8.w,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
@@ -44,7 +104,7 @@ class VenueLocationTabWidget extends StatelessWidget {
                 height: 20.h,
               ),
               Text(
-                "123 Elegant Avenue, Downtown",
+                widget.data?.location ?? "",
                 style: TextFontStyle.textStyle16c212B36Poppinsw600.copyWith(
                   color: const Color(0xFF454F5B),
                   fontSize: 14.sp,
@@ -65,20 +125,40 @@ class VenueLocationTabWidget extends StatelessWidget {
             children: [
               Expanded(
                 flex: 3,
-                child: Image.asset(
+                child: SizedBox(
+                  height: 200.h,
+                  width: 200.w,
+                  child: GoogleMap(
+                    initialCameraPosition: _kGooglePlex,
+                    markers: _markers,
+                    onMapCreated: (GoogleMapController controller) {
+                      _controller.complete(controller);
+                    },
+                  ),
+                ),
+
+                /* Image.asset(
                   Assets.images.map.path,
                   width: 1.sw,
                   height: 110.h,
                   fit: BoxFit.cover,
-                ),
+                ), */
               ),
               Expanded(
                 flex: 1,
-                child: Image.asset(
-                  Assets.images.getDirection.path,
-                  width: 20.w,
-                  height: 110.h, 
-                  fit: BoxFit.contain,
+                child: InkWell(
+                  onTap: () {
+                    getLocation();
+
+                     log("update lat : ${latitude.toString()}");
+    log("update long : ${longitude.toString()}");
+                  },
+                  child: Image.asset(
+                    Assets.images.getDirection.path,
+                    width: 20.w,
+                    height: 110.h,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
             ],

@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:text_gradiate/text_gradiate.dart';
 
 import '../../../provider/theme_provider.dart';
+import '../../venue/data/model/venue_response_model.dart';
 import '../widgets/venue_all_details_widget.dart';
 import '../widgets/venue_card_information_widget.dart';
 import '../widgets/venue_description_tab_widget.dart';
@@ -17,19 +18,9 @@ import '../widgets/venue_highlight_tab_widget.dart';
 import '../widgets/venue_location_tab_widget.dart';
 
 class VenueDetailsScreen extends StatefulWidget {
-  final String image;
-  final String venueTitle;
-  final String location;
-  final String venueDescription;
-  final String venueRating;
-  const VenueDetailsScreen({
-    super.key,
-    required this.image,
-    required this.venueTitle,
-    required this.location,
-    required this.venueDescription,
-    required this.venueRating,
-  });
+  // Venue Response Model
+  final Venue? data;
+  const VenueDetailsScreen({super.key, required this.data});
 
   @override
   State<VenueDetailsScreen> createState() => _VenueDetailsScreenState();
@@ -64,26 +55,24 @@ class _VenueDetailsScreenState extends State<VenueDetailsScreen> {
 
           body: SingleChildScrollView(
             physics: BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
                 VenueAllDetailWidget(
-                  venueRating: widget.venueRating,
-                  image: widget.image,
-                  venueTitle: widget.venueTitle,
-                  location: widget.location,
-                  venueDescription: widget.venueDescription,
+                  venueRating: widget.data?.averageRating ?? 0.0,
+                  image: Assets.images.avatar.path,
+                  venueTitle: widget.data?.title ?? "",
+                  location: widget.data?.location ?? "",
+                  venueDescription: widget.data?.detail?.description ?? "",
+                  isDarkMode: provider.isDarkMode,
                 ),
 
+                UIHelper.verticalSpace(10.h),
+
                 //  Venue Card Information Widget
-                VenueCardInformationWidget(
-                  organizerName: 'organizerName',
-                  organizerLogo: Assets.icons.activeIcon,
-                  dateTime: 'dateTime',
-                  location: 'location',
-                ),
+                VenueCardInformationWidget(data: widget.data),
 
                 UIHelper.verticalSpace(24.h),
                 // Custom Tabbar
@@ -115,9 +104,8 @@ class _VenueDetailsScreenState extends State<VenueDetailsScreen> {
                                           ),
                                     ),
                                     colors: const [
-                                      Color(0xFF38B7FF),
-                                      Color(0xFFCD6AD2),
-                                      Color(0xFFF54550),
+                                      Color(0xFFFFC233),
+                                      Color(0xFF52C7DB),
                                     ],
                                     gradientType: GradientType.linear,
                                     begin: Alignment.centerLeft,
@@ -139,10 +127,15 @@ class _VenueDetailsScreenState extends State<VenueDetailsScreen> {
                   ),
                 ),
 
-                if (selectedTabIndex == 0) VenueDescriptionTabWidget(),
-                if (selectedTabIndex == 1) VenueHighlightTabWidget(),
-                if (selectedTabIndex == 2) VenueLocationTabWidget(),
-                if (selectedTabIndex == 3) VenueFeedbackTabWidget(),
+                if (selectedTabIndex == 0)
+                  VenueDescriptionTabWidget(data: widget.data),
+                if (selectedTabIndex == 1)
+                  VenueHighlightTabWidget(data: widget.data),
+                if (selectedTabIndex == 2) VenueLocationTabWidget(data: widget.data),
+                if (selectedTabIndex == 3) VenueFeedbackTabWidget(data: widget.data),
+
+
+                UIHelper.verticalSpaceMedium
               ],
             ),
           ),
