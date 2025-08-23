@@ -17,9 +17,15 @@ final class VenueRatingApi {
     required int id,
   }) async {
     try {
-      Map data = {"rating": rating, "comment": comment};
+      FormData formData = FormData.fromMap({
+        "comment": comment,
+        "rating": rating,
+      });
 
-      Response response = await postHttp(Endpoints.venueRating(id: id), data);
+      Response response = await postHttp(
+        Endpoints.venueRating(id: id),
+        formData,
+      );
       if (response.statusCode == 200 || response.statusCode == 201) {
         VenueRatingResponseModel data = VenueRatingResponseModel.fromRawJson(
           json.encode(response.data),

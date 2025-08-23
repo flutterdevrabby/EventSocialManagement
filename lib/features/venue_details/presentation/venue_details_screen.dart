@@ -131,11 +131,15 @@ class _VenueDetailsScreenState extends State<VenueDetailsScreen> {
                   VenueDescriptionTabWidget(data: widget.data),
                 if (selectedTabIndex == 1)
                   VenueHighlightTabWidget(data: widget.data),
-                if (selectedTabIndex == 2) VenueLocationTabWidget(data: widget.data),
-                if (selectedTabIndex == 3) VenueFeedbackTabWidget(data: widget.data),
+                if (selectedTabIndex == 2)
+                  VenueLocationTabWidget(data: widget.data),
+                if (selectedTabIndex == 3)
+                  VenueFeedbackTabWidget(
+                    data: widget.data,
+                    isDarkMode: provider.isDarkMode,
+                  ),
 
-
-                UIHelper.verticalSpaceMedium
+                UIHelper.verticalSpaceMedium,
               ],
             ),
           ),
