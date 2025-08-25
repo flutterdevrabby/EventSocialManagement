@@ -2,17 +2,22 @@ import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dar
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../common_widgets/custom_alert_box.dart';
 import '../../../../common_widgets/custom_read_more_widget.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
+import '../../../../helpers/toast.dart';
+import '../../../../networks/api_acess.dart';
 import '../../../../provider/theme_provider.dart';
+import '../../../profile/widgets/custom_pop_up_widget.dart';
 
 class FeedCardWidget extends StatefulWidget {
   final String userPhoto;
@@ -28,6 +33,7 @@ class FeedCardWidget extends StatefulWidget {
   final VoidCallback onTapLike;
   final bool isLike;
   final int id;
+  final bool isMyPost;
 
   const FeedCardWidget({
     super.key,
@@ -44,6 +50,7 @@ class FeedCardWidget extends StatefulWidget {
     required this.onTapLike,
     required this.isLike,
     required this.id,
+    required this.isMyPost,
   });
 
   @override
@@ -128,7 +135,7 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                     ),
                   ),
 
-                  /*   CustomPopUpWidget(
+              widget.  isMyPost ?   CustomPopUpWidget(
                     isDarkMode: provider.isDarkMode,
                     items: ["Edit", "Delete"],
                     onSelected: (value) {
@@ -149,12 +156,13 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                                 .waitingForFuture()
                                 .then((success) {
                                   if (success) {
-                                    authUserPostRxObj.userPostRx();
+                                     NavigationService.goBack;
+                                    userAllPostRxObj.userPostRx();
                                     ToastUtil.showShortToast(
                                       title: "Success",
                                       message: "Post deleted successfully",
                                     );
-                                    NavigationService.goBack;
+                                   
                                   } else {
                                     ToastUtil.showShortToast(
                                       title: "Error",
@@ -166,7 +174,7 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                         );
                       }
                     },
-                  ), */
+                  ) :SizedBox.shrink(),
                 ],
               ),
 

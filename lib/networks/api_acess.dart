@@ -29,16 +29,20 @@ import '../features/event/data/rx_get_my_event/rx.dart';
 import '../features/event/data/rx_get_past_event/rx.dart';
 import '../features/event/data/rx_get_upcomming_event/rx.dart';
 import '../features/home/data/model/all_user_response_model.dart';
+
+import '../features/home/data/model/feed_like_unlike_response_model.dart';
 import '../features/home/data/model/logout_response_model.dart';
 import '../features/home/data/rx_get_all_user_post/rx.dart';
+import '../features/home/data/rx_post_like_unlike_feed/rx.dart';
 import '../features/home/data/rx_post_logout/rx.dart';
 import '../features/manage_account/data/model/profile_response_model.dart';
+import '../features/manage_account/data/model/update_profile_response.dart';
 import '../features/manage_account/data/rx_get_profile/rx.dart';
+import '../features/manage_account/data/rx_post_profile/rx.dart';
 import '../features/profile/data/model/followers_response_model.dart';
 import '../features/profile/data/model/following_response_model.dart';
 import '../features/profile/data/model/friends_response_model.dart';
 import '../features/profile/data/model/gallery_response_model.dart';
-import '../features/profile/data/model/like_unlike_response_model.dart';
 import '../features/profile/data/model/post_delete_response_model.dart';
 import '../features/profile/data/model/user_response_model.dart';
 import '../features/profile/data/rx_delete_post.dart/rx.dart';
@@ -47,7 +51,6 @@ import '../features/profile/data/rx_get_following/rx.dart';
 import '../features/profile/data/rx_get_friends/rx.dart';
 import '../features/profile/data/rx_get_gallery/rx.dart';
 import '../features/profile/data/rx_get_user_post/rx.dart';
-import '../features/profile/data/rx_post_like_unlike/rx.dart';
 import '../features/venue/data/model/venue_response_model.dart';
 import '../features/venue/data/rx_get_venue/rx.dart';
 import '../features/venue_details/data/model/venue_rating_reponse_model.dart';
@@ -101,10 +104,7 @@ DeletePostRx deletePostRxObj = DeletePostRx(
   empty: PostDeleteResponseModel(),
   dataFetcher: BehaviorSubject<PostDeleteResponseModel>(),
 );
-LikeUnlikeRx likeUnlikeRxObj = LikeUnlikeRx(
-  empty: LikeUnlikeResponseModel(),
-  dataFetcher: BehaviorSubject<LikeUnlikeResponseModel>(),
-);
+
 FriendsRx friendsRxObj = FriendsRx(
   empty: FriendsResponseModel(),
   dataFetcher: BehaviorSubject<FriendsResponseModel>(),
@@ -122,17 +122,15 @@ GalleryRx galleryRxObj = GalleryRx(
   dataFetcher: BehaviorSubject<GalleryResponseModel>(),
 );
 
-
-
-
-
 // Home BottomBar
 UserAllPostRx userAllPostRxObj = UserAllPostRx(
   empty: AllUserResponseModel(),
   dataFetcher: BehaviorSubject<AllUserResponseModel>(),
 );
-
-
+FeedLikeUnlikeRx feedLikeUnlikeRxObj = FeedLikeUnlikeRx(
+  empty: FeedLikeUnlikeResponseModel(),
+  dataFetcher: BehaviorSubject<FeedLikeUnlikeResponseModel>(),
+);
 
 // Event Screen
 
@@ -161,7 +159,6 @@ CreateEventRx createEventRxObj = CreateEventRx(
   dataFetcher: BehaviorSubject<CreateEventResponseModel>(),
 );
 
-
 // Venue
 VenueRx venueRxObj = VenueRx(
   empty: VenueResponseModel(),
@@ -174,4 +171,8 @@ VenueRatingRx venueRatingRxObj = VenueRatingRx(
 ProfileRx profileRxObj = ProfileRx(
   empty: ProfileResponseModel(),
   dataFetcher: BehaviorSubject<ProfileResponseModel>(),
+);
+UpdateProfileRx updateProfileRxObj = UpdateProfileRx(
+  empty: UpdateProfileResponseModel(),
+  dataFetcher: BehaviorSubject<UpdateProfileResponseModel>(),
 );

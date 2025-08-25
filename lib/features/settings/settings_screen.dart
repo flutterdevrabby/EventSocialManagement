@@ -64,11 +64,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     isSwitch: false,
                     isDarkMode: provider.isDarkMode,
                   ),
-                  _buildNavItem(
+                  /*  _buildNavItem(
                     title: "Privacy Setting",
                     isSwitch: false,
                     isDarkMode: provider.isDarkMode,
-                  ),
+                  ), */
                   _buildNavItem(
                     title: "Location Preferences",
                     isSwitch: false,

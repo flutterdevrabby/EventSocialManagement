@@ -271,6 +271,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         vertical: 5.h,
                                       ),
                                       child: FeedCardWidget(
+                                        isMyPost: post?.isMyPost ?? false,
                                         id: post?.id ?? 0,
                                         userPhoto: post?.user?.avatar ?? '',
                                         userName: post?.user?.name ?? '',
@@ -282,11 +283,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                         totalComments: post?.commentCount ?? 0,
                                         totalShare: post?.shareCount ?? 0,
                                         isLike: provider.likeList.contains(
-                                          index,
+                                          post?.id,
                                         ),
                                         onTapLike:
                                             () => provider.toggleLikeUpdate(
-                                              index,
+                                              post!.id!,
                                             ),
                                         index: index,
                                       ),

@@ -1,3 +1,6 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/custom_gradiant_button.dart';
 import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
@@ -9,6 +12,7 @@ import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:provider/provider.dart';
 
@@ -43,10 +47,37 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   }
 
   final List<AssetEntity> _selectedImages = []; // store selected images
-  List<AssetEntity> _allImages = []; // all gallery images
+  final List<AssetEntity> _allImages = []; // all gallery images
+
+  //
+
+  List<File> mediaList = [];
+
+  Future<void> multiImagePicker() async {
+    final ImagePicker picker = ImagePicker();
+    final List<XFile> images = await picker.pickMultiImage();
+    if (images != null) {
+      mediaList.addAll(images.map((xfile) => File(xfile.path)));
+    }
+
+    // Pick multiple images and videos.
+    //final List<XFile> medias = await picker.pickMultipleMedia();
+  }
+
+  Future<void> multiVideoPicker() async {
+    final ImagePicker picker = ImagePicker();
+    final List<XFile> medias = await picker.pickMultipleMedia();
+    if (medias != null) {
+      mediaList.addAll(medias.map((xfile) => File(xfile.path)));
+    }
+
+    // Pick multiple images and videos.
+    //final List<XFile> medias = await picker.pickMultipleMedia();
+  }
 
   @override
   Widget build(BuildContext context) {
+    log(mediaList.length.toString());
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -134,7 +165,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         // Camera Icon
                         InkWell(
                           onTap: () async {
-                            await loadGalleryImages();
+                            // await loadGalleryImages();
+                            multiImagePicker();
                           },
                           child: SvgPicture.asset(
                             Assets.icons.cameraIcon,
@@ -145,7 +177,9 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
 
                         // Video Icon
                         InkWell(
-                          onTap: () {},
+                          onTap: () {
+                            multiVideoPicker();
+                          },
                           child: SvgPicture.asset(
                             Assets.icons.videoIcon,
                             width: 20.w,
@@ -223,7 +257,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       return; // Stop further execution
     }
 
-    // Permission granted → continue loading images
+    /*   // Permission granted → continue loading images
     List<AssetPathEntity> albums = await PhotoManager.getAssetPathList(
       type: RequestType.image,
       onlyAll: true,
@@ -237,6 +271,6 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       setState(() {
         _allImages = images;
       });
-    }
+    } */
   }
 }
