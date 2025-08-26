@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
@@ -67,6 +69,8 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
         _showAllImages ? totalImages : (totalImages >= 2 ? 2 : totalImages);
     int remaining = totalImages - 2;
 
+    log(widget.content.toString());
+
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Container(
@@ -135,46 +139,54 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                     ),
                   ),
 
-              widget.  isMyPost ?   CustomPopUpWidget(
-                    isDarkMode: provider.isDarkMode,
-                    items: ["Edit", "Delete"],
-                    onSelected: (value) {
-                      if (value == "Edit") {
-                        NavigationService.navigateToWithArgs(
-                          Routes.createPostScreen,
-                          {"bottomId": 0, "isTitle": true},
-                        );
-                      } else {
-                        showCustomAlertBox(
-                          context: context,
-                          title: "Delete Post",
-                          message: "Are you sure you want to delete this post?",
-                          buttonText: "Delete",
-                          onPressed: () {
-                            deletePostRxObj
-                                .deletePostRx(postId: widget.id)
-                                .waitingForFuture()
-                                .then((success) {
-                                  if (success) {
-                                     NavigationService.goBack;
-                                    userAllPostRxObj.userPostRx();
-                                    ToastUtil.showShortToast(
-                                      title: "Success",
-                                      message: "Post deleted successfully",
-                                    );
-                                   
-                                  } else {
-                                    ToastUtil.showShortToast(
-                                      title: "Error",
-                                      message: "Failed to delete post",
-                                    );
-                                  }
-                                });
-                          },
-                        );
-                      }
-                    },
-                  ) :SizedBox.shrink(),
+                  widget.isMyPost
+                      ? CustomPopUpWidget(
+                        isDarkMode: provider.isDarkMode,
+                        items: ["Edit", "Delete"],
+                        onSelected: (value) {
+                          if (value == "Edit") {
+                            log("content : ${widget.content}");
+                            NavigationService.navigateToWithArgs(
+                              Routes.createPostScreen,
+                              {
+                                "bottomId": 0,
+                                "isTitle": true,
+                                "content": widget.content,
+                                "mediaList": widget.imageList,
+                              },
+                            );
+                          } else {
+                            showCustomAlertBox(
+                              context: context,
+                              title: "Delete Post",
+                              message:
+                                  "Are you sure you want to delete this post?",
+                              buttonText: "Delete",
+                              onPressed: () {
+                                deletePostRxObj
+                                    .deletePostRx(postId: widget.id)
+                                    .waitingForFuture()
+                                    .then((success) {
+                                      if (success) {
+                                        NavigationService.goBack;
+                                        userAllPostRxObj.userPostRx();
+                                        ToastUtil.showShortToast(
+                                          title: "Success",
+                                          message: "Post deleted successfully",
+                                        );
+                                      } else {
+                                        ToastUtil.showShortToast(
+                                          title: "Error",
+                                          message: "Failed to delete post",
+                                        );
+                                      }
+                                    });
+                              },
+                            );
+                          }
+                        },
+                      )
+                      : SizedBox.shrink(),
                 ],
               ),
 

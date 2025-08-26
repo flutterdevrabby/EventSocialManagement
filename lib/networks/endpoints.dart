@@ -34,7 +34,6 @@ final class Endpoints {
   static String logout() => "/logout";
   static String updateRole() => "/update-role";
 
-
   // Profile BottomBar  api
 
   static String userPost() => "/post/index";
@@ -45,10 +44,9 @@ final class Endpoints {
   static String followings() => "/followings";
   static String gallery() => "/gallery";
 
- // Home 
+  // Home
   static String allUserPost() => "/post/all";
   static String feedLikeUnlike({required int id}) => "/post/like/$id";
-
 
   // Event Section
   static String allEvent() => "/event";
@@ -58,14 +56,14 @@ final class Endpoints {
   static String venueList() => "/venue/list";
   static String createEvent() => "/event/store";
 
-
   // Venue
   static String venue() => "/venue";
   static String venueRating({required int id}) => "/venue/reviews/$id";
-  
 
-// Manage Profile
+  // Manage Profile
   static String profile() => "/profile";
   static String updateProfile() => "/update-profile";
 
+  // Create Post
+  static String createPost() => "/post/store";
 }

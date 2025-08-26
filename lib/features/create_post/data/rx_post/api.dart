@@ -1,7 +1,5 @@
-/* import 'dart:convert';
-
+import 'dart:convert';
 import 'package:dio/dio.dart';
-
 import '../../../../../../networks/dio/dio.dart';
 import '../../../../../../networks/endpoints.dart';
 import '../../../../../../networks/exception_handler/data_source.dart';
@@ -15,12 +13,25 @@ final class CreatePostApi {
 
   Future<CreatePostResponseModel> createPostApi({
     required String content,
-    required List imageList,
-    required List videosList,
+    List<String>? media,
   }) async {
     try {
-      FormData data = FormData.fromMap({"content": content, "images[]": imageList,  "videos[]": imageList});
-      Response response = await postHttp(Endpoints.signIn(), data);
+      // Convert each path to MultipartFile properly
+      List<MultipartFile> mediaFiles = [];
+      if (media != null && media.isNotEmpty) {
+        for (var path in media) {
+          mediaFiles.add(
+            await MultipartFile.fromFile(path, filename: path.split('/').last),
+          );
+        }
+      }
+
+      FormData data = FormData.fromMap({
+        "content": content,
+        "media[]": mediaFiles,
+      });
+
+      Response response = await postHttp(Endpoints.createPost(), data);
       if (response.statusCode == 200 || response.statusCode == 201) {
         CreatePostResponseModel data = CreatePostResponseModel.fromRawJson(
           json.encode(response.data),
@@ -36,4 +47,3 @@ final class CreatePostApi {
     }
   }
 }
- */

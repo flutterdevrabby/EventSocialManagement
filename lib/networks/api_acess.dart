@@ -20,6 +20,8 @@ import '../features/create_event/data/models/create_event_response_model.dart';
 import '../features/create_event/data/models/venue_list_response_model.dart';
 import '../features/create_event/data/rx_get_venue_list/rx.dart';
 import '../features/create_event/data/rx_post_create/rx.dart';
+import '../features/create_post/data/model/create_post_response_model.dart';
+import '../features/create_post/data/rx_post/rx.dart';
 import '../features/event/data/models/all_event_response_model.dart';
 import '../features/event/data/models/my_event_reponse_model.dart';
 import '../features/event/data/models/past_event_response_model.dart';
@@ -175,4 +177,11 @@ ProfileRx profileRxObj = ProfileRx(
 UpdateProfileRx updateProfileRxObj = UpdateProfileRx(
   empty: UpdateProfileResponseModel(),
   dataFetcher: BehaviorSubject<UpdateProfileResponseModel>(),
+);
+
+// Create Post
+
+CreatePostRx createPostRxObj = CreatePostRx(
+  empty: CreatePostResponseModel(),
+  dataFetcher: BehaviorSubject<CreatePostResponseModel>(),
 );

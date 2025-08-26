@@ -276,7 +276,7 @@ final class RouteGenerator {
             : CupertinoPageRoute(
               builder: (context) => LocationPreferencesScreen(),
             );
-  /*     case Routes.privacySettingScreen:
+      /*     case Routes.privacySettingScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
               widget: PrivacySettingScreen(),
@@ -338,6 +338,8 @@ final class RouteGenerator {
         return Platform.isAndroid
             ? _FadedTransitionRoute(
               widget: CreatePostScreen(
+                content: args["content"],
+                mediaList: args["mediaList"],
                 isTitle: args["isTitle"],
                 bottomId: args["bottomId"],
               ),
@@ -346,6 +348,8 @@ final class RouteGenerator {
             : CupertinoPageRoute(
               builder:
                   (context) => CreatePostScreen(
+                    content: args["content"],
+                    mediaList: args["mediaList"],
                     isTitle: args["isTitle"],
                     bottomId: args["bottomId"],
                   ),
