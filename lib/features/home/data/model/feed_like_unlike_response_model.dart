@@ -1,36 +1,36 @@
 import 'dart:convert';
 
-class LikeUnlikeResponseModel {
+class FeedLikeUnlikeResponseModel {
     bool? success;
     String? message;
     Data? data;
     int? code;
 
-    LikeUnlikeResponseModel({
+    FeedLikeUnlikeResponseModel({
         this.success,
         this.message,
         this.data,
         this.code,
     });
 
-    LikeUnlikeResponseModel copyWith({
+    FeedLikeUnlikeResponseModel copyWith({
         bool? success,
         String? message,
         Data? data,
         int? code,
     }) => 
-        LikeUnlikeResponseModel(
+        FeedLikeUnlikeResponseModel(
             success: success ?? this.success,
             message: message ?? this.message,
             data: data ?? this.data,
             code: code ?? this.code,
         );
 
-    factory LikeUnlikeResponseModel.fromRawJson(String str) => LikeUnlikeResponseModel.fromJson(json.decode(str));
+    factory FeedLikeUnlikeResponseModel.fromRawJson(String str) => FeedLikeUnlikeResponseModel.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory LikeUnlikeResponseModel.fromJson(Map<String, dynamic> json) => LikeUnlikeResponseModel(
+    factory FeedLikeUnlikeResponseModel.fromJson(Map<String, dynamic> json) => FeedLikeUnlikeResponseModel(
         success: json["success"],
         message: json["message"],
         data: json["data"] == null ? null : Data.fromJson(json["data"]),
@@ -105,7 +105,7 @@ class Data {
 class User {
     int? id;
     String? name;
-    dynamic avatar;
+    String? avatar;
 
     User({
         this.id,
@@ -116,7 +116,7 @@ class User {
     User copyWith({
         int? id,
         String? name,
-        dynamic avatar,
+        String? avatar,
     }) => 
         User(
             id: id ?? this.id,

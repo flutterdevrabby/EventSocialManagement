@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+/* import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../../../../../helpers/all_routes.dart';
@@ -9,10 +9,10 @@ import '../../../../helpers/strean_cleaner.dart';
 import '../model/like_unlike_response_model.dart';
 import 'api.dart';
 
-final class LikeUnlikeRx extends RxResponseInt<LikeUnlikeResponseModel> {
+final class FeedLikeUnlikeRx extends RxResponseInt<LikeUnlikeResponseModel> {
   final api = LikeUnlikeApi.instance;
 
-  LikeUnlikeRx({required super.empty, required super.dataFetcher});
+  FeedLikeUnlikeRx({required super.empty, required super.dataFetcher});
 
   ValueStream<LikeUnlikeResponseModel> get likeUnlikeRxStream =>
       dataFetcher.stream;
@@ -54,3 +54,4 @@ final class LikeUnlikeRx extends RxResponseInt<LikeUnlikeResponseModel> {
     return false;
   }
 }
+ */

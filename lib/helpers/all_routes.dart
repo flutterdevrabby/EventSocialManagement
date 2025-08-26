@@ -22,9 +22,8 @@ import '../features/event_details/presentation/event_details_screen.dart';
 import '../features/home/widgets/all_event/all_event_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/location_preference/location_preference_screen.dart';
-import '../features/manage_account/manage_account_screen.dart';
+import '../features/manage_account/presentation/manage_account_screen.dart';
 import '../features/notification/notification_screen.dart';
-import '../features/privacy_setting/privacy_setting_screen.dart';
 import '../features/register/presentation/register_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/venue/presentation/venue_screen.dart';
@@ -277,13 +276,13 @@ final class RouteGenerator {
             : CupertinoPageRoute(
               builder: (context) => LocationPreferencesScreen(),
             );
-      case Routes.privacySettingScreen:
+  /*     case Routes.privacySettingScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
               widget: PrivacySettingScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => PrivacySettingScreen());
+            : CupertinoPageRoute(builder: (context) => PrivacySettingScreen()); */
       case Routes.manageAccountScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

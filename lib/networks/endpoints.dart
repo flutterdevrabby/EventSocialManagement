@@ -47,6 +47,7 @@ final class Endpoints {
 
  // Home 
   static String allUserPost() => "/post/all";
+  static String feedLikeUnlike({required int id}) => "/post/like/$id";
 
 
   // Event Section
@@ -65,5 +66,6 @@ final class Endpoints {
 
 // Manage Profile
   static String profile() => "/profile";
+  static String updateProfile() => "/update-profile";
 
 }

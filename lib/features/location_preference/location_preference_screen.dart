@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../../common_widgets/custom_gradiant_button.dart';
@@ -19,45 +22,38 @@ class LocationPreferencesScreen extends StatefulWidget {
 }
 
 class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
-  List<String> cityList = [
-    "New York City",
-    "Los Angeles",
-    "Chicago",
-    "Houston",
-    "Phoenix",
-    "Philadelphia",
-    "San Atonio",
-    "San Diego",
-    "Dallas",
-    "San Jose",
-  ];
-  List<String> stateList = [
-    "New York",
-    "California",
-    "Illinois",
-    "Texas",
-    "Ariona",
-    "Pennsylvania",
-    "Texas",
-    "California",
-    "Texas",
-    "California",
-  ];
   final TextEditingController _addressControler = TextEditingController();
-
+  final TextEditingController _cityControler = TextEditingController();
+  final TextEditingController _stateControler = TextEditingController();
   final TextEditingController _zipControler = TextEditingController();
-
-  String? selectedCity;
-  String? selectedState;
-
-  bool isOn = false;
 
   @override
   void dispose() {
     _addressControler.dispose();
-
+    _cityControler.dispose();
+    _stateControler.dispose();
     _zipControler.dispose();
     super.dispose();
+  }
+
+  late CameraPosition _kGooglePlex;
+
+  bool isLoading = true;
+  double latitude = 23.8103;
+  double longitude = 90.4125;
+
+  final Set<Marker> _markers = {};
+
+  final Completer<GoogleMapController> _controller =
+      Completer<GoogleMapController>();
+
+  @override
+  void initState() {
+    super.initState();
+    _kGooglePlex = CameraPosition(
+      target: LatLng(latitude, longitude),
+      zoom: 14.4746,
+    );
   }
 
   @override
@@ -73,6 +69,7 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
           ),
 
           body: SingleChildScrollView(
+            physics: BouncingScrollPhysics(),
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -115,7 +112,10 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
                   filled: true,
-                    isDarkMode: provider.isDarkMode,
+                  textInputAction: TextInputAction.done,
+                  keyboardType: TextInputType.text,
+
+                  isDarkMode: provider.isDarkMode,
                   hintText: "Write your address",
                   controller: _addressControler,
                   border: OutlineInputBorder(
@@ -139,17 +139,20 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-              /*   CustomDropdownWidget(
+                CustomTextFormField(
+                  filled: true,
+                  readOnly: true,
                   isDarkMode: provider.isDarkMode,
-                  items: cityList,
-                  value: selectedCity,
-                  hintText: 'Select City',
-                  onChanged: (val) {
-                    setState(() {
-                      selectedCity = val!;
-                    });
-                  },
-                ), */
+                  //      hintText: "Write your City",
+                  controller: _cityControler,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1.5.w,
+                      color: const Color(0xFFC4CDD5),
+                    ),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
 
                 UIHelper.verticalSpace(8.h),
                 Text(
@@ -163,17 +166,20 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(10.h),
-             /*    CustomDropdownWidget(
+                CustomTextFormField(
+                  readOnly: true,
+                  filled: true,
                   isDarkMode: provider.isDarkMode,
-                  items: stateList,
-                  value: selectedState,
-                  hintText: 'Select State',
-                  onChanged: (val) {
-                    setState(() {
-                      selectedState = val!;
-                    });
-                  },
-                ), */
+                  //    hintText: "Write your Sate",
+                  controller: _stateControler,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1.5.w,
+                      color: const Color(0xFFC4CDD5),
+                    ),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
 
                 UIHelper.verticalSpace(8.h),
 
@@ -189,9 +195,10 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 CustomTextFormField(
-                    isDarkMode: provider.isDarkMode,
+                  readOnly: true,
+                  isDarkMode: provider.isDarkMode,
                   filled: true,
-                  hintText: "Zip Code",
+                  //   hintText: "Zip Code",
                   controller: _zipControler,
                   border: OutlineInputBorder(
                     borderSide: BorderSide(
@@ -199,6 +206,19 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                       color: const Color(0xFFC4CDD5),
                     ),
                     borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
+
+                UIHelper.verticalSpace(8.h),
+
+                SizedBox(
+                  height: 0.4.sh,
+                  child: GoogleMap(
+                    initialCameraPosition: _kGooglePlex,
+                    markers: _markers,
+                    onMapCreated: (GoogleMapController controller) {
+                      _controller.complete(controller);
+                    },
                   ),
                 ),
 
@@ -210,20 +230,8 @@ class _LocationPreferencesScreenState extends State<LocationPreferencesScreen> {
                     NavigationService.goBack;
                   },
                 ),
-                /* Row(
-                  spacing: 10.w,
-                  children: [
-                    Expanded(
-                      child: CustomOutlinedButton(
-                        text: "Cancel",
-                        onPressed: () {},
-                      ),
-                    ),
-                    Expanded(
-                      child: 
-                    ),
-                  ],
-                ), */
+
+                UIHelper.verticalSpace(50.h),
               ],
             ),
           ),

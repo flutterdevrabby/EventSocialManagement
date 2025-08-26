@@ -17,11 +17,11 @@ final class ProfileRx extends RxResponseInt<ProfileResponseModel> {
 
   ValueStream<ProfileResponseModel> get profileRxStream => dataFetcher.stream;
 
-  Future<bool> profileRx() async {
+  Future<ProfileResponseModel> profileRx() async {
     try {
       ProfileResponseModel data = await api.profileApi();
       handleSuccessWithReturn(data);
-      return true;
+      return data;
     } catch (error) {
       return handleErrorWithReturn(error);
     }
