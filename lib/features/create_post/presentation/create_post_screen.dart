@@ -8,13 +8,16 @@ import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/features/create_post/widgets/video_player_widget.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/all_routes.dart';
 import 'package:collegepark50_app/helpers/di.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
+import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
+import 'package:collegepark50_app/networks/api_acess.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:photo_manager/photo_manager.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_cached_network_image.dart';
@@ -23,11 +26,15 @@ import '../../../provider/theme_provider.dart';
 class CreatePostScreen extends StatefulWidget {
   final int bottomId;
   final bool isTitle;
-
-  const CreatePostScreen({
+  String? content;
+  List<String>? mediaList;
+  CreatePostScreen({
     super.key,
     required this.bottomId,
     required this.isTitle,
+
+    this.content,
+    this.mediaList,
   });
 
   @override
@@ -35,7 +42,7 @@ class CreatePostScreen extends StatefulWidget {
 }
 
 class _CreatePostScreenState extends State<CreatePostScreen> {
-  TextEditingController controller = TextEditingController();
+  TextEditingController createPostController = TextEditingController();
 
   List<String> mediaPaths = []; // store only paths
 
@@ -90,7 +97,28 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+
+    // initialize text field with content if editing
+    createPostController.text = widget.content ?? "";
+
+    // initialize media list if editing
+    if (widget.mediaList != null) {
+      mediaPaths = List<String>.from(widget.mediaList!);
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    createPostController.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    log(widget.content.toString());
+
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -151,13 +179,6 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                               height: 38.h,
                               fit: BoxFit.cover,
                             ),
-
-                            /* Image.asset(
-                              Assets.images.avatar.path,
-                              width: 38.w,
-                              height: 38.h,
-                              fit: BoxFit.cover,
-                            ), */
                           ),
                           Text(
                             "${appData.read(kKeyFirstName)} ${appData.read(kKeyLastName)}",
@@ -217,14 +238,14 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         isDarkMode: provider.isDarkMode,
                         filled: true,
                         hintText: "What's on your mind?",
-                        controller: controller,
+                        controller: createPostController,
                         maxLines: 10,
                         border: OutlineInputBorder(borderSide: BorderSide.none),
                       ),
 
                       Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
+                        spacing: 10.w,
+                        runSpacing: 10.h,
                         children:
                             mediaPaths.asMap().entries.map((entry) {
                               int index = entry.key;
@@ -274,12 +295,12 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                                       },
                                       child: Container(
                                         decoration: BoxDecoration(
-                                          color: Colors.black54,
+                                          color: Colors.transparent,
                                           shape: BoxShape.circle,
                                         ),
                                         child: Icon(
                                           Icons.close,
-                                          color: Colors.white,
+                                          color: Colors.red,
                                           size: 20.sp,
                                         ),
                                       ),
@@ -297,7 +318,45 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                   CustomGradiantButton(
                     buttonName: "Post",
                     onPressed: () {
-                      multiImagePicker();
+                      final text = createPostController.text.trim();
+                      final hasText = text.isNotEmpty;
+                      final hasMedia = mediaPaths.isNotEmpty;
+
+                      if (!hasText && !hasMedia) {
+                        // Show a warning if both are empty
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              "Please write something or add media.",
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+
+                      createPostRxObj
+                          .createPostRx(
+                            content: createPostController.text.toString(),
+                            media: mediaPaths,
+                          )
+                          .waitingForFuture()
+                          .then((sucess) {
+                            if (sucess) {
+                              // Home Screeen all Feed Tab Screen Data will Fetch When new data will Created.
+
+                              userAllPostRxObj.userPostRx();
+
+                              // and Back home Screen
+
+                              if (widget.bottomId == 0) {
+                                NavigationService.goBack;
+                              } else {
+                                NavigationService.navigateToReplacement(
+                                  Routes.navigationScreen,
+                                );
+                              }
+                            }
+                          });
                     },
                   ),
                 ],
