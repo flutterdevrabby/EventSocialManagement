@@ -37,6 +37,8 @@ import '../features/home/data/model/logout_response_model.dart';
 import '../features/home/data/rx_get_all_user_post/rx.dart';
 import '../features/home/data/rx_post_like_unlike_feed/rx.dart';
 import '../features/home/data/rx_post_logout/rx.dart';
+import '../features/location_preference/data/model/location_preferences_response_model.dart';
+import '../features/location_preference/data/rx_post/rx.dart';
 import '../features/manage_account/data/model/profile_response_model.dart';
 import '../features/manage_account/data/model/update_profile_response.dart';
 import '../features/manage_account/data/rx_get_profile/rx.dart';
@@ -184,4 +186,11 @@ UpdateProfileRx updateProfileRxObj = UpdateProfileRx(
 CreatePostRx createPostRxObj = CreatePostRx(
   empty: CreatePostResponseModel(),
   dataFetcher: BehaviorSubject<CreatePostResponseModel>(),
+);
+
+
+//
+LocationPreferencesRx locationPreferencesRxxObj = LocationPreferencesRx(
+  empty: LocationPreferencesResponseModel(),
+  dataFetcher: BehaviorSubject<LocationPreferencesResponseModel>(),
 );

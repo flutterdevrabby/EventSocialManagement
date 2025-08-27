@@ -6,7 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
-
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
@@ -16,7 +15,7 @@ import 'networks/dio/dio.dart';
 import 'provider/theme_provider.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();    
 
   await GetStorage.init();
 
@@ -25,10 +24,6 @@ void main() async {
   // initiInternetChecker();
 
   DioSingleton.instance.create();
-
-  // Clear cached image/video files when user logs out.
-  // This frees up memory/storage used by PhotoManager cache.
- //await PhotoManager.clearFileCache();
 
   runApp(const MyApp());
 }
@@ -88,7 +83,7 @@ class UtillScreenMobile extends StatelessWidget {
 
             onGenerateRoute: RouteGenerator.generateRoute,
 
-            home: Loading()
+            home: Loading(),
           ),
         );
       },

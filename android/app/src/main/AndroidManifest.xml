@@ -5,6 +5,16 @@
  <!-- Internet -->
 <uses-permission android:name="android.permission.INTERNET" />
 
+<uses-permission android:name="android.ACCESS_FINE_LOCATION" />
+
+
+  <!-- Always include this permission -->
+ <!--  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> -->
+
+  <!-- Include only if your app benefits from precise location access. --> -->
+  <!-- <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />  -->
+
+
 <!-- Android 13+ (API 33+) -->
 <!-- Access images -->
 <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>

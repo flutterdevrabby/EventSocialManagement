@@ -66,4 +66,7 @@ final class Endpoints {
 
   // Create Post
   static String createPost() => "/post/store";
+
+  ///update-location
+ static String updateLocation() => "/update-location";
 }
