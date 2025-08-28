@@ -4,6 +4,8 @@ import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dar
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
+import 'package:collegepark50_app/features/home/data/model/feed_all_comments_response_model.dart';
+import 'package:collegepark50_app/features/home/widgets/feed_tab_comments_widget.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
@@ -76,7 +78,7 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
     commentCount = widget.totalComments;
 
     // All User Like API Call here
-    feedAllLikeRxObj.feedAllLikeRx(id: widget.id);
+    //feedAllLikeRxObj.feedAllLikeRx(id: widget.id);
   }
 
   void _handleLike() {
@@ -107,7 +109,7 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
         _showAllImages ? totalImages : (totalImages >= 2 ? 2 : totalImages);
     int remaining = totalImages - 2;
 
-    log(widget.content.toString());
+    log("id =======================>>>>. ${widget.id.toString()}");
 
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
@@ -355,6 +357,9 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                 children: [
                   InkWell(
                     onTap: () {
+                      // Indivial api call for all User like
+                      feedAllLikeRxObj.feedAllLikeRx(id: widget.id);
+                      log(widget.id.toString());
                       showModalBottomSheet(
                         //   isScrollControlled: true,
                         context: context,
@@ -401,6 +406,21 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                                   ],
                                 ),
 
+                                Text(
+                                  likeCount == 0
+                                      ? ''
+                                      : "$likeCount Like${likeCount == 1 ? '' : 's'}",
+                                  style: TextFontStyle
+                                      .textStyle12c000000Poppins400
+                                      .copyWith(
+                                        fontSize: 16.sp,
+                                        color:
+                                            provider.isDarkMode
+                                                ? Colors.white
+                                                : Color(0xFF000000),
+                                      ),
+                                ),
+
                                 //  All Like
                                 StreamBuilder<FeedAllLikeResponseModel>(
                                   stream: feedAllLikeRxObj.feedAllLikeRxStream,
@@ -412,7 +432,7 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                                         snapshot.data!.data!.isEmpty) {
                                       return Center(
                                         child: Text(
-                                          "Comments not available",
+                                          "Likes not available",
                                           style: TextFontStyle
                                               .textStyle12c000000Poppins400
                                               .copyWith(
@@ -505,22 +525,166 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                     ),
                   ),
 
-                  //
-                  Text(
-                    commentCount == 0
-                        ? ''
-                        : "$commentCount Comment${commentCount == 1 ? '' : 's'}",
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
+                  ///
 
-                    style: TextFontStyle.textStyle12c000000Poppins400.copyWith(
-                      color:
-                          provider.isDarkMode
-                              ? Color(0xFFC4CDD5)
-                              : Color(0xFF637381),
+                  ///
+                  /// Comments
+                  InkWell(
+                    onTap: () {
+                      // Indivial api call for all User like
+                      feedAllCommentsRxObj.feedAllCommentsRx(id: widget.id);
+
+                      showModalBottomSheet(
+                        isScrollControlled: true,
+                        context: context,
+                        useSafeArea: true,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(10.r),
+                            topRight: Radius.circular(10.r),
+                          ),
+                        ),
+
+                        builder: (_) {
+                          return Container(
+                            //   padding: EdgeInsets.symmetric(horizontal: 20.w),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(10.r),
+                                topRight: Radius.circular(10.r),
+                              ),
+                              color:
+                                  widget.isDarkMode
+                                      ? Colors.black
+                                      : Colors.white,
+                            ),
+                            child: Column(
+                              spacing: 10.h,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    BackButton(
+                                      onPressed: () {
+                                        NavigationService.goBack;
+                                      },
+                                      color:
+                                          widget.isDarkMode
+                                              ? Colors.white
+                                              : Colors.black,
+                                    ),
+                                    Text(
+                                      "People who comments",
+                                      style: TextFontStyle
+                                          .textStyle12c000000Poppins400
+                                          .copyWith(
+                                            fontSize: 16.sp,
+                                            color:
+                                                provider.isDarkMode
+                                                    ? Colors.white
+                                                    : Color(0xFF000000),
+                                          ),
+                                    ),
+                                  ],
+                                ),
+
+                                //  All Comments
+                                StreamBuilder<FeedAllCommentsResponseModel>(
+                                  stream:
+                                      feedAllCommentsRxObj
+                                          .feedAllCommentsRxStream,
+                                  builder: (context, snapshot) {
+                                    if (snapshot.connectionState ==
+                                        ConnectionState.waiting) {
+                                      return WaitingWidget();
+                                    } else if (!snapshot.hasData ||
+                                        snapshot.data!.data!.isEmpty) {
+                                      return Center(
+                                        child: Text(
+                                          "Comments not available",
+                                          style: TextFontStyle
+                                              .textStyle12c000000Poppins400
+                                              .copyWith(
+                                                fontSize: 16.sp,
+                                                color:
+                                                    provider.isDarkMode
+                                                        ? Colors.white
+                                                        : Color(0xFF000000),
+                                              ),
+                                        ),
+                                      );
+                                    } else if (snapshot.hasData) {
+                                      return ListView.builder(
+                                        padding: EdgeInsets.zero,
+                                        shrinkWrap: true,
+                                        physics: BouncingScrollPhysics(),
+                                        itemCount: snapshot.data?.data?.length,
+                                        itemBuilder: (_, index) {
+                                          return Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              vertical: 10.h,
+                                              horizontal: 10.w,
+                                            ),
+                                            child: FeedTabCommentsWidget(
+                                              data: snapshot.data?.data?[index],
+                                              isDarkMode: provider.isDarkMode,
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    } else {
+                                      return SizedBox.shrink();
+                                    }
+                                  },
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+                    },
+
+                    child: Text(
+                      commentCount == 0
+                          ? ''
+                          : "$commentCount Comment${commentCount == 1 ? '' : 's'}",
+
+                      style: TextFontStyle.textStyle12c000000Poppins400
+                          .copyWith(
+                            color:
+                                provider.isDarkMode
+                                    ? Color(0xFFC4CDD5)
+                                    : Color(0xFF637381),
+                          ),
                     ),
                   ),
                 ],
               ),
 
+              ////
+              ///
+              ///
+              ///
+              ///
+              ///
               UIHelper.verticalSpace(10.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

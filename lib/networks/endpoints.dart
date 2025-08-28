@@ -46,8 +46,9 @@ final class Endpoints {
 
   // Home
   static String allUserPost() => "/post/all";
-  static String feedLikeUnlike({required int id}) => "/post/like/$id"; // 
+  static String feedLikeUnlike({required int id}) => "/post/like/$id"; //  
    static String feedAllLike({required int id}) => "/post/like/index/$id";
+    static String feedAllComments({required int id}) => "/post/comment/list/$id";
   // Event Section
   static String allEvent() => "/event";
   static String upcommingEvent() => "/event/upcoming";

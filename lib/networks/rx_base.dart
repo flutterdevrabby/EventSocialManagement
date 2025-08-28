@@ -33,4 +33,6 @@ abstract class RxResponseInt<T> {
   void dispose() {
     dataFetcher.close();
   }
+
+
 }

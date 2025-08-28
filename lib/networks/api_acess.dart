@@ -33,9 +33,11 @@ import '../features/event/data/rx_get_past_event/rx.dart';
 import '../features/event/data/rx_get_upcomming_event/rx.dart';
 import '../features/home/data/model/all_user_response_model.dart';
 
+import '../features/home/data/model/feed_all_comments_response_model.dart';
 import '../features/home/data/model/feed_all_like_response_mode.dart';
 import '../features/home/data/model/feed_like_unlike_response_model.dart';
 import '../features/home/data/model/logout_response_model.dart';
+import '../features/home/data/rx_get_all_comments/rx.dart';
 import '../features/home/data/rx_get_all_user_post/rx.dart';
 import '../features/home/data/rx_post_like_unlike_feed/rx.dart';
 import '../features/home/data/rx_post_logout/rx.dart';
@@ -104,7 +106,10 @@ FeedAllLikeRx feedAllLikeRxObj = FeedAllLikeRx(
   empty: FeedAllLikeResponseModel(),
   dataFetcher: BehaviorSubject<FeedAllLikeResponseModel>(),
 );
-
+FeedAllCommentsRx feedAllCommentsRxObj = FeedAllCommentsRx(
+  empty: FeedAllCommentsResponseModel(),
+  dataFetcher: BehaviorSubject<FeedAllCommentsResponseModel>(),
+);
 /// Profile BottomBar Post Auth User
 UserPostRx authUserPostRxObj = UserPostRx(
   empty: UserResponseModel(),
