@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
+import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/loading_helper.dart';
@@ -20,6 +21,7 @@ import '../../../../helpers/toast.dart';
 import '../../../../networks/api_acess.dart';
 import '../../../../provider/theme_provider.dart';
 import '../../../profile/widgets/custom_pop_up_widget.dart';
+import '../../data/model/feed_all_like_response_mode.dart';
 
 class FeedCardWidget extends StatefulWidget {
   final String userPhoto;
@@ -32,10 +34,11 @@ class FeedCardWidget extends StatefulWidget {
   final int totalComments;
   final int totalShare;
   final int index;
-  final VoidCallback onTapLike;
+  //final VoidCallback onTapLike;
   final bool isLike;
   final int id;
   final bool isMyPost;
+  final bool isDarkMode;
 
   const FeedCardWidget({
     super.key,
@@ -49,10 +52,11 @@ class FeedCardWidget extends StatefulWidget {
     required this.totalComments,
     required this.totalShare,
     required this.index,
-    required this.onTapLike,
+    //    required this.onTapLike,
     required this.isLike,
     required this.id,
     required this.isMyPost,
+    required this.isDarkMode,
   });
 
   @override
@@ -60,6 +64,40 @@ class FeedCardWidget extends StatefulWidget {
 }
 
 class _FeedCardWidgetState extends State<FeedCardWidget> {
+  late bool isLiked;
+  late int likeCount;
+  late int commentCount;
+
+  @override
+  void initState() {
+    super.initState();
+    isLiked = widget.isLike;
+    likeCount = widget.totalLike;
+    commentCount = widget.totalComments;
+
+    // All User Like API Call here
+    feedAllLikeRxObj.feedAllLikeRx(id: widget.id);
+  }
+
+  void _handleLike() {
+    setState(() {
+      isLiked = !isLiked;
+      likeCount += isLiked ? 1 : -1;
+    });
+    feedLikeUnlikeRxObj.feedLikeUnlikeRx(id: widget.id).then((success) async {
+      if (success) {
+        /// refresh both feeds
+        userAllPostRxObj.userPostRx();
+      } else {
+        // rollback UI if API fails
+        setState(() {
+          isLiked = !isLiked;
+          likeCount += isLiked ? 1 : -1;
+        });
+      }
+    });
+  }
+
   bool _showAllImages = false;
 
   @override
@@ -312,98 +350,258 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
               UIHelper.verticalSpace(16.h),
 
               // Like, Comment, Share Row
-              FittedBox(
-                child: Row(
-                  children: [
-                    InkWell(
-                      onTap: widget.onTapLike,
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(
-                            Assets.icons.like,
-                            width: 20.w,
-                            height: 20.h,
-                            colorFilter: ColorFilter.mode(
-                              widget.isLike ? Colors.blue : Color(0xFFC4CDD5),
-                              BlendMode.srcIn,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      showModalBottomSheet(
+                        //   isScrollControlled: true,
+                        context: context,
+                        builder: (_) {
+                          return Container(
+                            padding: EdgeInsets.symmetric(horizontal: 20.w),
+                            width: 1.sw,
+                            height: 1.sh,
+                            decoration: BoxDecoration(
+                              color:
+                                  widget.isDarkMode
+                                      ? Colors.black
+                                      : Colors.white,
                             ),
-                          ),
-                          UIHelper.horizontalSpace(5.w),
+                            child: Column(
+                              spacing: 10.h,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    BackButton(
+                                      onPressed: () {
+                                        NavigationService.goBack;
+                                      },
+                                      color:
+                                          widget.isDarkMode
+                                              ? Colors.white
+                                              : Colors.black,
+                                    ),
 
-                          Text(
-                            "${widget.totalLike} Likes",
-                            style: TextFontStyle.textStyle12c000000Poppins400
-                                .copyWith(
-                                  color:
-                                      provider.isDarkMode
-                                          ? widget.isLike
-                                              ? Colors.blue
-                                              : Color(0xFFC4CDD5)
-                                          : widget.isLike
-                                          ? Colors.blue
-                                          : Color(0xFF637381),
+                                    Text(
+                                      "People who reacted",
+                                      style: TextFontStyle
+                                          .textStyle12c000000Poppins400
+                                          .copyWith(
+                                            fontSize: 16.sp,
+                                            color:
+                                                provider.isDarkMode
+                                                    ? Colors.white
+                                                    : Color(0xFF000000),
+                                          ),
+                                    ),
+                                  ],
                                 ),
+
+                                //  All Like
+                                StreamBuilder<FeedAllLikeResponseModel>(
+                                  stream: feedAllLikeRxObj.feedAllLikeRxStream,
+                                  builder: (context, snapshot) {
+                                    if (snapshot.connectionState ==
+                                        ConnectionState.waiting) {
+                                      return WaitingWidget();
+                                    } else if (!snapshot.hasData ||
+                                        snapshot.data!.data!.isEmpty) {
+                                      return Center(
+                                        child: Text(
+                                          "Comments not available",
+                                          style: TextFontStyle
+                                              .textStyle12c000000Poppins400
+                                              .copyWith(
+                                                fontSize: 16.sp,
+                                                color:
+                                                    provider.isDarkMode
+                                                        ? Colors.white
+                                                        : Color(0xFF000000),
+                                              ),
+                                        ),
+                                      );
+                                    } else if (snapshot.hasData) {
+                                      return ListView.builder(
+                                        padding: EdgeInsets.zero,
+                                        shrinkWrap: true,
+                                        physics: BouncingScrollPhysics(),
+                                        itemCount: snapshot.data?.data?.length,
+                                        itemBuilder: (_, index) {
+                                          var data =
+                                              snapshot.data?.data?[index];
+                                          return Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              vertical: 10.h,
+                                            ),
+                                            child: Row(
+                                              spacing: 10.w,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
+                                              children: [
+                                                // Avatar
+                                                ClipOval(
+                                                  child:
+                                                      CustomCachedNetworkImage(
+                                                        height: 30.h,
+                                                        width: 30.w,
+                                                        imageUrl:
+                                                            data?.avatar ?? '',
+                                                      ),
+                                                ),
+                                                // Name
+                                                Text(
+                                                  data?.name ?? "",
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  maxLines: 1,
+
+                                                  style: TextFontStyle
+                                                      .textStyle12c000000Poppins400
+                                                      .copyWith(
+                                                        fontSize: 16.sp,
+                                                        color:
+                                                            provider.isDarkMode
+                                                                ? Colors.white
+                                                                : Color(
+                                                                  0xFF000000,
+                                                                ),
+                                                      ),
+                                                ),
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    } else {
+                                      return SizedBox.shrink();
+                                    }
+                                  },
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+                    },
+                    child: Text(
+                      likeCount == 0
+                          ? ''
+                          : "$likeCount Like${likeCount == 1 ? '' : 's'}",
+                      style: TextFontStyle.textStyle12c000000Poppins400
+                          .copyWith(
+                            color:
+                                provider.isDarkMode
+                                    ? isLiked
+                                        ? Colors.blue
+                                        : Color(0xFFC4CDD5)
+                                    : isLiked
+                                    ? Colors.blue
+                                    : Color(0xFF637381),
                           ),
-                        ],
-                      ),
                     ),
-                    UIHelper.horizontalSpace(10.w),
-                    SvgPicture.asset(
-                      Assets.icons.line,
-                      width: 20.w,
-                      height: 20.h,
+                  ),
+
+                  //
+                  Text(
+                    commentCount == 0
+                        ? ''
+                        : "$commentCount Comment${commentCount == 1 ? '' : 's'}",
+
+                    style: TextFontStyle.textStyle12c000000Poppins400.copyWith(
+                      color:
+                          provider.isDarkMode
+                              ? Color(0xFFC4CDD5)
+                              : Color(0xFF637381),
                     ),
-                    UIHelper.horizontalSpace(10.w),
-                    Row(
+                  ),
+                ],
+              ),
+
+              UIHelper.verticalSpace(10.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: _handleLike,
+                    child: Row(
                       children: [
+                        // LIke Icon
                         SvgPicture.asset(
-                          Assets.icons.comment,
+                          Assets.icons.like,
                           width: 20.w,
                           height: 20.h,
+                          colorFilter: ColorFilter.mode(
+                            isLiked ? Colors.blue : Color(0xFFC4CDD5),
+                            BlendMode.srcIn,
+                          ),
                         ),
                         UIHelper.horizontalSpace(5.w),
 
                         Text(
-                          "${widget.totalComments} Comment",
+                          "Like",
                           style: TextFontStyle.textStyle12c000000Poppins400
                               .copyWith(
                                 color:
                                     provider.isDarkMode
-                                        ? Color(0xFFC4CDD5)
+                                        ? isLiked
+                                            ? Colors.blue
+                                            : Color(0xFFC4CDD5)
+                                        : isLiked
+                                        ? Colors.blue
                                         : Color(0xFF637381),
                               ),
                         ),
                       ],
                     ),
-                    UIHelper.horizontalSpace(10.w),
-                    SvgPicture.asset(
-                      Assets.icons.line,
-                      width: 20.w,
-                      height: 20.h,
-                    ),
-                    UIHelper.horizontalSpace(10.w),
-                    Row(
-                      children: [
-                        SvgPicture.asset(
-                          Assets.icons.send,
-                          width: 20.w,
-                          height: 20.h,
-                        ),
-                        UIHelper.horizontalSpace(5.w),
-                        Text(
-                          "${widget.totalShare} Share",
-                          style: TextFontStyle.textStyle12c000000Poppins400
-                              .copyWith(
-                                color:
-                                    provider.isDarkMode
-                                        ? Color(0xFFC4CDD5)
-                                        : Color(0xFF637381),
-                              ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                  ),
+
+                  Row(
+                    children: [
+                      SvgPicture.asset(
+                        Assets.icons.comment,
+                        width: 20.w,
+                        height: 20.h,
+                      ),
+                      UIHelper.horizontalSpace(5.w),
+
+                      Text(
+                        "Comment",
+                        style: TextFontStyle.textStyle12c000000Poppins400
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Color(0xFFC4CDD5)
+                                      : Color(0xFF637381),
+                            ),
+                      ),
+                    ],
+                  ),
+
+                  Row(
+                    children: [
+                      SvgPicture.asset(
+                        Assets.icons.send,
+                        width: 20.w,
+                        height: 20.h,
+                      ),
+                      UIHelper.horizontalSpace(5.w),
+                      Text(
+                        "Share",
+                        style: TextFontStyle.textStyle12c000000Poppins400
+                            .copyWith(
+                              color:
+                                  provider.isDarkMode
+                                      ? Color(0xFFC4CDD5)
+                                      : Color(0xFF637381),
+                            ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),

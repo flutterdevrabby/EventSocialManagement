@@ -1,3 +1,4 @@
+import 'package:collegepark50_app/features/home/data/rx_get_all_like/rx.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../features/account_type/data/model/account_type_response_model.dart';
@@ -32,6 +33,7 @@ import '../features/event/data/rx_get_past_event/rx.dart';
 import '../features/event/data/rx_get_upcomming_event/rx.dart';
 import '../features/home/data/model/all_user_response_model.dart';
 
+import '../features/home/data/model/feed_all_like_response_mode.dart';
 import '../features/home/data/model/feed_like_unlike_response_model.dart';
 import '../features/home/data/model/logout_response_model.dart';
 import '../features/home/data/rx_get_all_user_post/rx.dart';
@@ -96,6 +98,11 @@ LogoutRx logoutRxObj = LogoutRx(
 AccountTypeRx accountTypeRxObj = AccountTypeRx(
   empty: AccountTypeResponseModel(),
   dataFetcher: BehaviorSubject<AccountTypeResponseModel>(),
+);
+
+FeedAllLikeRx feedAllLikeRxObj = FeedAllLikeRx(
+  empty: FeedAllLikeResponseModel(),
+  dataFetcher: BehaviorSubject<FeedAllLikeResponseModel>(),
 );
 
 /// Profile BottomBar Post Auth User
@@ -187,7 +194,6 @@ CreatePostRx createPostRxObj = CreatePostRx(
   empty: CreatePostResponseModel(),
   dataFetcher: BehaviorSubject<CreatePostResponseModel>(),
 );
-
 
 //
 LocationPreferencesRx locationPreferencesRxxObj = LocationPreferencesRx(
