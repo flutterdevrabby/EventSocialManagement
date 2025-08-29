@@ -5,7 +5,7 @@ import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/features/home/data/model/feed_all_comments_response_model.dart';
-import 'package:collegepark50_app/features/home/widgets/feed_tab_comments_widget.dart';
+import 'package:collegepark50_app/features/home/widgets/feed_tab/feed_tab_comments_widget.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../common_widgets/custom_alert_box.dart';
 import '../../../../common_widgets/custom_read_more_widget.dart';
 import '../../../../gen/colors.gen.dart';
@@ -24,6 +23,7 @@ import '../../../../networks/api_acess.dart';
 import '../../../../provider/theme_provider.dart';
 import '../../../profile/widgets/custom_pop_up_widget.dart';
 import '../../data/model/feed_all_like_response_mode.dart';
+import 'feed_video_widget.dart';
 
 class FeedCardWidget extends StatefulWidget {
   final String userPhoto;
@@ -31,7 +31,7 @@ class FeedCardWidget extends StatefulWidget {
   final String time;
   final String content;
   final List<String> tagList;
-  final List<String> imageList;
+  final List<String> mediaList;
   final int totalLike;
   final int totalComments;
   final int totalShare;
@@ -49,7 +49,7 @@ class FeedCardWidget extends StatefulWidget {
     required this.time,
     required this.content,
     required this.tagList,
-    required this.imageList,
+    required this.mediaList,
     required this.totalLike,
     required this.totalComments,
     required this.totalShare,
@@ -100,16 +100,17 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
     });
   }
 
-  bool _showAllImages = false;
+  bool showAll = false;
 
   @override
   Widget build(BuildContext context) {
-    int totalImages = widget.imageList.length;
+    /*  int totalImages = widget.mediaList.length;
     int visibleCount =
         _showAllImages ? totalImages : (totalImages >= 2 ? 2 : totalImages);
-    int remaining = totalImages - 2;
+    int remaining = totalImages - 2; */
 
-    log("id =======================>>>>. ${widget.id.toString()}");
+     int mediaCount = widget.mediaList.length;
+  int displayCount = mediaCount > 5 ? 5 : mediaCount;
 
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
@@ -192,7 +193,7 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                                 "bottomId": 0,
                                 "isTitle": true,
                                 "content": widget.content,
-                                "mediaList": widget.imageList,
+                                "mediaList": widget.mediaList,
                               },
                             );
                           } else {
@@ -261,7 +262,58 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
 
               UIHelper.verticalSpace(16.h),
 
-              // Image Section (Updated)
+              GridView.builder(
+                padding: EdgeInsets.zero,
+                shrinkWrap: true,
+                itemCount: widget.mediaList.length,
+                physics: NeverScrollableScrollPhysics(),
+
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 180.w,
+                  mainAxisExtent: 100.h,
+                  crossAxisSpacing: 10.w,
+                  mainAxisSpacing: 10.h,
+                ),
+                itemBuilder: (_, index) {
+                  var mediaIndex = widget.mediaList[index];
+
+                  final lower = mediaIndex.toLowerCase();
+
+                  if (lower.endsWith(".jpg") ||
+                      lower.endsWith(".jpeg") ||
+                      lower.endsWith(".png") ||
+                      lower.endsWith(".gif") ||
+                      lower.endsWith(".webp")) {
+                    return GestureDetector(
+                      onTap: () {
+                        Map<String, dynamic> data = {
+                          "imageList": widget.mediaList,
+                          "initialIndex": index,
+                        };
+                        NavigationService.navigateToWithArgs(
+                          Routes.fullScreenGallery,
+                          data,
+                        );
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: CustomCachedNetworkImage(
+                          imageUrl: mediaIndex,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    );
+                  } else {
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(8.r),
+                      child: FeedVideoPlayerWidget(videoPath: mediaIndex),
+                    );
+                  }
+                },
+              ),
+
+              /*  // Image Section (Updated)
               if (totalImages == 1)
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
@@ -342,15 +394,15 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                     );
                   },
                 ),
-
-              UIHelper.verticalSpace(16.h),
+ */
+              /*  UIHelper.verticalSpace(16.h),
               Divider(
                 color:
                     provider.isDarkMode ? Color(0xFF474E57) : Color(0xFFDFE3E8),
                 thickness: 1.w,
               ),
+              UIHelper.verticalSpace(16.h), */
               UIHelper.verticalSpace(16.h),
-
               // Like, Comment, Share Row
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -361,14 +413,29 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                       feedAllLikeRxObj.feedAllLikeRx(id: widget.id);
                       log(widget.id.toString());
                       showModalBottomSheet(
-                        //   isScrollControlled: true,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(12.r),
+                            topRight: Radius.circular(12.r),
+                          ),
+                        ),
+                        isScrollControlled: true,
+                        useSafeArea: true,
                         context: context,
                         builder: (_) {
                           return Container(
-                            padding: EdgeInsets.symmetric(horizontal: 20.w),
+                            padding: EdgeInsetsDirectional.symmetric(
+                              horizontal: 20.w,
+                            ),
+
                             width: 1.sw,
                             height: 1.sh,
                             decoration: BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(12.r),
+                                topRight: Radius.circular(12.r),
+                              ),
+
                               color:
                                   widget.isDarkMode
                                       ? Colors.black

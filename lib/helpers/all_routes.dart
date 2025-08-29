@@ -20,6 +20,7 @@ import '../features/create_post/presentation/create_post_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/event_details/presentation/event_details_screen.dart';
 import '../features/home/widgets/all_event/all_event_screen.dart';
+import '../features/home/widgets/feed_tab/full_screen_video+player.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/location_preference/location_preference_screen.dart';
 import '../features/manage_account/presentation/manage_account_screen.dart';
@@ -68,6 +69,7 @@ final class Routes {
   static const String registerScreen = '/registerScreen';
   static const String calenderScreen = '/calenderScreen';
   static const String loading = '/loading';
+  static const String fullScreenVideoPlayer = '/fullScreenVideoPlayer';
 }
 
 final class RouteGenerator {
@@ -76,7 +78,16 @@ final class RouteGenerator {
   static RouteGenerator get instance => _routeGenerator;
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
+    //
     switch (settings.name) {
+      case Routes.fullScreenVideoPlayer:
+        var args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: FullScreenVideoPlayer(videoPath: args["videoPath"]),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => FullScreenVideoPlayer(videoPath: args["videoPath"],));
       case Routes.loading:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: Loading(), settings: settings)
