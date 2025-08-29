@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
@@ -17,6 +16,7 @@ import '../../../common_widgets/custom_alert_box.dart';
 import '../../../common_widgets/custom_read_more_widget.dart';
 import '../../../helpers/toast.dart';
 import '../../../networks/api_acess.dart';
+import '../../home/widgets/feed_tab/feed_video_widget.dart';
 import 'custom_pop_up_widget.dart';
 
 class PostTabWidget extends StatefulWidget {
@@ -25,7 +25,7 @@ class PostTabWidget extends StatefulWidget {
   final String time;
   final String content;
   final List<String> tagList;
-  final List<String> imageList;
+  final List<String> mediaList;
   final int totalLike;
   final int totalComments;
   final int totalShare;
@@ -41,7 +41,7 @@ class PostTabWidget extends StatefulWidget {
     required this.time,
     required this.content,
     required this.tagList,
-    required this.imageList,
+    required this.mediaList,
     required this.totalLike,
     required this.totalComments,
     required this.totalShare,
@@ -56,14 +56,14 @@ class PostTabWidget extends StatefulWidget {
 }
 
 class _PostTabWidgetState extends State<PostTabWidget> {
-  bool _showAllImages = false;
+ // bool _showAllImages = false;
 
   @override
   Widget build(BuildContext context) {
-    int totalImages = widget.imageList.length;
+  /*   int totalImages = widget.mediaList.length;
     int visibleCount =
         _showAllImages ? totalImages : (totalImages >= 2 ? 2 : totalImages);
-    int remaining = totalImages - 2;
+    int remaining = totalImages - 2; */
 
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
@@ -206,7 +206,7 @@ class _PostTabWidgetState extends State<PostTabWidget> {
 
               UIHelper.verticalSpace(16.h),
 
-              // Image Section (Updated)
+              /*   // Image Section (Updated)
               if (totalImages == 1)
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
@@ -286,7 +286,57 @@ class _PostTabWidgetState extends State<PostTabWidget> {
                       ),
                     );
                   },
+                ), */
+              GridView.builder(
+                padding: EdgeInsets.zero,
+                shrinkWrap: true,
+                itemCount: widget.mediaList.length,
+                physics: NeverScrollableScrollPhysics(),
+
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 180.w,
+                  mainAxisExtent: 100.h,
+                  crossAxisSpacing: 10.w,
+                  mainAxisSpacing: 10.h,
                 ),
+                itemBuilder: (_, index) {
+                  var mediaIndex = widget.mediaList[index];
+
+                  final lower = mediaIndex.toLowerCase();
+
+                  if (lower.endsWith(".jpg") ||
+                      lower.endsWith(".jpeg") ||
+                      lower.endsWith(".png") ||
+                      lower.endsWith(".gif") ||
+                      lower.endsWith(".webp")) {
+                    return GestureDetector(
+                      onTap: () {
+                        Map<String, dynamic> data = {
+                          "imageList": widget.mediaList,
+                          "initialIndex": index,
+                        };
+                        NavigationService.navigateToWithArgs(
+                          Routes.fullScreenGallery,
+                          data,
+                        );
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: CustomCachedNetworkImage(
+                          imageUrl: mediaIndex,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    );
+                  } else {
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(8.r),
+                      child: FeedVideoPlayerWidget(videoPath: mediaIndex),
+                    );
+                  }
+                },
+              ),
 
               UIHelper.verticalSpace(16.h),
               Divider(

@@ -112,9 +112,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               selectedTabIndex = index;
                             });
 
-                          
                             selectedTabIndex == 0
-                             // Post Api Call
+                                // Post Api Call
                                 ? authUserPostRxObj.userPostRx()
                                 : selectedTabIndex == 1
                                 ?
@@ -130,9 +129,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 followingRxObj.followingRx()
                                 :
                                 // Gallery APi Call
-                               galleryRxObj.galleryRx();
-
-                               
+                                galleryRxObj.galleryRx();
                           },
                           child:
                               isSelected
@@ -207,7 +204,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     time: post?.createdAt ?? '',
                                     content: post?.content ?? '',
                                     tagList: post?.hashtags ?? [],
-                                    imageList: post?.media ?? [],
+                                    mediaList: post?.media ?? [],
                                     totalLike: post?.likeCount ?? 0,
                                     totalComments: post?.commentCount ?? 0,
                                     totalShare: post?.shareCount ?? 0,

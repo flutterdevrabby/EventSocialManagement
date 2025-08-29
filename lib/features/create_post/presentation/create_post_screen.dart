@@ -28,6 +28,7 @@ class CreatePostScreen extends StatefulWidget {
   final bool isTitle;
   String? content;
   List<String>? mediaList;
+
   CreatePostScreen({
     super.key,
     required this.bottomId,

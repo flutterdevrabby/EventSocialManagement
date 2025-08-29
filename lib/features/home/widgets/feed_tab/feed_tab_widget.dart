@@ -186,7 +186,6 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                         items: ["Edit", "Delete"],
                         onSelected: (value) {
                           if (value == "Edit") {
-                            log("content : ${widget.content}");
                             NavigationService.navigateToWithArgs(
                               Routes.createPostScreen,
                               {
