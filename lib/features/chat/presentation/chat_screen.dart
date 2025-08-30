@@ -1,5 +1,7 @@
+import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/custom_image_widget.dart';
 import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
+import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/all_routes.dart';
@@ -10,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import '../../../networks/api_acess.dart';
+import '../data/model/chat_list_response_model.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -20,6 +24,14 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController _seachController = TextEditingController();
+
+  @override
+  void initState() {
+    // Chat List APi Call
+    chatListRxObj.chatListRx();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,6 +46,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+                      //  CustomCachedNetworkImage(imageUrl: appData.read(kKeyAvatar)),
                       CustomImageWidget(
                         width: 38.w,
                         height: 38.h,
@@ -52,7 +65,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                     : const Color(0xFFF4F6F8),
                             shape: RoundedRectangleBorder(
                               side: BorderSide(
-                                width: 1.w, 
+                                width: 1.w,
                                 color:
                                     provider.isDarkMode
                                         ? Colors.transparent
@@ -77,11 +90,11 @@ class _ChatScreenState extends State<ChatScreen> {
                       ),
                     ],
                   ),
-
                   UIHelper.verticalSpace(10.h),
+
                   // Search Field
                   CustomTextFormField(
-                     isDarkMode: provider.isDarkMode,
+                    isDarkMode: provider.isDarkMode,
                     controller: _seachController,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(99.r),
@@ -106,123 +119,179 @@ class _ChatScreenState extends State<ChatScreen> {
 
                   UIHelper.verticalSpace(16.h),
 
-                  ListView.builder(
-                    itemCount: 10,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemBuilder: (_, index) {
-                      return InkWell(
-                        onTap: () {
-                          NavigationService.navigateTo(Routes.inboxScreen);
-                        },
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 10.h,
-                            horizontal: 10.w,
-                          ),
-                          child: Row(
-                            spacing: 10.w,
-                            children: [
-                              Stack(
-                                children: [
-                                  CustomImageWidget(
-                                    image: Assets.images.avatar.path,
-                                    width: 48.w,
-                                    height: 48.h,
-                                  ),
+                  StreamBuilder<ChatListResponseModel>(
+                    stream: chatListRxObj.chatListRxStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return WaitingWidget();
+                      } else if (!snapshot.hasData ||
+                          snapshot.data == null ||
+                          snapshot.data!.data!.users!.isEmpty) {
+                        return Center(child: Text("Chat User Not available"));
+                      } else if (snapshot.hasData &&
+                          snapshot.data!.data!.users!.isNotEmpty) {
+                        // If data is available and users are not empty, build the chat list here
+                        final users = snapshot.data!.data!.users!;
 
-                                  Positioned(
-                                    bottom: 2.h,
-                                    right: 2.w,
-                                    child: SvgPicture.asset(
-                                      Assets.icons.activeIcon,
-                                      width: 10.w,
-                                      height: 10.h,
-                                    ),
-                                  ),
-                                ],
-                              ),
-
-                              Expanded(
-                                child: Column(
-                                  spacing: 5.h,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                        return ListView.builder(
+                          itemCount: users.length,
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemBuilder: (_, index) {
+                            var user = users[index];
+                            return InkWell(
+                              onTap: () {
+                                NavigationService.navigateToWithArgs(
+                                  Routes.inboxScreen,
+                                  {"users": user},
+                                );
+                              },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 10.h,
+                                  horizontal: 10.w,
+                                ),
+                                child: Row(
+                                  spacing: 10.w,
                                   children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                    Stack(
                                       children: [
-                                        Text(
-                                          "Xian Zhou",
-                                          style: TextFontStyle
-                                              .textStyle16c0C0C26Poppins600
-                                              .copyWith(
-                                                color:
-                                                    provider.isDarkMode
-                                                        ? const Color(
-                                                          0xFFDFE3E8,
-                                                        )
-                                                        : const Color(
-                                                          0xFF212B36,
-                                                        ),
-                                                fontSize: 14.sp,
-                                              ),
-                                        ),
-                                        Text(
-                                          "3 days",
-                                          style: TextFontStyle
-                                              .textStyle12c000000Poppins400
-                                              .copyWith(
-                                                color:
-                                                    provider.isDarkMode
-                                                        ? const Color(
-                                                          0xFFA7B0B9,
-                                                        )
-                                                        : const Color(
-                                                          0xFF919EAB,
-                                                        ),
-                                              ),
-                                        ),
-                                      ],
-                                    ),
-
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            "How to Boost...",
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextFontStyle
-                                                .textStyle14c0C0C26Poppins400
-                                                .copyWith(
-                                                  color:
-                                                      provider.isDarkMode
-                                                          ? const Color(
-                                                            0xFFA7B0B9,
-                                                          )
-                                                          : const Color(
-                                                            0xFF212B36,
-                                                          ),
-                                                ),
+                                        ClipOval(
+                                          child: CustomCachedNetworkImage(
+                                            imageUrl: user.avatar ?? "",
+                                            // image: Assets.images.avatar.path,
+                                            width: 48.w,
+                                            height: 48.h,
                                           ),
                                         ),
 
-                                        SvgPicture.asset(
-                                          Assets.icons.unseenIcon,
-                                          width: 10.w,
-                                          height: 10.h,
-                                        ),
+                                        // User Active Icon
+                                        (user.isActive ?? false)
+                                            ? Positioned(
+                                              bottom: 2.h,
+                                              right: 2.w,
+                                              child: SvgPicture.asset(
+                                                Assets.icons.activeIcon,
+                                                width: 10.w,
+                                                height: 10.h,
+                                              ),
+                                            )
+                                            : SizedBox.shrink(),
                                       ],
+                                    ),
+
+                                    Expanded(
+                                      child: Column(
+                                        spacing: 5.h,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            spacing: 20.w,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+
+                                            children: [
+                                              Flexible(
+                                                flex: 2,
+                                                child: Text(
+                                                  user.fName ?? "",
+
+                                                  style: TextFontStyle
+                                                      .textStyle16c0C0C26Poppins600
+                                                      .copyWith(
+                                                        color:
+                                                            provider.isDarkMode
+                                                                ? const Color(
+                                                                  0xFFDFE3E8,
+                                                                )
+                                                                : const Color(
+                                                                  0xFF212B36,
+                                                                ),
+                                                        fontSize: 14.sp,
+                                                      ),
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+
+                                              Flexible(
+                                                flex: 1,
+                                                child: Text(
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  user.lastChat?.humanizeDate ??
+                                                      '',
+                                                  style: TextFontStyle
+                                                      .textStyle12c000000Poppins400
+                                                      .copyWith(
+                                                        color:
+                                                            provider.isDarkMode
+                                                                ? const Color(
+                                                                  0xFFA7B0B9,
+                                                                )
+                                                                : const Color(
+                                                                  0xFF919EAB,
+                                                                ),
+                                                      ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+
+                                          Row(
+                                            spacing: 20.w,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                flex: 2,
+                                                child: Text(
+                                                  user.lastChat?.shortText ??
+                                                      "",
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: TextFontStyle
+                                                      .textStyle14c0C0C26Poppins400
+                                                      .copyWith(
+                                                        color:
+                                                            provider.isDarkMode
+                                                                ? const Color(
+                                                                  0xFFA7B0B9,
+                                                                )
+                                                                : const Color(
+                                                                  0xFF212B36,
+                                                                ),
+                                                      ),
+                                                ),
+                                              ),
+
+                                              user.lastChat?.status == "unread"
+                                                  ? Flexible(
+                                                    flex: 1,
+                                                    child: SvgPicture.asset(
+                                                      Assets.icons.unseenIcon,
+                                                      width: 10.w,
+                                                      height: 10.h,
+                                                    ),
+                                                  )
+                                                  : SizedBox.shrink(),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 ),
                               ),
-                            ],
-                          ),
-                        ),
-                      );
+                            );
+                          },
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
                     },
                   ),
                 ],

@@ -1,3 +1,4 @@
+import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/custom_image_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
@@ -24,7 +25,14 @@ class ReceiverWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         // Profile Image
-        CustomImageWidget(image: image, width: 32.w, height: 32.h),
+        // CustomImageWidget(image: image, width: 32.w, height: 32.h),
+        ClipOval(
+          child: CustomCachedNetworkImage(
+            imageUrl: image,
+            width: 32.w,
+            height: 32.h,
+          ),
+        ),
 
         // Time  || Message
         Expanded(

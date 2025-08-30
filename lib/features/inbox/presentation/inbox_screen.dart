@@ -1,19 +1,27 @@
+import 'dart:developer';
+
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
+import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
+import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
+import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:collegepark50_app/provider/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-
-import '../../../common_widgets/custom_image_widget.dart';
+import '../../../networks/api_acess.dart';
+import '../../chat/data/model/chat_list_response_model.dart' show User;
+import '../data/model/chat_conversion_response_model.dart';
 import '../widgets/receiver_widget.dart';
 import '../widgets/sender_widget.dart';
 
 class InboxScreen extends StatefulWidget {
-  const InboxScreen({super.key});
+  final User users;
+
+  const InboxScreen({super.key, required this.users});
 
   @override
   State<InboxScreen> createState() => _InboxScreenState();
@@ -25,7 +33,24 @@ class _InboxScreenState extends State<InboxScreen> {
   final TextEditingController _inputController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+
+    // Listen to the changes in the TextEditingController
+    _inputController.addListener(_onTextChanged);
+
+    // Chat Conversion Api Call
+    chatConversionRxObj.chatConversionRx(userId: widget.users.id!);
+  }
+
+  // Trigger rebuild when text changes
+  void _onTextChanged() {
+    setState(() {});
+  }
+
+  @override
   void dispose() {
+    _inputController.removeListener(_onTextChanged);
     _inputController.dispose();
     super.dispose();
   }
@@ -43,10 +68,12 @@ class _InboxScreenState extends State<InboxScreen> {
               children: [
                 Stack(
                   children: [
-                    CustomImageWidget(
-                      image: Assets.images.avatar.path,
-                      width: 30.w,
-                      height: 30.h,
+                    ClipOval(
+                      child: CustomCachedNetworkImage(
+                        imageUrl: widget.users.avatar ?? "",
+                        width: 30.w,
+                        height: 30.h,
+                      ),
                     ),
 
                     Positioned(
@@ -66,7 +93,7 @@ class _InboxScreenState extends State<InboxScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Lewis Simmons',
+                      widget.users.fName ?? "",
                       style: TextFontStyle.textStyle16c0C0C26Poppins600
                           .copyWith(
                             color:
@@ -77,7 +104,7 @@ class _InboxScreenState extends State<InboxScreen> {
                           ),
                     ),
                     Text(
-                      'Active Now',
+                      (widget.users.isActive ?? false) ? 'Active Now' : "",
                       style: TextFontStyle.textStyle16c0C0C26Poppins600
                           .copyWith(
                             fontSize: 10.sp,
@@ -125,27 +152,52 @@ class _InboxScreenState extends State<InboxScreen> {
                 child: SingleChildScrollView(
                   physics: BouncingScrollPhysics(),
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: ListView.builder(
-                    itemCount: 10,
-                    physics: NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    itemBuilder: (_, index) {
-                      if (index % 2 == 1) {
-                        return ReceiverWidget(
-                          isDarkMode: provider.isDarkMode,
-                          image: Assets.images.avatar.path,
-                          time: '4:02PM',
-                          message:
-                              'Hey John, I am looking for the best admin template. Could you please help me to find it out?',
+                  child: StreamBuilder<ChatConversionResponseModel>(
+                    stream: chatConversionRxObj.chatConversionRxStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return WaitingWidget();
+                      } else if (!snapshot.hasData) {
+                        return Text("Chat not availble");
+                      } else if (snapshot.hasData) {
+                        ChatConversionResponseModel? conversionModel =
+                            snapshot.data;
+                        return ListView.builder(
+                          itemCount: conversionModel?.data?.chat?.length,
+                          physics: NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          itemBuilder: (_, index) {
+                            var data = conversionModel?.data?.chat?[index];
+
+                            log(
+                              "receiver: ${conversionModel?.data?.receiver!.id}, sender ID: ${conversionModel?.data?.sender!.id}, ",
+                            );
+
+                            // Compare sender_id with current user ID
+                            bool isSender =
+                                conversionModel?.data?.receiver!.id ==
+                                conversionModel?.data?.sender!.id;
+                            if (isSender) {
+                              return SenderWidget(
+                                isDarkMode: provider.isDarkMode,
+                                time: '4:02PM',
+                                message:
+                                    'Stack admin is the responsive bootstrap 4 admin template.',
+                              );
+                            } else {
+                              return ReceiverWidget(
+                                isDarkMode: provider.isDarkMode,
+                                image: data?.receiver?.avatar ?? "",
+                                time: data?.humanizeDate ?? "",
+                                message: data?.text ?? "",
+                               
+                              );
+                            }
+                          },
                         );
                       } else {
-                        return SenderWidget(
-                          isDarkMode: provider.isDarkMode,
-                          time: '4:02PM',
-                          message:
-                              'Stack admin is the responsive bootstrap 4 admin template.',
-                        );
+                        return SizedBox.shrink();
                       }
                     },
                   ),
@@ -168,39 +220,6 @@ class _InboxScreenState extends State<InboxScreen> {
                     fontWeight: FontWeight.w500,
                   ),
 
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.r),
-                    borderSide: BorderSide(
-                      color:
-                          provider.isDarkMode
-                              ? Color(0xFF454F5B)
-                              : const Color(0xFFC4CDD5),
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.r),
-                    borderSide: BorderSide(
-                      color:
-                          provider.isDarkMode
-                              ? Color(0xFF454F5B)
-                              : const Color(0xFFC4CDD5),
-                    ),
-                  ),
-                  errorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.r),
-                    borderSide: BorderSide(color: Colors.red),
-                  ),
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                      width: 1.w,
-                      color:
-                          provider.isDarkMode
-                              ? Color(0xFF454F5B)
-                              : const Color(0xFFC4CDD5),
-                    ),
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-
                   suffixIcon: Padding(
                     padding: EdgeInsets.all(8.0.sp),
                     child: Row(
@@ -212,12 +231,26 @@ class _InboxScreenState extends State<InboxScreen> {
                           width: 25.w,
                           height: 25.h,
                         ),
-                        SizedBox(width: 8.w),
-                        SvgPicture.asset(
-                          Assets.icons.sendd,
-                          width: 25.w,
-                          height: 25.h,
-                        ),
+
+                        UIHelper.horizontalSpace(8.w),
+
+                        _inputController.text.isEmpty
+                            ? SizedBox.shrink()
+                            : InkWell(
+                              onTap: () {
+                                if (_inputController.text.isEmpty) {}
+                                sendMessageRxObj.sendMessageRx(
+                                  userId: widget.users.id!,
+                                  text: _inputController.text.toString(),
+                                );
+                                _inputController.clear();
+                              },
+                              child: SvgPicture.asset(
+                                Assets.icons.sendd,
+                                width: 25.w,
+                                height: 25.h,
+                              ),
+                            ),
                       ],
                     ),
                   ),

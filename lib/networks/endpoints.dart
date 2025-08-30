@@ -70,4 +70,12 @@ final class Endpoints {
 
   ///update-location
  static String updateLocation() => "/update-location";
+
+
+ // Chat
+ 
+  static String chatList() => "/auth/chat/list";
+//  static String searchChatList() => "/auth/chat/search";
+    static String sendMessage({required int userId}) => "/auth/chat/send/$userId";
+      static String chatConversion({required int userId}) => "/auth/chat/conversation/$userId";
 }

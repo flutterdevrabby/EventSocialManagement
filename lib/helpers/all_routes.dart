@@ -87,7 +87,11 @@ final class RouteGenerator {
               widget: FullScreenVideoPlayer(videoPath: args["videoPath"]),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => FullScreenVideoPlayer(videoPath: args["videoPath"],));
+            : CupertinoPageRoute(
+              builder:
+                  (context) =>
+                      FullScreenVideoPlayer(videoPath: args["videoPath"]),
+            );
       case Routes.loading:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: Loading(), settings: settings)
@@ -316,9 +320,15 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(builder: (context) => DashboardScreen());
       case Routes.inboxScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: InboxScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => InboxScreen());
+            ? _FadedTransitionRoute(
+              widget: InboxScreen(users: args["users"]),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => InboxScreen(users: args["users"]),
+            );
       case Routes.allEventScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid

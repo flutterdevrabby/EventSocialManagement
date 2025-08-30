@@ -17,6 +17,8 @@ import '../features/authentication/presentation/sign_up/data/model/signup_respon
 import '../features/authentication/presentation/sign_up/data/rx_post/rx.dart';
 import '../features/authentication/presentation/signup_otp/data/model/signup_otp_response_model.dart';
 import '../features/authentication/presentation/signup_otp/data/rx_post/rx.dart';
+import '../features/chat/data/model/chat_list_response_model.dart';
+import '../features/chat/data/rx_get_chat_list/rx.dart';
 import '../features/create_event/data/models/create_event_response_model.dart';
 import '../features/create_event/data/models/venue_list_response_model.dart';
 import '../features/create_event/data/rx_get_venue_list/rx.dart';
@@ -41,6 +43,10 @@ import '../features/home/data/rx_get_all_comments/rx.dart';
 import '../features/home/data/rx_get_all_user_post/rx.dart';
 import '../features/home/data/rx_post_like_unlike_feed/rx.dart';
 import '../features/home/data/rx_post_logout/rx.dart';
+import '../features/inbox/data/model/chat_conversion_response_model.dart';
+import '../features/inbox/data/model/send_message_response_model.dart';
+import '../features/inbox/data/rx_get_conversion/rx.dart';
+import '../features/inbox/data/rx_post_send_message/rx.dart';
 import '../features/location_preference/data/model/location_preferences_response_model.dart';
 import '../features/location_preference/data/rx_post/rx.dart';
 import '../features/manage_account/data/model/profile_response_model.dart';
@@ -110,6 +116,7 @@ FeedAllCommentsRx feedAllCommentsRxObj = FeedAllCommentsRx(
   empty: FeedAllCommentsResponseModel(),
   dataFetcher: BehaviorSubject<FeedAllCommentsResponseModel>(),
 );
+
 /// Profile BottomBar Post Auth User
 UserPostRx authUserPostRxObj = UserPostRx(
   empty: UserResponseModel(),
@@ -204,4 +211,19 @@ CreatePostRx createPostRxObj = CreatePostRx(
 LocationPreferencesRx locationPreferencesRxxObj = LocationPreferencesRx(
   empty: LocationPreferencesResponseModel(),
   dataFetcher: BehaviorSubject<LocationPreferencesResponseModel>(),
+);
+
+ChatListRx chatListRxObj = ChatListRx(
+  empty: ChatListResponseModel(),
+  dataFetcher: BehaviorSubject<ChatListResponseModel>(),
+);
+
+SendMessageRx sendMessageRxObj = SendMessageRx(
+  empty: SendMessageResponseModel(),
+  dataFetcher: BehaviorSubject<SendMessageResponseModel>(),
+);
+
+ChatConversionRx chatConversionRxObj = ChatConversionRx(
+  empty: ChatConversionResponseModel(),
+  dataFetcher: BehaviorSubject<ChatConversionResponseModel>(),
 );
