@@ -39,6 +39,8 @@ final class SignInRx extends RxResponseInt<SignInResponseModel> {
 
   @override
   handleSuccessWithReturn(SignInResponseModel data) {
+     appData.write(kKeyUserId, data.data?.id ?? '');
+
     appData.write(kKeyFirstName, data.data?.fName ?? '');
     appData.write(kKeyLastName, data.data?.lName ?? '');
     appData.write(kKeyEmail, data.data?.email ?? '');

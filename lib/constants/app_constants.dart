@@ -70,6 +70,7 @@ const String kKeyLastName = 'l_name';
 const String kKeyEmail = 'email';
 const String kKeyAccessToken = 'access_token';
 const String kKeyIsLoggedIn = 'is_logged_in';
+const String kKeyUserId = 'user_id';
 
 
 
@@ -82,7 +83,7 @@ const String kEmail = 'email';
 const String kPassword = 'password';
 const String kMediaFile = 'media_files';
 const String kIsFav = 'IsFav';
-const String kKeyUserId = 'user_id';
+
 const String kKeyOtp = 'otp';
 const String kKeyAvatar = 'avatar';
 const String kKeyPostId = 'post_id';

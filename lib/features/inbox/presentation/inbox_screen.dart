@@ -1,19 +1,24 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
 import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
 import 'package:collegepark50_app/common_widgets/custom_text_form_field.dart';
 import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
+import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:collegepark50_app/provider/theme_provider.dart';
+import 'package:dart_pusher_channels/dart_pusher_channels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import '../../../helpers/di.dart';
 import '../../../networks/api_acess.dart';
-import '../../chat/data/model/chat_list_response_model.dart' show User;
+import '../../chat/data/model/chat_list_response_model.dart';
 import '../data/model/chat_conversion_response_model.dart';
 import '../widgets/receiver_widget.dart';
 import '../widgets/sender_widget.dart';
@@ -32,12 +37,25 @@ class _InboxScreenState extends State<InboxScreen> {
 
   final TextEditingController _inputController = TextEditingController();
 
+  // Start
+  PusherChannelsClient? client;
+  StreamSubscription? connectionSubs;
+  StreamSubscription<ChannelReadEvent>? somePrivateChannelEventSubs;
+  late final String userToken;
+  List<Chat> cList = [];
+
   @override
   void initState() {
     super.initState();
 
     // Listen to the changes in the TextEditingController
     _inputController.addListener(_onTextChanged);
+
+    userToken = appData.read(kKeyAccessToken);
+
+    log("Token =======================>>> $userToken");
+
+    connect();
 
     // Chat Conversion Api Call
     chatConversionRxObj.chatConversionRx(userId: widget.users.id!);
@@ -52,7 +70,76 @@ class _InboxScreenState extends State<InboxScreen> {
   void dispose() {
     _inputController.removeListener(_onTextChanged);
     _inputController.dispose();
+    //
+    connectionSubs?.cancel();
+    somePrivateChannelEventSubs?.cancel();
+    client?.disconnect();
+    cList.clear();
     super.dispose();
+  }
+
+  void connect() async {
+    const hostOptions = PusherChannelsOptions.fromHost(
+      scheme: 'wss',
+      host: 'culturecloset.site',
+      key: '5bcus2pmxhiwlo28uzz3',
+      shouldSupplyMetadataQueries: true,
+      metadata: PusherChannelsOptionsMetadata.byDefault(),
+      port: 8081,
+    );
+    client = PusherChannelsClient.websocket(
+      options: hostOptions,
+      connectionErrorHandler: (exception, trace, refresh) async {
+        log("Connection error: $exception", error: trace);
+        refresh();
+      },
+    );
+
+    log("User id =====> ${widget.users.id}");
+
+    final myPrivateChannel = client!.privateChannel(
+      "chat-room.${widget.users.id}",
+      authorizationDelegate:
+          EndpointAuthorizableChannelTokenAuthorizationDelegate.forPrivateChannel(
+            authorizationEndpoint: Uri.parse(
+              "https://chatspeedx.com/api/broadcasting/auth",
+            ),
+            headers: {"Authorization": "Bearer $userToken"},
+          ),
+    );
+
+    connectionSubs = client!.onConnectionEstablished.listen((_) {
+      log('Connected to server');
+      myPrivateChannel.subscribeIfNotUnsubscribed();
+    });
+
+    somePrivateChannelEventSubs = myPrivateChannel
+        .bind('App\\Events\\MessageSendEvent')
+        .listen((event) {
+          if (event == null) {
+            log("No event data received");
+            return;
+          }
+          final messageData = json.decode(event.data);
+          log("Received data: $messageData");
+
+          final newMessage = Chat(
+            senderId: messageData['sender_id'],
+            receiverId: messageData['receiver_id'],
+            text: messageData['text'],
+            sender: Receiver(
+              id: messageData['sender']['id'],
+              fName: messageData['sender']['first_name'],
+              lName: messageData['sender']['last_name'],
+            ),
+          );
+
+          setState(() {
+            cList.insert(0, newMessage);
+          });
+        });
+
+    client!.connect();
   }
 
   @override
@@ -162,38 +249,39 @@ class _InboxScreenState extends State<InboxScreen> {
                       } else if (snapshot.hasData) {
                         ChatConversionResponseModel? conversionModel =
                             snapshot.data;
+
+                        if (cList.isEmpty) {
+                          cList = List.from(
+                            conversionModel!.data!.chat!.reversed,
+                          );
+                        }
+
                         return ListView.builder(
-                          itemCount: conversionModel?.data?.chat?.length,
+                          itemCount: cList.length,
                           physics: NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
                           padding: EdgeInsets.zero,
                           itemBuilder: (_, index) {
-                            var data = conversionModel?.data?.chat?[index];
+                            final data = cList[index];
+
+                            log("Length => ${cList.length.toString()}");
 
                             log(
-                              "receiver: ${conversionModel?.data?.receiver!.id}, sender ID: ${conversionModel?.data?.sender!.id}, ",
+                              "senderId:===================>>>>>>>>>>>>>>> ${data.senderId} || receiverId :===================>>>>>>>>>>>>>>> ${data.receiverId} ",
                             );
 
-                            // Compare sender_id with current user ID
-                            bool isSender =
-                                conversionModel?.data?.receiver!.id ==
-                                conversionModel?.data?.sender!.id;
-                            if (isSender) {
-                              return SenderWidget(
-                                isDarkMode: provider.isDarkMode,
-                                time: '4:02PM',
-                                message:
-                                    'Stack admin is the responsive bootstrap 4 admin template.',
-                              );
-                            } else {
-                              return ReceiverWidget(
-                                isDarkMode: provider.isDarkMode,
-                                image: data?.receiver?.avatar ?? "",
-                                time: data?.humanizeDate ?? "",
-                                message: data?.text ?? "",
-                               
-                              );
-                            }
+                            return data.senderId == data.receiverId
+                                ? SenderWidget(
+                                  isDarkMode: provider.isDarkMode,
+                                  time: data.humanizeDate ?? "",
+                                  message: data.text ?? "",
+                                )
+                                : ReceiverWidget(
+                                  isDarkMode: provider.isDarkMode,
+                                  image: data.receiver?.avatar ?? "",
+                                  time: data.humanizeDate ?? "",
+                                  message: data.text ?? "",
+                                );
                           },
                         );
                       } else {
@@ -237,13 +325,19 @@ class _InboxScreenState extends State<InboxScreen> {
                         _inputController.text.isEmpty
                             ? SizedBox.shrink()
                             : InkWell(
-                              onTap: () {
-                                if (_inputController.text.isEmpty) {}
-                                sendMessageRxObj.sendMessageRx(
-                                  userId: widget.users.id!,
-                                  text: _inputController.text.toString(),
-                                );
-                                _inputController.clear();
+                              onTap: () async {
+                                await sendMessageRxObj
+                                    .sendMessageRx(
+                                      userId: widget.users.id!,
+                                      text: _inputController.text.toString(),
+                                    )
+                                    .then((success) {
+                                      if (success) {
+                                        _inputController.clear();
+                                        // Chat List APi Call
+                                        chatListRxObj.chatListRx();
+                                      }
+                                    });
                               },
                               child: SvgPicture.asset(
                                 Assets.icons.sendd,

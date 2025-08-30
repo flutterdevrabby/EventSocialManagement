@@ -1,5 +1,4 @@
 import 'package:collegepark50_app/common_widgets/custom_cached_network_image.dart';
-import 'package:collegepark50_app/common_widgets/custom_image_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';

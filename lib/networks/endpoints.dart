@@ -46,9 +46,9 @@ final class Endpoints {
 
   // Home
   static String allUserPost() => "/post/all";
-  static String feedLikeUnlike({required int id}) => "/post/like/$id"; //  
-   static String feedAllLike({required int id}) => "/post/like/index/$id";
-    static String feedAllComments({required int id}) => "/post/comment/list/$id";
+  static String feedLikeUnlike({required int id}) => "/post/like/$id";
+  static String feedAllLike({required int id}) => "/post/like/index/$id";
+  static String feedAllComments({required int id}) => "/post/comment/list/$id";
   // Event Section
   static String allEvent() => "/event";
   static String upcommingEvent() => "/event/upcoming";
@@ -69,13 +69,11 @@ final class Endpoints {
   static String createPost() => "/post/store";
 
   ///update-location
- static String updateLocation() => "/update-location";
+  static String updateLocation() => "/update-location";
 
-
- // Chat
- 
+  // Chat
   static String chatList() => "/auth/chat/list";
-//  static String searchChatList() => "/auth/chat/search";
-    static String sendMessage({required int userId}) => "/auth/chat/send/$userId";
-      static String chatConversion({required int userId}) => "/auth/chat/conversation/$userId";
+  static String sendMessage({required int userId}) => "/auth/chat/send/$userId";
+  static String chatConversion({required int userId}) =>
+      "/auth/chat/conversation/$userId";
 }
