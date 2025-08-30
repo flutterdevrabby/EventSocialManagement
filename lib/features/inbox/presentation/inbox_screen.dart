@@ -102,7 +102,7 @@ class _InboxScreenState extends State<InboxScreen> {
       authorizationDelegate:
           EndpointAuthorizableChannelTokenAuthorizationDelegate.forPrivateChannel(
             authorizationEndpoint: Uri.parse(
-              "https://chatspeedx.com/api/broadcasting/auth",
+              "https://collegepark.softvencefsd.xyz/api/broadcasting/auth",
             ),
             headers: {"Authorization": "Bearer $userToken"},
           ),

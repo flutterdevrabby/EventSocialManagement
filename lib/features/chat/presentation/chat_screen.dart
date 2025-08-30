@@ -54,7 +54,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       ),
 
                       // Edit Icon
-                      InkWell(
+                      /*   InkWell(
                         onTap: () {},
                         child: Container(
                           padding: EdgeInsets.all(6.sp),
@@ -87,7 +87,7 @@ class _ChatScreenState extends State<ChatScreen> {
                             ),
                           ),
                         ),
-                      ),
+                      ), */
                     ],
                   ),
                   UIHelper.verticalSpace(10.h),
@@ -112,7 +112,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       borderRadius: BorderRadius.circular(99.r),
                       borderSide: BorderSide(color: Colors.red),
                     ),
-                    hintText: "Share your Experience",
+                    hintText: "Search",
                     keyboardType: TextInputType.text,
                     prefixIcon: Assets.icons.search,
                   ),
