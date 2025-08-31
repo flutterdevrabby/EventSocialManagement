@@ -86,6 +86,7 @@ class Event {
   String? endTime;
   String? timeZone;
   bool? allDayEvent;
+  bool? isMyEvent;
   String? bannerUrl;
   List<String>? tags;
   String? status;
@@ -109,6 +110,7 @@ class Event {
     this.endTime,
     this.timeZone,
     this.allDayEvent,
+    this.isMyEvent,
     this.bannerUrl,
     this.tags,
     this.status,
@@ -133,6 +135,7 @@ class Event {
     String? endTime,
     String? timeZone,
     bool? allDayEvent,
+    bool? isMyEvent,
     String? bannerUrl,
     List<String>? tags,
     String? status,
@@ -155,6 +158,7 @@ class Event {
     endTime: endTime ?? this.endTime,
     timeZone: timeZone ?? this.timeZone,
     allDayEvent: allDayEvent ?? this.allDayEvent,
+    isMyEvent: isMyEvent ?? this.isMyEvent,
     bannerUrl: bannerUrl ?? this.bannerUrl,
     tags: tags ?? this.tags,
     status: status ?? this.status,
@@ -184,6 +188,7 @@ class Event {
     endTime: json["end_time"],
     timeZone: json["time_zone"],
     allDayEvent: json["all_day_event"],
+    isMyEvent: json["is_my_event"],
     bannerUrl: json["banner_url"],
     tags:
         json["tags"] == null
@@ -222,6 +227,7 @@ class Event {
     "end_time": endTime,
     "time_zone": timeZone,
     "all_day_event": allDayEvent,
+    "is_my_event": isMyEvent,
     "banner_url": bannerUrl,
     "tags": tags == null ? [] : List<dynamic>.from(tags!.map((x) => x)),
     "status": status,
@@ -294,7 +300,7 @@ class User {
 
   User({this.id, this.name, this.avatar, this.email});
 
-  User copyWith({int? id, String? name, dynamic avatar, String? email}) => User(
+  User copyWith({int? id, String? name, String? avatar, String? email}) => User(
     id: id ?? this.id,
     name: name ?? this.name,
     avatar: avatar ?? this.avatar,
@@ -323,6 +329,8 @@ class User {
 class Ticket {
   int? id;
   String? name;
+  String? description;
+  int? showDescription;
   DateTime? startDate;
   String? startTime;
   DateTime? endDate;
@@ -338,6 +346,8 @@ class Ticket {
   Ticket({
     this.id,
     this.name,
+    this.description,
+    this.showDescription,
     this.startDate,
     this.startTime,
     this.endDate,
@@ -354,6 +364,8 @@ class Ticket {
   Ticket copyWith({
     int? id,
     String? name,
+    String? description,
+    int? showDescription,
     DateTime? startDate,
     String? startTime,
     DateTime? endDate,
@@ -368,6 +380,8 @@ class Ticket {
   }) => Ticket(
     id: id ?? this.id,
     name: name ?? this.name,
+    description: description ?? this.description,
+    showDescription: showDescription ?? this.showDescription,
     startDate: startDate ?? this.startDate,
     startTime: startTime ?? this.startTime,
     endDate: endDate ?? this.endDate,
@@ -388,6 +402,8 @@ class Ticket {
   factory Ticket.fromJson(Map<String, dynamic> json) => Ticket(
     id: json["id"],
     name: json["name"],
+    description: json["description"],
+    showDescription: json["show_description"],
     startDate:
         json["start_date"] == null ? null : DateTime.parse(json["start_date"]),
     startTime: json["start_time"],
@@ -405,6 +421,8 @@ class Ticket {
   Map<String, dynamic> toJson() => {
     "id": id,
     "name": name,
+    "description": description,
+    "show_description": showDescription,
     "start_date":
         "${startDate!.year.toString().padLeft(4, '0')}-${startDate!.month.toString().padLeft(2, '0')}-${startDate!.day.toString().padLeft(2, '0')}",
     "start_time": startTime,

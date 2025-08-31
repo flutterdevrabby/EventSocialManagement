@@ -26,9 +26,11 @@ import '../features/create_event/data/rx_post_create/rx.dart';
 import '../features/create_post/data/model/create_post_response_model.dart';
 import '../features/create_post/data/rx_post/rx.dart';
 import '../features/event/data/models/all_event_response_model.dart';
+import '../features/event/data/models/delete_event_response_model.dart';
 import '../features/event/data/models/my_event_reponse_model.dart';
 import '../features/event/data/models/past_event_response_model.dart';
 import '../features/event/data/models/upcomming_event_response_model.dart';
+import '../features/event/data/rx_delete_event/rx.dart';
 import '../features/event/data/rx_get_all_event/rx.dart';
 import '../features/event/data/rx_get_my_event/rx.dart';
 import '../features/event/data/rx_get_past_event/rx.dart';
@@ -227,3 +229,9 @@ ChatConversionRx chatConversionRxObj = ChatConversionRx(
   empty: ChatConversionResponseModel(),
   dataFetcher: BehaviorSubject<ChatConversionResponseModel>(),
 );
+DeleteEventRx deleteEventRxObj = DeleteEventRx(
+  empty: DeleteEventResponseModel(),
+  dataFetcher: BehaviorSubject<DeleteEventResponseModel>(),
+);
+
+

@@ -4,8 +4,8 @@ Future<void> showCustomAlertBox({
   required BuildContext context,
   required String title,
   required String message,
- required  String buttonText,
- required VoidCallback onPressed,
+  required String buttonText,
+  required VoidCallback onPressed,
 }) {
   return showDialog<void>(
     context: context,
@@ -21,10 +21,7 @@ Future<void> showCustomAlertBox({
               Navigator.of(context).pop(); // Dismiss the dialog
             },
           ),
-          TextButton(
-            onPressed: onPressed,
-            child: Text('OK')
-          ),
+          TextButton(onPressed: onPressed, child: Text(buttonText ?? 'Ok')),
         ],
       );
     },

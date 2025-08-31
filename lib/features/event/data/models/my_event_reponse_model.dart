@@ -88,14 +88,15 @@ class Event {
     String? endTime;
     String? timeZone;
     bool? allDayEvent;
-    dynamic bannerUrl;
+    bool? isMyEvent;
+    String? bannerUrl;
     List<String>? tags;
     String? status;
     DateTime? createdAt;
     int? likeCount;
-    List<User>? likes;
+    List<dynamic>? likes;
     int? commentCount;
-    List<Comment>? comments;
+    List<dynamic>? comments;
     int? shareCount;
     Venue? venue;
     User? user;
@@ -111,6 +112,7 @@ class Event {
         this.endTime,
         this.timeZone,
         this.allDayEvent,
+        this.isMyEvent,
         this.bannerUrl,
         this.tags,
         this.status,
@@ -135,14 +137,15 @@ class Event {
         String? endTime,
         String? timeZone,
         bool? allDayEvent,
-        dynamic bannerUrl,
+        bool? isMyEvent,
+        String? bannerUrl,
         List<String>? tags,
         String? status,
         DateTime? createdAt,
         int? likeCount,
-        List<User>? likes,
+        List<dynamic>? likes,
         int? commentCount,
-        List<Comment>? comments,
+        List<dynamic>? comments,
         int? shareCount,
         Venue? venue,
         User? user,
@@ -158,6 +161,7 @@ class Event {
             endTime: endTime ?? this.endTime,
             timeZone: timeZone ?? this.timeZone,
             allDayEvent: allDayEvent ?? this.allDayEvent,
+            isMyEvent: isMyEvent ?? this.isMyEvent,
             bannerUrl: bannerUrl ?? this.bannerUrl,
             tags: tags ?? this.tags,
             status: status ?? this.status,
@@ -186,14 +190,15 @@ class Event {
         endTime: json["end_time"],
         timeZone: json["time_zone"],
         allDayEvent: json["all_day_event"],
+        isMyEvent: json["is_my_event"],
         bannerUrl: json["banner_url"],
         tags: json["tags"] == null ? [] : List<String>.from(json["tags"]!.map((x) => x)),
         status: json["status"],
         createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
         likeCount: json["like_count"],
-        likes: json["likes"] == null ? [] : List<User>.from(json["likes"]!.map((x) => User.fromJson(x))),
+        likes: json["likes"] == null ? [] : List<dynamic>.from(json["likes"]!.map((x) => x)),
         commentCount: json["comment_count"],
-        comments: json["comments"] == null ? [] : List<Comment>.from(json["comments"]!.map((x) => Comment.fromJson(x))),
+        comments: json["comments"] == null ? [] : List<dynamic>.from(json["comments"]!.map((x) => x)),
         shareCount: json["share_count"],
         venue: json["venue"] == null ? null : Venue.fromJson(json["venue"]),
         user: json["user"] == null ? null : User.fromJson(json["user"]),
@@ -210,14 +215,15 @@ class Event {
         "end_time": endTime,
         "time_zone": timeZone,
         "all_day_event": allDayEvent,
+        "is_my_event": isMyEvent,
         "banner_url": bannerUrl,
         "tags": tags == null ? [] : List<dynamic>.from(tags!.map((x) => x)),
         "status": status,
         "created_at": createdAt?.toIso8601String(),
         "like_count": likeCount,
-        "likes": likes == null ? [] : List<dynamic>.from(likes!.map((x) => x.toJson())),
+        "likes": likes == null ? [] : List<dynamic>.from(likes!.map((x) => x)),
         "comment_count": commentCount,
-        "comments": comments == null ? [] : List<dynamic>.from(comments!.map((x) => x.toJson())),
+        "comments": comments == null ? [] : List<dynamic>.from(comments!.map((x) => x)),
         "share_count": shareCount,
         "venue": venue?.toJson(),
         "user": user?.toJson(),
@@ -225,54 +231,114 @@ class Event {
     };
 }
 
-class Comment {
+class Ticket {
     int? id;
-    User? user;
-    String? comment;
-    dynamic parentId;
-    DateTime? createdAt;
+    String? name;
+    String? description;
+    int? showDescription;
+    DateTime? startDate;
+    String? startTime;
+    DateTime? endDate;
+    String? endTime;
+    String? price;
+    String? capacityType;
+    int? sharedCapacity;
+    dynamic independentCapacity;
+    String? externalTicketUrl;
+    String? sku;
+    String? attendeeCollection;
 
-    Comment({
+    Ticket({
         this.id,
-        this.user,
-        this.comment,
-        this.parentId,
-        this.createdAt,
+        this.name,
+        this.description,
+        this.showDescription,
+        this.startDate,
+        this.startTime,
+        this.endDate,
+        this.endTime,
+        this.price,
+        this.capacityType,
+        this.sharedCapacity,
+        this.independentCapacity,
+        this.externalTicketUrl,
+        this.sku,
+        this.attendeeCollection,
     });
 
-    Comment copyWith({
+    Ticket copyWith({
         int? id,
-        User? user,
-        String? comment,
-        dynamic parentId,
-        DateTime? createdAt,
+        String? name,
+        String? description,
+        int? showDescription,
+        DateTime? startDate,
+        String? startTime,
+        DateTime? endDate,
+        String? endTime,
+        String? price,
+        String? capacityType,
+        int? sharedCapacity,
+        dynamic independentCapacity,
+        String? externalTicketUrl,
+        String? sku,
+        String? attendeeCollection,
     }) => 
-        Comment(
+        Ticket(
             id: id ?? this.id,
-            user: user ?? this.user,
-            comment: comment ?? this.comment,
-            parentId: parentId ?? this.parentId,
-            createdAt: createdAt ?? this.createdAt,
+            name: name ?? this.name,
+            description: description ?? this.description,
+            showDescription: showDescription ?? this.showDescription,
+            startDate: startDate ?? this.startDate,
+            startTime: startTime ?? this.startTime,
+            endDate: endDate ?? this.endDate,
+            endTime: endTime ?? this.endTime,
+            price: price ?? this.price,
+            capacityType: capacityType ?? this.capacityType,
+            sharedCapacity: sharedCapacity ?? this.sharedCapacity,
+            independentCapacity: independentCapacity ?? this.independentCapacity,
+            externalTicketUrl: externalTicketUrl ?? this.externalTicketUrl,
+            sku: sku ?? this.sku,
+            attendeeCollection: attendeeCollection ?? this.attendeeCollection,
         );
 
-    factory Comment.fromRawJson(String str) => Comment.fromJson(json.decode(str));
+    factory Ticket.fromRawJson(String str) => Ticket.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory Comment.fromJson(Map<String, dynamic> json) => Comment(
+    factory Ticket.fromJson(Map<String, dynamic> json) => Ticket(
         id: json["id"],
-        user: json["user"] == null ? null : User.fromJson(json["user"]),
-        comment: json["comment"],
-        parentId: json["parent_id"],
-        createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+        name: json["name"],
+        description: json["description"],
+        showDescription: json["show_description"],
+        startDate: json["start_date"] == null ? null : DateTime.parse(json["start_date"]),
+        startTime: json["start_time"],
+        endDate: json["end_date"] == null ? null : DateTime.parse(json["end_date"]),
+        endTime: json["end_time"],
+        price: json["price"],
+        capacityType: json["capacity_type"],
+        sharedCapacity: json["shared_capacity"],
+        independentCapacity: json["independent_capacity"],
+        externalTicketUrl: json["external_ticket_url"],
+        sku: json["sku"],
+        attendeeCollection: json["attendee_collection"],
     );
 
     Map<String, dynamic> toJson() => {
         "id": id,
-        "user": user?.toJson(),
-        "comment": comment,
-        "parent_id": parentId,
-        "created_at": createdAt?.toIso8601String(),
+        "name": name,
+        "description": description,
+        "show_description": showDescription,
+        "start_date": "${startDate!.year.toString().padLeft(4, '0')}-${startDate!.month.toString().padLeft(2, '0')}-${startDate!.day.toString().padLeft(2, '0')}",
+        "start_time": startTime,
+        "end_date": "${endDate!.year.toString().padLeft(4, '0')}-${endDate!.month.toString().padLeft(2, '0')}-${endDate!.day.toString().padLeft(2, '0')}",
+        "end_time": endTime,
+        "price": price,
+        "capacity_type": capacityType,
+        "shared_capacity": sharedCapacity,
+        "independent_capacity": independentCapacity,
+        "external_ticket_url": externalTicketUrl,
+        "sku": sku,
+        "attendee_collection": attendeeCollection,
     };
 }
 
@@ -321,111 +387,12 @@ class User {
     };
 }
 
-class Ticket {
-    int? id;
-    String? name;
-    DateTime? startDate;
-    String? startTime;
-    DateTime? endDate;
-    String? endTime;
-    String? price;
-    String? capacityType;
-    int? sharedCapacity;
-    dynamic independentCapacity;
-    String? externalTicketUrl;
-    String? sku;
-    String? attendeeCollection;
-
-    Ticket({
-        this.id,
-        this.name,
-        this.startDate,
-        this.startTime,
-        this.endDate,
-        this.endTime,
-        this.price,
-        this.capacityType,
-        this.sharedCapacity,
-        this.independentCapacity,
-        this.externalTicketUrl,
-        this.sku,
-        this.attendeeCollection,
-    });
-
-    Ticket copyWith({
-        int? id,
-        String? name,
-        DateTime? startDate,
-        String? startTime,
-        DateTime? endDate,
-        String? endTime,
-        String? price,
-        String? capacityType,
-        int? sharedCapacity,
-        dynamic independentCapacity,
-        String? externalTicketUrl,
-        String? sku,
-        String? attendeeCollection,
-    }) => 
-        Ticket(
-            id: id ?? this.id,
-            name: name ?? this.name,
-            startDate: startDate ?? this.startDate,
-            startTime: startTime ?? this.startTime,
-            endDate: endDate ?? this.endDate,
-            endTime: endTime ?? this.endTime,
-            price: price ?? this.price,
-            capacityType: capacityType ?? this.capacityType,
-            sharedCapacity: sharedCapacity ?? this.sharedCapacity,
-            independentCapacity: independentCapacity ?? this.independentCapacity,
-            externalTicketUrl: externalTicketUrl ?? this.externalTicketUrl,
-            sku: sku ?? this.sku,
-            attendeeCollection: attendeeCollection ?? this.attendeeCollection,
-        );
-
-    factory Ticket.fromRawJson(String str) => Ticket.fromJson(json.decode(str));
-
-    String toRawJson() => json.encode(toJson());
-
-    factory Ticket.fromJson(Map<String, dynamic> json) => Ticket(
-        id: json["id"],
-        name: json["name"],
-        startDate: json["start_date"] == null ? null : DateTime.parse(json["start_date"]),
-        startTime: json["start_time"],
-        endDate: json["end_date"] == null ? null : DateTime.parse(json["end_date"]),
-        endTime: json["end_time"],
-        price: json["price"],
-        capacityType: json["capacity_type"],
-        sharedCapacity: json["shared_capacity"],
-        independentCapacity: json["independent_capacity"],
-        externalTicketUrl: json["external_ticket_url"],
-        sku: json["sku"],
-        attendeeCollection: json["attendee_collection"],
-    );
-
-    Map<String, dynamic> toJson() => {
-        "id": id,
-        "name": name,
-        "start_date": "${startDate!.year.toString().padLeft(4, '0')}-${startDate!.month.toString().padLeft(2, '0')}-${startDate!.day.toString().padLeft(2, '0')}",
-        "start_time": startTime,
-        "end_date": "${endDate!.year.toString().padLeft(4, '0')}-${endDate!.month.toString().padLeft(2, '0')}-${endDate!.day.toString().padLeft(2, '0')}",
-        "end_time": endTime,
-        "price": price,
-        "capacity_type": capacityType,
-        "shared_capacity": sharedCapacity,
-        "independent_capacity": independentCapacity,
-        "external_ticket_url": externalTicketUrl,
-        "sku": sku,
-        "attendee_collection": attendeeCollection,
-    };
-}
-
 class Venue {
-    int? venueId;
-    String? venueName;
-    String? location;
-    String? email;
-    String? phone;
+    dynamic venueId;
+    dynamic venueName;
+    dynamic location;
+    dynamic email;
+    dynamic phone;
 
     Venue({
         this.venueId,
@@ -436,11 +403,11 @@ class Venue {
     });
 
     Venue copyWith({
-        int? venueId,
-        String? venueName,
-        String? location,
-        String? email,
-        String? phone,
+        dynamic venueId,
+        dynamic venueName,
+        dynamic location,
+        dynamic email,
+        dynamic phone,
     }) => 
         Venue(
             venueId: venueId ?? this.venueId,

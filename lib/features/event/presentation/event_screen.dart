@@ -1,12 +1,14 @@
 import 'dart:developer';
 
 import 'package:collegepark50_app/common_widgets/custom_appbar.dart';
+import 'package:collegepark50_app/common_widgets/custom_button.dart';
 import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/constants/app_constants.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/di.dart';
+import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/navigation_service.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +17,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../common_widgets/custom_alert_box.dart';
 import '../../../common_widgets/custom_gradiant_button.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../networks/api_acess.dart';
@@ -44,7 +47,7 @@ class _EventScreenState extends State<EventScreen> {
       {'icon': Assets.icons.allEvents, 'text': "All Events"},
       {'icon': Assets.icons.upcommingEvent, 'text': "Upcoming Events"},
       {'icon': Assets.icons.pastEvent, 'text': "Past Events"},
-      if (accountType == 'user')
+      if (accountType != 'user')
         {'icon': Assets.icons.myEvent, 'text': "My Events"},
     ];
   }
@@ -53,20 +56,20 @@ class _EventScreenState extends State<EventScreen> {
   void initState() {
     // All event API call
     allEventRxObj.allEventRx();
-
-    // Upcomming APi Call
+    /*  // Upcomming APi Call
     upcommingEventRxObj.upcommingEventRx();
     // Past event API call
     pastEventRxObj.pastEventRx();
     // My event API call
-    myEventRxObj.myEventRx();
+    myEventRxObj.myEventRx(); */
 
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    log("==>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> $accountType");
+    log("accountType : ==>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> $accountType");
+
     return Consumer<ThemeProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -143,6 +146,24 @@ class _EventScreenState extends State<EventScreen> {
                             onTap: () {
                               setState(() {
                                 selectedTabIndex = index;
+
+                                if (tabList[selectedTabIndex]['text'] ==
+                                    'All Events') {
+                                  // All event API call
+                                  allEventRxObj.allEventRx();
+                                } else if (tabList[selectedTabIndex]['text'] ==
+                                    'Upcoming Events') {
+                                  // Upcomming APi Call
+                                  upcommingEventRxObj.upcommingEventRx();
+                                } else if (tabList[selectedTabIndex]['text'] ==
+                                    'Past Events') {
+                                  // Past event API call
+                                  pastEventRxObj.pastEventRx();
+                                } else if (tabList[selectedTabIndex]['text'] ==
+                                    'My Events') {
+                                  // My event API call
+                                  myEventRxObj.myEventRx();
+                                }
                               });
                             },
                             child: Row(
@@ -236,43 +257,107 @@ class _EventScreenState extends State<EventScreen> {
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (_, index) {
               var eventData = allEventData?.data?.events?[index];
+              return GestureDetector(
+                onLongPress:
+                    (eventData?.isMyEvent ?? false)
+                        ? () async {
+                          await showDialog(
+                            context: context,
+                            builder: (_) {
+                              return AlertDialog(
+                                content: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    MaterialButton(
+                                      onPressed: () {},
+                                      color: Colors.blue,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        "Edit",
+                                        style: TextFontStyle
+                                            .textStyle16c212B36Poppinsw600
+                                            .copyWith(
+                                              color: const Color(0xFF000000),
+                                              fontSize: 14.sp,
+                                            ),
+                                      ),
+                                    ),
 
-              return Padding(
-                padding: EdgeInsets.symmetric(vertical: 5.h),
-                child: AllEventsTabWidget(
-                  image: eventData?.bannerUrl ?? '',
-                  musicTitle: eventData?.title ?? '',
-                  location: eventData?.venue?.location ?? '',
-                  dateTime: DateFormat(
-                    "MMM d yyyy h:mma",
-                  ).format(eventData!.createdAt!),
+                                    MaterialButton(
+                                      onPressed: () {
+                                        deleteEventRxObj
+                                            .deleteEventRx(id: eventData!.id!)
+                                            .waitingForFuture()
+                                            .then((success) {
+                                              allEventRxObj.allEventRx();
+                                              NavigationService.goBack;
+                                            });
+                                      },
+                                      color: Colors.red,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        "Delete",
+                                        style: TextFontStyle
+                                            .textStyle16c212B36Poppinsw600
+                                            .copyWith(
+                                              color: const Color(0xFF000000),
+                                              fontSize: 14.sp,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          );
+                        }
+                        : null,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 5.h),
+                  child: AllEventsTabWidget(
+                    image: eventData?.bannerUrl ?? '',
+                    musicTitle: eventData?.title ?? '',
+                    location: eventData?.venue?.location ?? '',
+                    dateTime: DateFormat(
+                      "MMM d yyyy h:mma",
+                    ).format(eventData!.createdAt!),
 
-                  // Event Details
-                  bannerUrl: eventData.bannerUrl ?? '',
-                  tags: eventData.tags ?? [],
-                  likeCount: eventData.likeCount ?? 0,
-                  commentCount: eventData.commentCount ?? 0,
+                    // Event Details
+                    bannerUrl: eventData.bannerUrl ?? '',
+                    tags: eventData.tags ?? [],
+                    likeCount: eventData.likeCount ?? 0,
+                    commentCount: eventData.commentCount ?? 0,
 
-                  // User Details
-                  shareCount: eventData.shareCount ?? 0,
-                  avatar: eventData.user?.avatar ?? '',
-                  name: eventData.user?.name ?? '',
-                  createdAt: DateFormat(
-                    "MMM d yyyy h:mma",
-                  ).format(eventData.createdAt!),
-                  title: eventData.title ?? '',
-                  description: eventData.description ?? '',
+                    // User Details
+                    shareCount: eventData.shareCount ?? 0,
+                    avatar: eventData.user?.avatar ?? '',
+                    name: eventData.user?.name ?? '',
+                    createdAt: DateFormat(
+                      "MMM d yyyy h:mma",
+                    ).format(eventData.createdAt!),
+                    title: eventData.title ?? '',
+                    description: eventData.description ?? '',
 
-                  // Venue Details
-                  phoneNumber: eventData.venue?.phone ?? '',
-                  startDate: DateFormat(
-                    "MMM d yyyy",
-                  ).format(eventData.startDate!),
-                  endDate: DateFormat(
-                    "MMM d yyyy",
-                  ).format(eventData.startDate!),
-                  startTime: DateFormat("h:mma").format(eventData.startDate!),
-                  endTime: DateFormat("h:mma").format(eventData.startDate!),
+                    // Venue Details
+                    phoneNumber: eventData.venue?.phone ?? '',
+                    startDate: DateFormat(
+                      "MMM d yyyy",
+                    ).format(eventData.startDate!),
+                    endDate: DateFormat(
+                      "MMM d yyyy",
+                    ).format(eventData.startDate!),
+                    startTime: DateFormat("h:mma").format(eventData.startDate!),
+                    endTime: DateFormat("h:mma").format(eventData.startDate!),
+                  ),
                 ),
               );
             },
@@ -314,42 +399,109 @@ class _EventScreenState extends State<EventScreen> {
             itemBuilder: (_, index) {
               var eventData = upcommingEventData?.data?.events?[index];
 
-              return Padding(
-                padding: EdgeInsets.symmetric(vertical: 5.h),
-                child: UpCommingEventWidget(
-                  image: eventData?.bannerUrl ?? '',
-                  musicTitle: eventData?.title ?? '',
-                  location: eventData?.venue?.location ?? '',
-                  dateTime: DateFormat(
-                    "MMM d yyyy h:mma",
-                  ).format(eventData!.createdAt!),
+              return GestureDetector(
+                onLongPress:
+                    (eventData?.isMyEvent ?? false)
+                        ? () async {
+                          await showDialog(
+                            context: context,
+                            builder: (_) {
+                              return AlertDialog(
+                                content: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    MaterialButton(
+                                      onPressed: () {},
+                                      color: Colors.blue,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        "Edit",
+                                        style: TextFontStyle
+                                            .textStyle16c212B36Poppinsw600
+                                            .copyWith(
+                                              color: const Color(0xFF000000),
+                                              fontSize: 14.sp,
+                                            ),
+                                      ),
+                                    ),
 
-                  // Event Details
-                  bannerUrl: eventData.bannerUrl ?? '',
-                  tags: eventData.tags ?? [],
-                  likeCount: eventData.likeCount ?? 0,
-                  commentCount: eventData.commentCount ?? 0,
+                                    MaterialButton(
+                                      onPressed: () {
+                                        deleteEventRxObj
+                                            .deleteEventRx(id: eventData!.id!)
+                                            .waitingForFuture()
+                                            .then((success) {
+                                              // Upcomming APi Call
+                                              upcommingEventRxObj
+                                                  .upcommingEventRx();
+                                              NavigationService.goBack;
+                                            });
+                                      },
+                                      color: Colors.red,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        "Delete",
+                                        style: TextFontStyle
+                                            .textStyle16c212B36Poppinsw600
+                                            .copyWith(
+                                              color: const Color(0xFF000000),
+                                              fontSize: 14.sp,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          );
+                        }
+                        : null,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 5.h),
+                  child: UpCommingEventWidget(
+                    image: eventData?.bannerUrl ?? '',
+                    musicTitle: eventData?.title ?? '',
+                    location: eventData?.venue?.location ?? '',
+                    dateTime: DateFormat(
+                      "MMM d yyyy h:mma",
+                    ).format(eventData!.createdAt!),
 
-                  // User Details
-                  shareCount: eventData.shareCount ?? 0,
-                  avatar: eventData.user?.avatar ?? '',
-                  name: eventData.user?.name ?? '',
-                  createdAt: DateFormat(
-                    "MMM d yyyy h:mma",
-                  ).format(eventData.createdAt!),
-                  title: eventData.title ?? '',
-                  description: eventData.description ?? '',
+                    // Event Details
+                    bannerUrl: eventData.bannerUrl ?? '',
+                    tags: eventData.tags ?? [],
+                    likeCount: eventData.likeCount ?? 0,
+                    commentCount: eventData.commentCount ?? 0,
 
-                  // Venue Details
-                  phoneNumber: eventData.venue?.phone ?? '',
-                  startDate: DateFormat(
-                    "MMM d yyyy",
-                  ).format(eventData.startDate!),
-                  endDate: DateFormat(
-                    "MMM d yyyy",
-                  ).format(eventData.startDate!),
-                  startTime: DateFormat("h:mma").format(eventData.startDate!),
-                  endTime: DateFormat("h:mma").format(eventData.startDate!),
+                    // User Details
+                    shareCount: eventData.shareCount ?? 0,
+                    avatar: eventData.user?.avatar ?? '',
+                    name: eventData.user?.name ?? '',
+                    createdAt: DateFormat(
+                      "MMM d yyyy h:mma",
+                    ).format(eventData.createdAt!),
+                    title: eventData.title ?? '',
+                    description: eventData.description ?? '',
+
+                    // Venue Details
+                    phoneNumber: eventData.venue?.phone ?? '',
+                    startDate: DateFormat(
+                      "MMM d yyyy",
+                    ).format(eventData.startDate!),
+                    endDate: DateFormat(
+                      "MMM d yyyy",
+                    ).format(eventData.startDate!),
+                    startTime: DateFormat("h:mma").format(eventData.startDate!),
+                    endTime: DateFormat("h:mma").format(eventData.startDate!),
+                  ),
                 ),
               );
             },
@@ -391,42 +543,108 @@ class _EventScreenState extends State<EventScreen> {
             itemBuilder: (_, index) {
               var eventData = pastEventData?.data?.events?[index];
 
-              return Padding(
-                padding: EdgeInsets.symmetric(vertical: 5.h),
-                child: PastEventTabWidget(
-                  image: eventData?.bannerUrl ?? '',
-                  musicTitle: eventData?.title ?? '',
-                  location: eventData?.venue?.location ?? '',
-                  dateTime: DateFormat(
-                    "MMM d yyyy h:mma",
-                  ).format(eventData!.createdAt!),
+              return GestureDetector(
+                onLongPress:
+                    (eventData?.isMyEvent ?? false)
+                        ? () async {
+                          await showDialog(
+                            context: context,
+                            builder: (_) {
+                              return AlertDialog(
+                                content: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    MaterialButton(
+                                      onPressed: () {},
+                                      color: Colors.blue,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        "Edit",
+                                        style: TextFontStyle
+                                            .textStyle16c212B36Poppinsw600
+                                            .copyWith(
+                                              color: const Color(0xFF000000),
+                                              fontSize: 14.sp,
+                                            ),
+                                      ),
+                                    ),
 
-                  // Event Details
-                  bannerUrl: eventData.bannerUrl ?? '',
-                  tags: eventData.tags ?? [],
-                  likeCount: eventData.likeCount ?? 0,
-                  commentCount: eventData.commentCount ?? 0,
+                                    MaterialButton(
+                                      onPressed: () {
+                                        deleteEventRxObj
+                                            .deleteEventRx(id: eventData!.id!)
+                                            .waitingForFuture()
+                                            .then((success) {
+                                              // Past event API call
+                                              pastEventRxObj.pastEventRx();
+                                              NavigationService.goBack;
+                                            });
+                                      },
+                                      color: Colors.red,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        "Delete",
+                                        style: TextFontStyle
+                                            .textStyle16c212B36Poppinsw600
+                                            .copyWith(
+                                              color: const Color(0xFF000000),
+                                              fontSize: 14.sp,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          );
+                        }
+                        : null,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 5.h),
+                  child: PastEventTabWidget(
+                    image: eventData?.bannerUrl ?? '',
+                    musicTitle: eventData?.title ?? '',
+                    location: eventData?.venue?.location ?? '',
+                    dateTime: DateFormat(
+                      "MMM d yyyy h:mma",
+                    ).format(eventData!.createdAt!),
 
-                  // User Details
-                  shareCount: eventData.shareCount ?? 0,
-                  avatar: eventData.user?.avatar ?? '',
-                  name: eventData.user?.name ?? '',
-                  createdAt: DateFormat(
-                    "MMM d yyyy h:mma",
-                  ).format(eventData.createdAt!),
-                  title: eventData.title ?? '',
-                  description: eventData.description ?? '',
+                    // Event Details
+                    bannerUrl: eventData.bannerUrl ?? '',
+                    tags: eventData.tags ?? [],
+                    likeCount: eventData.likeCount ?? 0,
+                    commentCount: eventData.commentCount ?? 0,
 
-                  // Venue Details
-                  phoneNumber: eventData.venue?.phone ?? '',
-                  startDate: DateFormat(
-                    "MMM d yyyy",
-                  ).format(eventData.startDate!),
-                  endDate: DateFormat(
-                    "MMM d yyyy",
-                  ).format(eventData.startDate!),
-                  startTime: DateFormat("h:mma").format(eventData.startDate!),
-                  endTime: DateFormat("h:mma").format(eventData.startDate!),
+                    // User Details
+                    shareCount: eventData.shareCount ?? 0,
+                    avatar: eventData.user?.avatar ?? '',
+                    name: eventData.user?.name ?? '',
+                    createdAt: DateFormat(
+                      "MMM d yyyy h:mma",
+                    ).format(eventData.createdAt!),
+                    title: eventData.title ?? '',
+                    description: eventData.description ?? '',
+
+                    // Venue Details
+                    phoneNumber: eventData.venue?.phone ?? '',
+                    startDate: DateFormat(
+                      "MMM d yyyy",
+                    ).format(eventData.startDate!),
+                    endDate: DateFormat(
+                      "MMM d yyyy",
+                    ).format(eventData.startDate!),
+                    startTime: DateFormat("h:mma").format(eventData.startDate!),
+                    endTime: DateFormat("h:mma").format(eventData.startDate!),
+                  ),
                 ),
               );
             },
@@ -460,42 +678,109 @@ class _EventScreenState extends State<EventScreen> {
             itemBuilder: (_, index) {
               var eventData = myEventData?.data?.events?[index];
 
-              return Padding(
-                padding: EdgeInsets.symmetric(vertical: 5.h),
-                child: MyEventTabWidget(
-                  image: eventData?.bannerUrl ?? '',
-                  musicTitle: eventData?.title ?? '',
-                  location: eventData?.venue?.location ?? '',
-                  dateTime: DateFormat(
-                    "MMM d yyyy h:mma",
-                  ).format(eventData!.createdAt!),
+              return GestureDetector(
+                onLongPress:
+                    (eventData?.isMyEvent ?? false)
+                        ? () async {
+                          await showDialog(
+                            context: context,
+                            builder: (_) {
+                              return AlertDialog(
+                                content: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    MaterialButton(
+                                      onPressed: () {},
+                                      color: Colors.blue,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        "Edit",
+                                        style: TextFontStyle
+                                            .textStyle16c212B36Poppinsw600
+                                            .copyWith(
+                                              color: const Color(0xFF000000),
+                                              fontSize: 14.sp,
+                                            ),
+                                      ),
+                                    ),
 
-                  // Event Details
-                  bannerUrl: eventData.bannerUrl ?? '',
-                  tags: eventData.tags ?? [],
-                  likeCount: eventData.likeCount ?? 0,
-                  commentCount: eventData.commentCount ?? 0,
+                                    MaterialButton(
+                                      onPressed: () {
+                                        deleteEventRxObj
+                                            .deleteEventRx(id: eventData!.id!)
+                                            .waitingForFuture()
+                                            .then((success) {
+                                              // My event API call
+                                              myEventRxObj.myEventRx();
 
-                  // User Details
-                  shareCount: eventData.shareCount ?? 0,
-                  avatar: eventData.user?.avatar ?? '',
-                  name: eventData.user?.name ?? '',
-                  createdAt: DateFormat(
-                    "MMM d yyyy h:mma",
-                  ).format(eventData.createdAt!),
-                  title: eventData.title ?? '',
-                  description: eventData.description ?? '',
+                                              NavigationService.goBack;
+                                            });
+                                      },
+                                      color: Colors.red,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        "Delete",
+                                        style: TextFontStyle
+                                            .textStyle16c212B36Poppinsw600
+                                            .copyWith(
+                                              color: const Color(0xFF000000),
+                                              fontSize: 14.sp,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          );
+                        }
+                        : null,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 5.h),
+                  child: MyEventTabWidget(
+                    image: eventData?.bannerUrl ?? '',
+                    musicTitle: eventData?.title ?? '',
+                    location: eventData?.venue?.location ?? '',
+                    dateTime: DateFormat(
+                      "MMM d yyyy h:mma",
+                    ).format(eventData!.createdAt!),
 
-                  // Venue Details
-                  phoneNumber: eventData.venue?.phone ?? '',
-                  startDate: DateFormat(
-                    "MMM d yyyy",
-                  ).format(eventData.startDate!),
-                  endDate: DateFormat(
-                    "MMM d yyyy",
-                  ).format(eventData.startDate!),
-                  startTime: DateFormat("h:mma").format(eventData.startDate!),
-                  endTime: DateFormat("h:mma").format(eventData.startDate!),
+                    // Event Details
+                    bannerUrl: eventData.bannerUrl ?? '',
+                    tags: eventData.tags ?? [],
+                    likeCount: eventData.likeCount ?? 0,
+                    commentCount: eventData.commentCount ?? 0,
+
+                    // User Details
+                    shareCount: eventData.shareCount ?? 0,
+                    avatar: eventData.user?.avatar ?? '',
+                    name: eventData.user?.name ?? '',
+                    createdAt: DateFormat(
+                      "MMM d yyyy h:mma",
+                    ).format(eventData.createdAt!),
+                    title: eventData.title ?? '',
+                    description: eventData.description ?? '',
+
+                    // Venue Details
+                    phoneNumber: eventData.venue?.phone ?? '',
+                    startDate: DateFormat(
+                      "MMM d yyyy",
+                    ).format(eventData.startDate!),
+                    endDate: DateFormat(
+                      "MMM d yyyy",
+                    ).format(eventData.startDate!),
+                    startTime: DateFormat("h:mma").format(eventData.startDate!),
+                    endTime: DateFormat("h:mma").format(eventData.startDate!),
+                  ),
                 ),
               );
             },

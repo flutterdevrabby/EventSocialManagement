@@ -5,7 +5,7 @@ import 'package:collegepark50_app/common_widgets/gradiant_text_widget.dart';
 import 'package:collegepark50_app/common_widgets/waiting_widget.dart';
 import 'package:collegepark50_app/constants/text_font_style.dart';
 import 'package:collegepark50_app/features/home/data/model/feed_all_comments_response_model.dart';
-import 'package:collegepark50_app/features/home/widgets/feed_tab/feed_tab_comments_widget.dart';
+
 import 'package:collegepark50_app/gen/assets.gen.dart';
 import 'package:collegepark50_app/helpers/loading_helper.dart';
 import 'package:collegepark50_app/helpers/ui_helpers.dart';
@@ -697,8 +697,9 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                                               ),
                                         ),
                                       );
-                                    } else if (snapshot.hasData) {
-                                      return ListView.builder(
+                                    } //else if (snapshot.hasData) {
+                                      //return 
+                                     /*  return ListView.builder(
                                         padding: EdgeInsets.zero,
                                         shrinkWrap: true,
                                         physics: BouncingScrollPhysics(),
@@ -715,8 +716,10 @@ class _FeedCardWidgetState extends State<FeedCardWidget> {
                                             ),
                                           );
                                         },
-                                      );
-                                    } else {
+                                      ); */
+                                  //  }
+                                    
+                                     else {
                                       return SizedBox.shrink();
                                     }
                                   },
